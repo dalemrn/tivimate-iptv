@@ -33,8 +33,8 @@ PAGE = """<!doctype html>
 </ul>
 
 <h2>Add to TiviMate</h2>
-<pre>Playlist URL: https://&lt;your-user&gt;.github.io/&lt;repo&gt;/playlist.m3u
-EPG URL:      https://&lt;your-user&gt;.github.io/&lt;repo&gt;/epg.xml.gz</pre>
+<pre>Playlist URL: {playlist_url}
+EPG URL:      {epg_url}</pre>
 
 <h2>Groups</h2>
 <table>
