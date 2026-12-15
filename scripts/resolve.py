@@ -1,0 +1,181 @@
+"""Turn config/lineup.yml into a resolved channel list (data/lineup.json)."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+
+from common import CACHE, CONFIG, DATA, read_yaml, write_json
+
+# Guide sites we trust, most preferred first, per country.
+SITE_PREF = {
+    "us": ["tvguide.com", "ontvtonight.com", "tvpassport.com",
+           "epg.iptvx.one", "gatotv.com", "distro.tv", "beinsports.com",
+           "tcm.com", "ionplustv.com"],
+    "uk": ["freeview.co.uk", "sky.com", "mytelly.co.uk", "entertainment.ie",
+           "tv24.co.uk", "tvireland.ie"],
+    "ca": ["ontvtonight.com", "tvguide.com", "tvpassport.com", "tvhebdo.com"],
+    "au": ["foxtel.com.au", "ontvtonight.com"],
+    "ie": ["sky.com", "entertainment.ie", "mytelly.co.uk", "tvireland.ie"],
+    "nz": ["nzxmltv.com", "sky.co.nz"],
+}
+
+MJH_PATH = {"pluto": "PlutoTV/us", "samsung": "SamsungTVPlus/us", "roku": "Roku/all"}
+
+
+def slug(name: str) -> str:
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return s or "channel"
+
+
+def quality(entry: dict) -> int:
+    q = entry.get("quality") or ""
+    return int(q[:-1]) if q[:-1].isdigit() else 0
+
+
+def rank(entry: dict):
+    return (
+        not entry["epg_sites"],      # a guide source is the strongest signal
+        entry["needs_headers"],      # TiviMate cannot send per-channel headers
+        entry.get("fast", False),    # prefer the broadcaster's own feed
+        entry["not24"],
+        -quality(entry),
+    )
+
+
+def build_guide_index(guides: list[dict]):
+    """base channel id -> site -> list of site ids (deduped, feed first)."""
+    index: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    for g in guides:
+        channel = g.get("channel")
+        if not channel:
+            continue
+        index[channel.split("@", 1)[0]][g["site"]].append(g)
+    return index
+
+
+def guide_candidates(entry: dict, guide_index, country: str) -> list[str]:
+    """Ordered guide refs for a channel: preferred site first, then fallbacks."""
+    by_site = guide_index.get(entry["base"])
+    if not by_site:
+        return []
+    feed = entry["id"].split("@", 1)[1] if "@" in entry["id"] else ""
+    prefs = SITE_PREF.get(country, SITE_PREF["us"])
+    order = [s for s in prefs if s in by_site] + [s for s in by_site if s not in prefs]
+    refs: list[str] = []
+    for site in order:
+        candidates = by_site[site]
+        # Prefer the guide row for the same feed, else the first one.
+        chosen = [g for g in candidates if feed and (g.get("feed") or "") == feed]
+        for row in chosen or candidates[:1]:
+            if site == "i.mjh.nz":
+                # MJH site ids are "<path>#<id>", which we can fetch directly.
+                ref = f"mjh:{row['site_id']}"
+            else:
+                ref = f"{site}:{row['site_id']}"
+            if ref not in refs:
+                refs.append(ref)
+    return refs
+
+
+def main() -> int:
+    index = json.loads((DATA / "index.json").read_text("utf-8"))
+    guides = json.loads((CACHE / "guides.json").read_text("utf-8"))
+    lineup = read_yaml(CONFIG / "lineup.yml")["groups"]
+
+    guide_index = build_guide_index(guides)
+    by_base: dict[str, list[dict]] = defaultdict(list)
+    for entry in index:
+        by_base[entry["base"]].append(entry)
+
+    out: list[dict] = []
+    missing: list[str] = []
+    no_guide: list[str] = []
+    seen_ids: dict[str, str] = {}
+
+    for group, items in lineup.items():
+        for item in items:
+            name = item["name"]
+            base = item["id"]
+            cands = by_base.get(base, [])
+            if item.get("stream"):
+                pattern = re.compile(item["stream"], re.I)
+                cands = [c for c in cands if pattern.search(c["raw_name"])]
+            cands = [c for c in cands if not c["needs_headers"]]
+            if not cands:
+                missing.append(f"{group}: {name} ({base})")
+                continue
+            ranked = sorted(cands, key=rank)
+            chosen = ranked[0]
+
+            country = chosen["country"] or "us"
+            alts: list[str] = []
+            if item.get("guide"):
+                alts.append(item["guide"])
+            if chosen.get("mjh_svc") and chosen.get("mjh_id"):
+                alts.append(f"mjh:{MJH_PATH[chosen['mjh_svc']]}#{chosen['mjh_id']}")
+            for ref in guide_candidates(chosen, guide_index, country):
+                if ref not in alts:
+                    alts.append(ref)
+            guide = alts[0] if alts else None
+            if not guide:
+                no_guide.append(f"{group}: {name} ({base})")
+
+            tvg_id = item.get("tvg_id") or slug(name)
+            if tvg_id in seen_ids:
+                tvg_id = f"{tvg_id}-{slug(base)}"
+            seen_ids[tvg_id] = name
+
+            out.append(
+                {
+                    "group": group,
+                    "name": name,
+                    "tvg_id": tvg_id,
+                    "url": chosen["url"],
+                    "logo": chosen["logo"],
+                    "source": chosen["source"],
+                    "source_id": chosen["id"],
+                    "country": country,
+                    "quality": chosen["quality"],
+                    "geo": chosen["geo"],
+                    "guide": guide,
+                    "guide_alts": alts,
+                    "candidates": [
+                        {
+                            "url": c["url"],
+                            "source": c["source"],
+                            "source_id": c["id"],
+                            "quality": c["quality"],
+                            "geo": c["geo"],
+                            "logo": c["logo"],
+                        }
+                        for c in ranked[:6]
+                    ],
+                }
+            )
+
+    write_json(DATA / "lineup.json", out)
+
+    print(f"resolved {len(out)} channels in {len(lineup)} groups")
+    for group, items in lineup.items():
+        n = sum(1 for e in out if e["group"] == group)
+        print(f"  {group:15s} {n:3d} / {len(items)}")
+    with_guide = sum(1 for e in out if e["guide"])
+    print(f"guide coverage: {with_guide}/{len(out)} ({with_guide / len(out):.1%})")
+
+    if missing:
+        print(f"\nMISSING ({len(missing)}):")
+        for line in missing:
+            print("  " + line)
+    if no_guide:
+        print(f"\nNO GUIDE ({len(no_guide)}):")
+        for line in no_guide:
+            print("  " + line)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

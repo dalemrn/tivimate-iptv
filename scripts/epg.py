@@ -1,0 +1,353 @@
+"""Build public/epg.xml from grabbed sites, MJH XMLTV feeds and local shifts.
+
+Each channel carries an ordered list of guide candidates. MJH feeds are
+downloaded directly; everything else goes through the iptv-org grabber. A
+candidate is only accepted when it actually contains programmes around today,
+so stale upstream feeds fall through to the next source.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import gzip
+import json
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+from pathlib import Path
+
+from common import CACHE, DATA, PUBLIC, fetch
+
+GRABBER = CACHE.parent / ".grabber"
+GRAB_DIR = CACHE / "grab"
+DAYS = 3
+MAX_CONNECTIONS = 2
+DELAY_MS = 500
+MAX_ROUNDS = 12
+FRESH_PAST_HOURS = 6
+FRESH_FUTURE_HOURS = 72
+
+SHIFT_RE = re.compile(r"^([+-]\d+)h$")
+
+
+def classify(guide: str):
+    if guide.startswith("mjh:"):
+        path, _, ident = guide[4:].partition("#")
+        return "mjh", path, ident
+    if guide.startswith("shift:"):
+        rest = guide[6:]
+        offset, _, target = rest.partition(":")
+        return "shift", offset, target
+    site, _, site_id = guide.partition(":")
+    if "." not in site:
+        site += ".com"
+    return "grab", site, site_id
+
+
+def xml_escape(value: str) -> str:
+    return (
+        value.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def mjh_file(path: str) -> Path:
+    return CACHE / ("mjh_" + re.sub(r"[^A-Za-z0-9]+", "_", path) + ".xml.gz")
+
+
+def fetch_mjh(path: str) -> ET.Element | None:
+    dest = mjh_file(path)
+    try:
+        fetch(f"https://i.mjh.nz/{path}.xml.gz", dest.name, max_age_hours=6)
+    except Exception as exc:  # noqa: BLE001 - a dead source must not fail the build
+        if not dest.exists():
+            print(f"   WARN mjh:{path} unavailable ({exc})")
+            return None
+    try:
+        with gzip.open(dest, "rb") as fh:
+            return ET.fromstring(fh.read())
+    except Exception as exc:  # noqa: BLE001
+        print(f"   WARN mjh:{path} unreadable ({exc})")
+        return None
+
+
+def write_grab_channels(pairs: list[tuple[str, str, str, str]]) -> Path:
+    GRAB_DIR.mkdir(parents=True, exist_ok=True)
+    path = GRAB_DIR / "channels.xml"
+    rows = [
+        f'  <channel site="{xml_escape(site)}" site_id="{xml_escape(sid)}" '
+        f'lang="en" xmltv_id="{xml_escape(tvg)}">{xml_escape(name)}</channel>'
+        for tvg, site, sid, name in pairs
+    ]
+    path.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<channels>\n'
+        + "\n".join(rows)
+        + "\n</channels>\n",
+        "utf-8",
+    )
+    return path
+
+
+def run_grabber(channels: Path, output: Path) -> None:
+    cmd = [
+        "npm", "run", "grab", "---",
+        f"--channels={channels}",
+        f"--output={output}",
+        f"--days={DAYS}",
+        f"--maxConnections={MAX_CONNECTIONS}",
+        f"--delay={DELAY_MS}",
+    ]
+    result = subprocess.run(cmd, cwd=GRABBER, capture_output=True, text=True)
+    if result.returncode != 0:
+        print(result.stdout[-1500:])
+        print(result.stderr[-1500:])
+        raise SystemExit("grabber failed")
+    ok = sum(1 for ln in result.stdout.splitlines() if "programs)" in ln)
+    print(f"   grabbed {ok} channel-days")
+
+
+def program_tuple(prog: ET.Element) -> tuple[str, str, str, str]:
+    return (
+        prog.get("start", ""),
+        prog.get("stop", ""),
+        (prog.findtext("title") or "").strip(),
+        (prog.findtext("desc") or "").strip(),
+    )
+
+
+def parse_ts(value: str) -> dt.datetime | None:
+    value = value.strip()
+    try:
+        return dt.datetime.strptime(value, "%Y%m%d%H%M%S %z")
+    except ValueError:
+        try:
+            return dt.datetime.strptime(value[:14], "%Y%m%d%H%M%S").replace(
+                tzinfo=dt.timezone.utc
+            )
+        except ValueError:
+            return None
+
+
+def is_fresh(progs: list[tuple[str, str, str, str]], now: dt.datetime) -> bool:
+    """True when at least one programme overlaps the current guide window."""
+    if not progs:
+        return False
+    lo = now - dt.timedelta(hours=FRESH_PAST_HOURS)
+    hi = now + dt.timedelta(hours=FRESH_FUTURE_HOURS)
+    for start, stop, _, _ in progs:
+        s = parse_ts(start)
+        e = parse_ts(stop)
+        if s and e and e > lo and s < hi:
+            return True
+    return False
+
+
+def shift_ts(value: str, hours: int) -> str:
+    stamp = value.split(" ")[0]
+    moment = dt.datetime.strptime(stamp, "%Y%m%d%H%M%S") + dt.timedelta(hours=hours)
+    return moment.strftime("%Y%m%d%H%M%S") + " +0000"
+
+
+def main() -> int:
+    lineup = json.loads((DATA / "lineup.json").read_text("utf-8"))
+    now = dt.datetime.now(dt.timezone.utc)
+
+    programs: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
+    channels_meta: dict[str, dict] = {}
+    queues: dict[str, list[str]] = {}
+    shifts: dict[str, tuple[int, str]] = {}
+    names: dict[str, str] = {}
+
+    for item in lineup:
+        tvg = item["tvg_id"]
+        names[tvg] = item["name"]
+        refs = item.get("guide_alts") or ([item["guide"]] if item.get("guide") else [])
+        if refs and refs[0].startswith("shift:"):
+            kind, offset, target = classify(refs[0])
+            match = SHIFT_RE.match(offset)
+            if kind == "shift" and match:
+                shifts[tvg] = (int(match.group(1)), target)
+            continue
+        queue: list[str] = []
+        for ref in refs:
+            if ref not in queue:
+                queue.append(ref)
+        queues[tvg] = queue
+
+    mjh_cache: dict[str, dict | None] = {}
+
+    def get_mjh_feed(path: str) -> dict | None:
+        if path in mjh_cache:
+            return mjh_cache[path]
+        root = fetch_mjh(path)
+        if root is None:
+            mjh_cache[path] = None
+            return None
+        chans: dict[str, dict] = {}
+        progs: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
+        for ch in root.findall("channel"):
+            cid = ch.get("id", "")
+            icon = ch.find("icon")
+            chans[cid] = {
+                "name": (ch.findtext("display-name") or "").strip(),
+                "icon": icon.get("src") if icon is not None else "",
+            }
+        for prog in root.findall("programme"):
+            progs[prog.get("channel", "")].append(program_tuple(prog))
+        feed = {"channels": chans, "programs": progs}
+        mjh_cache[path] = feed
+        print(f"   mjh {path}: {len(chans)} channels, {root_len(progs)} programmes")
+        return feed
+
+    def match_mjh(path: str, ident: str) -> tuple[list, dict] | None:
+        feed = get_mjh_feed(path)
+        if not feed:
+            return None
+        chans = feed["channels"]
+        cid = ident if ident in chans else None
+        if cid is None and "-" in ident:
+            suffix = ident.rsplit("-", 1)[-1]
+            matches = [c for c in chans if c.endswith("-" + suffix)]
+            if len(matches) == 1:
+                cid = matches[0]
+        if cid is None:
+            return None
+        progs = feed["programs"].get(cid, [])
+        if not is_fresh(progs, now):
+            return None
+        return progs, chans[cid]
+
+    def drain_mjh() -> None:
+        """Resolve every channel whose next candidate is an MJH feed."""
+        for tvg, queue in queues.items():
+            if not queue or programs.get(tvg):
+                continue
+            while queue and queue[0].startswith("mjh:"):
+                ref = queue[0]
+                _, path, ident = classify(ref)
+                result = match_mjh(path, ident)
+                if result:
+                    progs, meta = result
+                    programs[tvg] = list(progs)
+                    if meta.get("icon"):
+                        channels_meta[tvg] = {"icon": meta["icon"]}
+                    queue.clear()
+                    break
+                queue.pop(0)
+
+    for round_no in range(MAX_ROUNDS):
+        drain_mjh()
+
+        batch: list[tuple[str, str, str, str]] = []
+        for tvg, queue in queues.items():
+            if not queue or programs.get(tvg):
+                continue
+            kind, site, site_id = classify(queue[0])
+            if kind == "grab":
+                batch.append((tvg, site, site_id, names[tvg]))
+            else:
+                queue.pop(0)
+        if not batch:
+            break
+
+        # Interleave sites so a single strict host is not hammered in one burst.
+        buckets: dict[str, list] = defaultdict(list)
+        for pair in batch:
+            buckets[pair[1]].append(pair)
+        ordered: list[tuple[str, str, str, str]] = []
+        while any(buckets.values()):
+            for site in sorted(buckets):
+                if buckets[site]:
+                    ordered.append(buckets[site].pop(0))
+
+        sites = sorted({p[1] for p in ordered})
+        print(f"  round {round_no + 1}: {len(ordered)} channels from {', '.join(sites)}")
+        output = GRAB_DIR / f"grab{round_no}.xml"
+        output.unlink(missing_ok=True)
+        run_grabber(write_grab_channels(ordered), output)
+
+        fetched: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
+        icons: dict[str, str] = {}
+        if output.exists():
+            root = ET.parse(output).getroot()
+            for prog in root.findall("programme"):
+                cid = prog.get("channel", "")
+                fetched[cid].append(program_tuple(prog))
+            for ch in root.findall("channel"):
+                cid = ch.get("id", "")
+                icon = ch.find("icon")
+                if cid in fetched and icon is not None:
+                    icons[cid] = icon.get("src", "")
+
+        for tvg, _, _, _ in ordered:
+            progs = fetched.get(tvg, [])
+            if progs and is_fresh(progs, now):
+                programs[tvg] = progs
+                if icons.get(tvg):
+                    channels_meta[tvg] = {"icon": icons[tvg]}
+                queues[tvg] = []
+            elif queues[tvg]:
+                queues[tvg].pop(0)
+
+    # ---- local time-shifted copies (PBS Kids zones) ----
+    for tvg, (offset, source) in shifts.items():
+        for start, stop, title, desc in programs.get(source, []):
+            programs[tvg].append((shift_ts(start, offset), shift_ts(stop, offset), title, desc))
+        if source in channels_meta:
+            channels_meta[tvg] = dict(channels_meta[source])
+
+    # ---- emit ----
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<tv generator-info-name="tivimate-iptv">']
+    for item in lineup:
+        tvg = item["tvg_id"]
+        icon = item.get("logo") or channels_meta.get(tvg, {}).get("icon", "")
+        lines.append(f'  <channel id="{xml_escape(tvg)}">')
+        lines.append(f'    <display-name>{xml_escape(item["name"])}</display-name>')
+        if icon:
+            lines.append(f'    <icon src="{xml_escape(icon)}"/>')
+        lines.append("  </channel>")
+
+    count = 0
+    for item in lineup:
+        tvg = item["tvg_id"]
+        for start, stop, title, desc in sorted(programs.get(tvg, [])):
+            lines.append(
+                f'  <programme start="{start}" stop="{stop}" channel="{xml_escape(tvg)}">'
+            )
+            lines.append(f"    <title>{xml_escape(title)}</title>")
+            if desc:
+                lines.append(f"    <desc>{xml_escape(desc)}</desc>")
+            lines.append("  </programme>")
+            count += 1
+    lines.append("</tv>")
+    body = "\n".join(lines) + "\n"
+
+    out = PUBLIC / "epg.xml"
+    out.write_text(body, "utf-8")
+    with gzip.open(PUBLIC / "epg.xml.gz", "wb") as fh:
+        fh.write(body.encode("utf-8"))
+
+    missing = [item for item in lineup if not programs.get(item["tvg_id"])]
+    stale = [
+        item["name"]
+        for item in lineup
+        if programs.get(item["tvg_id"]) and not is_fresh(programs[item["tvg_id"]], now)
+    ]
+    print(f"  wrote {out} ({count} programmes, {out.stat().st_size / 1024 / 1024:.1f} MiB)")
+    print(f"  guide coverage: {len(lineup) - len(missing)}/{len(lineup)}")
+    if missing:
+        print(f"  no programmes ({len(missing)}): {', '.join(i['name'] for i in missing)}")
+    if stale:
+        print(f"  stale only ({len(stale)}): {', '.join(stale)}")
+    return 0
+
+
+def root_len(progs: dict[str, list]) -> int:
+    return sum(len(v) for v in progs.values())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

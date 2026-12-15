@@ -1,0 +1,75 @@
+# TiviMate IPTV
+
+A curated IPTV playlist and matching XMLTV guide for TiviMate, rebuilt nightly by
+GitHub Actions and published to GitHub Pages.
+
+- **Scope:** US, UK, Canada, Australia, Ireland, New Zealand
+- **Size:** ~200 channels across 9 groups
+- **Groups:** News, Sports, Networks, Entertainment, Movies, Kids, Documentaries, Music, PBS
+
+## Outputs (GitHub Pages)
+
+| File | What it is |
+| --- | --- |
+| `playlist.m3u` | M3U playlist for TiviMate |
+| `epg.xml` | XMLTV guide matching the playlist `tvg-id`s |
+| `epg.xml.gz` | Gzipped guide (use this URL in TiviMate) |
+| `index.html` | Landing page with the URLs |
+
+## How it works
+
+```
+scripts/fetch.py    download upstream playlists, iptv-org API data, MJH metadata
+scripts/index.py    build a normalised channel index with guide + header metadata
+scripts/resolve.py  apply config/lineup.yml and pick the best stream + guide source
+scripts/probe.py    probe streams, swap dead/HTML feeds for live alternates
+scripts/playlist.py write public/playlist.m3u
+scripts/epg.py      grab guide data (iptv-org/epg), merge MJH XMLTV, apply PBS Kids shifts
+scripts/landing.py  write public/index.html
+scripts/build.py    run everything
+```
+
+### Curation
+
+Edit `config/lineup.yml`. Each entry is `{ name, id }` plus optional `stream`
+(regex selecting a feed when an id has several), `guide` (source override) and
+`tvg_id` (override the generated id).
+
+### Guide sources
+
+1. **MJH XMLTV** (`https://i.mjh.nz/...`): Pluto, Samsung, Roku, Plex, AU and NZ
+   regional guides — downloaded directly.
+2. **iptv-org grabber** (`tvguide.com`, `ontvtonight.com`, `tvpassport.com`,
+   `freeview.co.uk`, `sky.com`, ...). Every channel carries an ordered fallback
+   list; rounds retry failures against the next source.
+3. **Local shifts**: the PBS Kids Mountain/Pacific/Alaska feeds reuse the
+   Eastern/Central schedule shifted by +2/+3/+5 hours.
+
+### Filters
+
+- Streams that need a custom `referrer` or `user_agent` are excluded (TiviMate
+  cannot set per-channel headers).
+- Closed channels and iptv-org blocklist entries are excluded.
+- Geo-blocked streams are **kept** — the target device uses a VPN.
+- `Not 24/7` streams are deprioritised, not excluded.
+
+## Local build
+
+```bash
+pip install pyyaml
+git clone --depth 1 https://github.com/iptv-org/epg.git .grabber
+(cd .grabber && npm install)
+python3 scripts/build.py
+```
+
+Useful flags: `--no-fetch` (reuse cached upstream data), `--no-epg` (playlist only).
+
+## Deploying
+
+1. Push this repo to GitHub.
+2. Settings → Pages → Source: **GitHub Actions**.
+3. The workflow runs on push, on demand, and nightly at 06:17 UTC.
+
+Then in TiviMate add the playlist URL
+`https://<user>.github.io/<repo>/playlist.m3u` and the EPG URL
+`https://<user>.github.io/<repo>/epg.xml.gz`.

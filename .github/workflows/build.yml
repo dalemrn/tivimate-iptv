@@ -1,0 +1,59 @@
+name: Build playlist and EPG
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install EPG grabber
+        run: |
+          git clone --depth 1 https://github.com/iptv-org/epg.git .grabber
+          cd .grabber
+          npm install --no-audit --no-fund
+
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: iptv-cache-${{ github.run_id }}
+          restore-keys: iptv-cache-
+
+      - name: Build
+        env:
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          EPG_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/epg.xml.gz
+        run: python3 scripts/build.py
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - uses: actions/deploy-pages@v4

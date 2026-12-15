@@ -1,0 +1,6 @@
+.cache/
+data/
+public/
+__pycache__/
+*.pyc
+.grabber/
