@@ -110,6 +110,17 @@ def main() -> int:
                 continue
             ranked = sorted(cands, key=rank)
             chosen = ranked[0]
+            if item.get("url"):
+                custom = dict(chosen)
+                custom.update(
+                    url=item["url"],
+                    source="custom",
+                    quality=item.get("quality", chosen.get("quality", "")),
+                )
+                if "geo" in item:
+                    custom["geo"] = item["geo"]
+                ranked = [custom] + [c for c in ranked if c["url"] != custom["url"]]
+                chosen = custom
 
             country = chosen["country"] or "us"
             alts: list[str] = []

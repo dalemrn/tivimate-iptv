@@ -3,6 +3,7 @@
 # Each entry: name (display), id (iptv-org channel id), optional:
 #   stream: regex matched against the source EXTINF name when a channel id has
 #           several feeds (e.g. Fox affiliates share `Fox.us`)
+#   url:    explicit stream URL override (tried before the indexed feeds)
 #   guide:  explicit EPG source, either "<site>:<site_id>" or
 #           "mjh:<path>#<id>" or "shift:+Nh:<source-tvg-id>"
 #   tvg_id: override the generated EPG id
@@ -77,7 +78,7 @@ groups:
     - { name: CTV 2 Atlantic (Canada), id: CTV2Atlantic.ca, guide: "tvpassport:ctv2-atlantic-region-hd/8383" }
     - { name: CBC Television (Canada), id: CBCTelevision.ca, stream: "CBAT|CBC Television", guide: "tvpassport:cbc--network-hd/14173" }
     - { name: TVA (Canada), id: TVA.ca, guide: "tvpassport:tva-cftm-montreal-hd/5934" }
-    - { name: BBC One (UK), id: BBCOne.uk }
+    - { name: BBC One (UK), id: BBCOne.uk, url: "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8?bitrate=3192000&audioId=1&videoId=8", quality: 540p }
     - { name: BBC Two (UK), id: BBCTwo.uk }
     - { name: BBC Three (UK), id: BBCThree.uk }
     - { name: BBC Four (UK), id: BBCFour.uk }
@@ -107,14 +108,14 @@ groups:
     - { name: Parliament TV (New Zealand), id: ParliamentTV.nz, guide: "mjh:nz/epg#mjh-parliament-tv" }
 
   Entertainment:
-    - { name: USA Network, id: USANetwork.us }
+    - { name: USA Network, id: USANetwork.us, url: "http://4.30.180.36:8420/usa/index.m3u8?token=test", quality: 1080p }
     - { name: TNT, id: TNT.us }
     - { name: TBS, id: TBS.us }
     - { name: Bravo, id: Bravo.us }
     - { name: 'E!', id: E.us }
-    - { name: FX, id: FX.us }
-    - { name: FXX, id: FXX.us }
-    - { name: Freeform, id: Freeform.us }
+    - { name: FX, id: FX.us, url: "http://4.30.180.36:8420/fx/index.m3u8?token=test", quality: 540p }
+    - { name: FXX, id: FXX.us, url: "http://23.237.104.27:8080/USA_FXX/index.m3u8", quality: 720p }
+    - { name: Freeform, id: Freeform.us, url: "http://4.30.180.36:8420/freeform/index.m3u8?token=test", quality: 720p }
     - { name: Comedy Central, id: ComedyCentral.us }
     - { name: Paramount Network, id: ParamountNetwork.us }
     - { name: truTV, id: truTV.us }
