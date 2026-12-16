@@ -127,10 +127,9 @@ def main() -> int:
             return
 
         rec = streams_by_url.get(url)
-        chans = streams_by_channel.get(cid, [])
+        # Use only this URL's own upstream labels. Aggregating labels from every
+        # feed of the channel falsely marked working streams as Geo-blocked.
         labels = set(rec.get("labels") or []) if rec else set()
-        for c in chans:
-            labels.update(c.get("labels") or [])
         needs_headers = bool(rec and (rec.get("referrer") or rec.get("user_agent")))
         meta = channels.get(cid, {})
         country = country_of(cid) or meta.get("country", "").lower()

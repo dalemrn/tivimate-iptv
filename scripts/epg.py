@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
-from common import CACHE, DATA, PUBLIC, fetch
+from common import CACHE, DATA, PUBLIC, fetch, format_display_name
 
 GRABBER = CACHE.parent / ".grabber"
 GRAB_DIR = CACHE / "grab"
@@ -304,8 +304,11 @@ def main() -> int:
     for item in lineup:
         tvg = item["tvg_id"]
         icon = item.get("logo") or channels_meta.get(tvg, {}).get("icon", "")
+        display = item.get("display_name") or format_display_name(
+            item["name"], item.get("country") or "us", item.get("geo", False)
+        )
         lines.append(f'  <channel id="{xml_escape(tvg)}">')
-        lines.append(f'    <display-name>{xml_escape(item["name"])}</display-name>')
+        lines.append(f'    <display-name>{xml_escape(display)}</display-name>')
         if icon:
             lines.append(f'    <icon src="{xml_escape(icon)}"/>')
         lines.append("  </channel>")

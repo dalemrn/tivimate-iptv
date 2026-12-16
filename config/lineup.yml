@@ -4,6 +4,10 @@
 #   stream: regex matched against the source EXTINF name when a channel id has
 #           several feeds (e.g. Fox affiliates share `Fox.us`)
 #   url:    explicit stream URL override (tried before the indexed feeds)
+#   quality: override/display quality label (e.g. 720p, 1080p)
+#   geo:    true/false to pin Geo-blocked status (otherwise derived from the
+#           chosen stream's upstream label and live probe result)
+#   logo:   explicit logo URL override
 #   guide:  explicit EPG source, either "<site>:<site_id>" or
 #           "mjh:<path>#<id>" or "shift:+Nh:<source-tvg-id>"
 #   tvg_id: override the generated EPG id
@@ -25,20 +29,20 @@ groups:
     - { name: The Weather Channel, id: TheWeatherChannel.us }
     - { name: AccuWeather NOW, id: AccuWeatherNOW.us }
     - { name: Fox Weather, id: FoxWeather.us }
-    - { name: CBS News Detroit, id: CBSNewsDetroit.us }
+    - { name: CBS News Detroit, id: CBSNewsDetroit.us, url: "https://detro3a34841.airspace-cdn.cbsivideo.com/live/manifest.m3u8" }
     - { name: TODAY All Day, id: TODAYAllDay.us }
     - { name: Cheddar News, id: CheddarNews.us, guide: "tvpassport:cheddar-news/33695" }
-    - { name: Sky News (UK), id: SkyNews.uk }
+    - { name: Sky News (UK), id: SkyNews.uk, url: "https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/843b9d8c-6622-4872-a404-87fbbf02c829/4.m3u8" }
     - { name: GB News (UK), id: GBNews.uk }
     - { name: CBC News Network (Canada), id: CBCNewsNetwork.ca }
-    - { name: BNN Bloomberg (Canada), id: BNNBloomberg.ca }
+    - { name: BNN Bloomberg (Canada), id: BNNBloomberg.ca, url: "http://main.light-ott.net:80/play/live.php?mac=00:1A:79:14:B4:DD&stream=907401&extension=ts&play_token=rLkpaE97Bl" }
     - { name: ABC News (Australia), id: ABCNews.au, guide: "mjh:au/Sydney/epg#mjh-abc-news" }
-    - { name: RTÉ News (Ireland), id: RTENews.ie }
+    - { name: RTÉ News (Ireland), id: RTENews.ie, geo: true }
     - { name: Sky News (Ireland), id: SkyNews.ie }
     - { name: WeatherNation, id: WeatherNation.us, guide: "mjh:Roku/all#a1e38b83ae2a56f09f4d2ee8ed206b35" }
     - { name: One America News Network, id: OneAmericaNewsNetwork.us }
     - { name: CNBC UK (UK), id: CNBCUK.uk }
-    - { name: Ici RDI (Canada), id: IciRDI.ca }
+    - { name: Ici RDI (Canada), id: IciRDI.ca, geo: true }
 
   Sports:
     - { name: ESPN, id: ESPN.us }
@@ -49,12 +53,12 @@ groups:
     - { name: Big Ten Network, id: BigTenNetwork.us }
     - { name: NBA TV, id: NBATV.us }
     - { name: NHL Network, id: NHLNetwork.us }
-    - { name: Tennis Channel, id: TennisChannel.us }
+    - { name: Tennis Channel, id: TennisChannel.us, url: "http://23.237.104.106:8080/USA_TENNIS/index.m3u8", quality: 720p }
     - { name: CBS Sports HQ, id: CBSSportsHQ.us }
     - { name: CBS Sports Golazo Network, id: CBSSportsGolazoNetwork.us }
     - { name: Stadium, id: Stadium.us, guide: "tvpassport:stadium-college-sports--central/3351" }
     - { name: Fox Sports 1, id: FoxSports1.us }
-    - { name: Fox Sports 2, id: FoxSports2.us }
+    - { name: Fox Sports 2, id: FoxSports2.us, url: "http://23.237.104.27:8080/USA_FS2/index.m3u8" }
     - { name: beIN Sports XTRA, id: beINSPORTSXTRA.us, guide: "tvpassport:azteca-kohc-oklahoma-city-ok/5669" }
     - { name: Willow Sports, id: WillowSports.us }
     - { name: SportsGrid, id: SportsGrid.us }
@@ -70,12 +74,12 @@ groups:
   Networks:
     - { name: ABC, id: ABC.us }
     - { name: CBS, id: CBS.us }
-    - { name: NBC, id: NBC.us }
+    - { name: NBC, id: NBC.us, url: "https://nbculocallive.akamaized.net/hls/live/2037498/miami/stream1/master.m3u8" }
     - { name: Fox Detroit (WJBK), id: Fox.us, stream: "WJBK" }
     - { name: The CW, id: TheCW.us }
     - { name: ION Television, id: IONTV.us }
-    - { name: CTV (Canada), id: CTV.ca, stream: "CFTO", guide: "tvpassport:ctv-cfto-toronto-on-hd/2814" }
-    - { name: CTV 2 Atlantic (Canada), id: CTV2Atlantic.ca, guide: "tvpassport:ctv2-atlantic-region-hd/8383" }
+    - { name: CTV (Canada), id: CTV.ca, stream: "CFTO", url: "http://main.light-ott.net:80/play/live.php?mac=00:1A:79:14:B4:DD&stream=907256&extension=ts&play_token=MieI7tgHmi", guide: "tvpassport:ctv-cfto-toronto-on-hd/2814" }
+    - { name: CTV 2 Atlantic (Canada), id: CTV2Atlantic.ca, url: "http://main.light-ott.net:80/play/live.php?mac=00:1A:79:14:B4:DD&stream=907277&extension=ts&play_token=4KQsTkfrxT", guide: "tvpassport:ctv2-atlantic-region-hd/8383" }
     - { name: CBC Television (Canada), id: CBCTelevision.ca, stream: "CBAT|CBC Television", guide: "tvpassport:cbc--network-hd/14173" }
     - { name: TVA (Canada), id: TVA.ca, guide: "tvpassport:tva-cftm-montreal-hd/5934" }
     - { name: BBC One (UK), id: BBCOne.uk, url: "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8?bitrate=3192000&audioId=1&videoId=8", quality: 540p }
@@ -85,11 +89,11 @@ groups:
     - { name: STV (UK), id: STV.uk }
     - { name: Channel 4 (UK), id: Channel4.uk }
     - { name: Channel 5 (UK), id: Channel5.uk }
-    - { name: S4C (UK), id: S4C.uk }
+    - { name: S4C (UK), id: S4C.uk, url: "https://v2.uk.live.s4c-cdn.co.uk/out/v1/S4C/UK_TX/uk_live/uk-tx-hls.m3u8" }
     - { name: BBC Scotland (UK), id: BBCScotland.uk }
     - { name: BBC Alba (UK), id: BBCAlba.uk }
-    - { name: RTÉ One (Ireland), id: RTEOne.ie }
-    - { name: RTÉ2 (Ireland), id: RTE2.ie }
+    - { name: RTÉ One (Ireland), id: RTEOne.ie, geo: true }
+    - { name: RTÉ2 (Ireland), id: RTE2.ie, geo: true }
     - { name: Virgin Media One (Ireland), id: VirginMediaOne.ie }
     - { name: Virgin Media Two (Ireland), id: VirginMediaTwo.ie }
     - { name: TG4 (Ireland), id: TG4.ie }
@@ -97,7 +101,7 @@ groups:
     - { name: ABC TV (Australia), id: ABCTV.au, guide: "mjh:au/Sydney/epg#mjh-abc-nsw" }
     - { name: SBS (Australia), id: SBSTV.au, guide: "mjh:au/Sydney/epg#mjh-sbs-sbst" }
     - { name: 10 Bold (Australia), id: 10Bold.au, guide: "mjh:au/Sydney/epg#mjh-10bold-nsw" }
-    - { name: 9Go! (Australia), id: 9Go.au, guide: "mjh:au/Sydney/epg#mjh-go-nsw" }
+    - { name: 9Go! (Australia), id: 9Go.au, geo: true, guide: "mjh:au/Sydney/epg#mjh-go-nsw" }
     - { name: 7flix (Australia), id: 7flix.au, guide: "mjh:au/Sydney/epg#mjh-7flix-syd" }
     - { name: 10 Peach (Australia), id: 10Peach.au, guide: "mjh:au/Sydney/epg#mjh-10peach-nsw" }
     - { name: BBC Parliament (UK), id: BBCParliament.uk }
@@ -115,22 +119,22 @@ groups:
     - { name: 'E!', id: E.us }
     - { name: FX, id: FX.us, url: "http://4.30.180.36:8420/fx/index.m3u8?token=test", quality: 540p }
     - { name: FXX, id: FXX.us, url: "http://23.237.104.27:8080/USA_FXX/index.m3u8", quality: 720p }
-    - { name: Freeform, id: Freeform.us, url: "http://4.30.180.36:8420/freeform/index.m3u8?token=test", quality: 720p }
+    - { name: Hallmark Channel, id: Freeform.us, url: "http://23.237.104.27:8080/USA_HALLMARK/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hallmark-channel-us.png", guide: "tvpassport:hallmark-channel-hd--eastern/6213" }
     - { name: Comedy Central, id: ComedyCentral.us }
     - { name: Paramount Network, id: ParamountNetwork.us }
     - { name: truTV, id: truTV.us }
-    - { name: FYI, id: FYI.us }
+    - { name: Gusto TV (Canada), id: GustoTV.ca, url: "https://e75fc053c0d2406fb74cdd71d77e1a7f.mediatailor.us-east-1.amazonaws.com/v1/master/f4e8c53a8367a5b58e20ce054ea3ce25a3e904d3/RakutenTV-eu_GustoTV/playlist.m3u8", quality: 1080p, guide: "ontvtonight.com:ca#716748794/gustohd" }
     - { name: VICE TV, id: VICETV.us }
     - { name: Cooking Channel, id: CookingChannel.us }
-    - { name: HGTV, id: HGTV.us }
+    - { name: HGTV, id: HGTV.us, url: "http://4.30.180.36:8420/hgtv/index.m3u8?token=test", quality: 720p }
     - { name: Food Network, id: FoodNetwork.us }
-    - { name: Lifetime, id: Lifetime.us }
+    - { name: Lifetime, id: Lifetime.us, url: "http://4.30.180.36:8420/lifetime/index.m3u8?token=test", quality: 720p }
     - { name: OWN, id: OWN.us }
     - { name: We TV, id: WeTV.us }
     - { name: Grit Xtra, id: GritXtra.us }
     - { name: Comet, id: Comet.us }
     - { name: 'Charge!', id: Charge.us }
-    - { name: Laff, id: Laff.us }
+    - { name: Laff, id: Laff.us, url: "https://tvsen3.aynaott.com/UC6a8nsf/index.m3u8" }
     - { name: Bounce, id: Bounce.us }
     - { name: Stories by AMC, id: StoriesbyAMC.us }
     - { name: AMC Thrillers, id: AMCThrillers.us }
@@ -141,7 +145,7 @@ groups:
     - { name: True Crime (UK), id: TrueCrime.uk }
     - { name: Blaze (UK), id: Blaze.uk }
     - { name: That's 70s (UK), id: Thats70s.uk }
-    - { name: CTV Life Channel (Canada), id: CTVLifeChannel.ca }
+    - { name: Love Nature (Canada), id: LoveNature.ca, url: "https://pb-ehs1glsha1juy.akamaized.net/Love_Nature_4K.m3u8", quality: 2160p, guide: "ontvtonight.com:ca#69029990/love-nature" }
     - { name: Wild TV (Canada), id: WildTV.ca }
     - { name: HGTV (New Zealand), id: HGTV.nz, guide: "mjh:nz/epg#mjh-sky-hgtv" }
 
@@ -151,23 +155,23 @@ groups:
     - { name: Starz, id: Starz.us }
     - { name: Showtime Family Zone, id: ShowtimeFamilyZone.us }
     - { name: Sony Movies, id: SonyMovies.us, guide: "tvpassport:sony-movies-hd/33741" }
-    - { name: 'Movies!', id: Movies.us, guide: "tvpassport:movies-k14hc-d2-prescott-az/35568" }
+    - { name: 'Movies!', id: Movies.us, url: "http://4.30.180.36:8420/movies/index.m3u8?token=test", quality: 720p, guide: "tvpassport:movies-k14hc-d2-prescott-az/35568" }
     - { name: MovieSphere, id: MovieSphere.us }
     - { name: FilmRise Westerns, id: FilmRiseWestern.us, guide: "mjh:SamsungTVPlus/us#USBB32000196O" }
     - { name: Cinevault 80s, id: Cinevault80s.us }
     - { name: Paramount Movie Channel, id: ParamountMovieChannel.us }
     - { name: Hallmark Movies & More, id: HallmarkMoviesMore.us }
-    - { name: Lifetime Movies, id: LifetimeMovies.us }
+    - { name: Lifetime Movies, id: LifetimeMovies.us, url: "http://23.237.104.27:8080/USA_LMN/index.m3u8" }
     - { name: ElectricNOW, id: ElectricNow.us }
     - { name: SBS World Movies (Australia), id: SBSWorldMovies.au, guide: "mjh:au/Sydney/epg#mjh-sbs-4syd" }
 
   Kids:
-    - { name: Cartoon Network, id: CartoonNetwork.us }
+    - { name: Cartoon Network, id: CartoonNetwork.us, url: "http://212.5.144.156:8080/cartoon/index.m3u8", quality: 720p, geo: false }
     - { name: Nickelodeon Pluto TV, id: NickelodeonPlutoTV.us }
     - { name: Nicktoons, id: Nicktoons.us }
     - { name: Nick Jr., id: NickJr.us }
-    - { name: Disney Junior, id: DisneyJunior.us }
-    - { name: Disney XD, id: DisneyXD.us }
+    - { name: Disney Junior, id: DisneyJunior.us, url: "https://tvsen5.aynaott.com/disney/index.m3u8" }
+    - { name: Discovery Family, id: DiscoveryFamily.us, url: "https://tvsen5.aynaott.com/discoveryfamily/index.m3u8", quality: 720p, guide: "tvpassport:discovery-family-channel-hd/8518" }
     - { name: Boomerang, id: Boomerang.us }
     - { name: BabyFirst, id: BabyFirst.us }
     - { name: Kartoon Channel!, id: KartoonChannel.us }
@@ -208,25 +212,25 @@ groups:
     - { name: Revolt, id: Revolt.us }
     - { name: MTV Biggest Pop, id: MTVBiggestPop.us }
     - { name: CMT Equal Play, id: CMTEqualPlay.us }
-    - { name: Vevo '80s, id: Vevo80s.us }
-    - { name: Vevo '90s, id: Vevo90s.us }
-    - { name: Vevo Hip Hop, id: VevoHipHop.us }
-    - { name: Vevo R&B, id: VevoRB.us }
+    - { name: Vevo '80s, id: Vevo80s.us, url: "https://amg00056-vevotv-vevo80s-vizious-qj27c.amagi.tv/playlist/amg00056-vevotv-vevo80s-vizious/playlist.m3u8", quality: 1080p }
+    - { name: Vevo '90s, id: Vevo90s.us, url: "https://amg00056-vevotv-vevo90s-vizious-j79s1.amagi.tv/playlist/amg00056-vevotv-vevo90s-vizious/playlist.m3u8", quality: 1080p }
+    - { name: Vevo Hip Hop, id: VevoHipHop.us, url: "https://amg00056-vevotv-vevohiphop-vizious-ajd39.amagi.tv/playlist/amg00056-vevotv-vevohiphop-vizious/playlist.m3u8", quality: 1080p }
+    - { name: Vevo R&B, id: VevoRB.us, url: "https://amg00056-vevotv-vevornb-vizious-emf6z.amagi.tv/playlist/amg00056-vevotv-vevornb-vizious/playlist.m3u8", quality: 1080p }
     - { name: Now 70s (UK), id: Now70s.uk }
     - { name: Now 80s (UK), id: Now80s.uk }
 
   PBS:
     - { name: PBS East, id: PBS.East.us, guide: "tvpassport:pbs--network-hd--eastern/4259" }
     - { name: PBS West, id: PBS.West.us, guide: "tvpassport:pbs--network-hd--pacific/4260" }
-    - { name: PBS Kids Eastern/Central, id: PBSKids.East.us, guide: "tvpassport:pbs-kids-247/31867" }
+    - { name: PBS Kids Eastern/Central, id: PBSKids.East.us, url: "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8", guide: "tvpassport:pbs-kids-247/31867" }
     - { name: PBS Kids Mountain, id: PBSKids.Mountain.us, guide: "shift:+2h:pbs-kids-eastern-central" }
     - { name: PBS Kids Pacific, id: PBSKids.Pacific.us, guide: "shift:+3h:pbs-kids-eastern-central" }
     - { name: PBS Kids Alaska, id: PBSKids.Alaska.us, guide: "shift:+5h:pbs-kids-eastern-central" }
-    - { name: PBS Arkansas (KETS), id: PBS.KETS.us, guide: "tvpassport:pbs-kets-arkansas-hd/9305" }
-    - { name: PBS Hawaii (KHET), id: PBS.KHET.us, guide: "tvpassport:pbs-khet-honolulu-hi-hd/5277" }
-    - { name: PBS Nebraska (KUON), id: PBS.KUON.us, guide: "tvpassport:pbs-kuon-lincoln-ne-hd/9570" }
+    - { name: PBS Milwaukee (WMVT), id: PBS.KETS.us, url: "https://wmvtdt.lls.pbs.org/wmvtdt-hls.m3u8", guide: "tvpassport:pbs-wmvt-milwaukee-wi-hd/6854" }
+    - { name: PBS Los Angeles (KCET), id: PBS.KHET.us, url: "https://kcetdt.lls.pbs.org/kcetdt-hls.m3u8", guide: "tvpassport:kcet-los-angeles-ca-hd/4804" }
+    - { name: PBS Arizona Life (KAET), id: PBS.KUON.us, url: "https://kaetdt2.lls.pbs.org/kaetdt2-hls.m3u8", guide: "tvpassport:pbs-life-kaet-dt2-phoenix-az/6322" }
     - { name: PBS Missouri (KMOS), id: PBS.KMOS.us, guide: "tvpassport:pbs-kmos-warrensburg-mo-hd/8882" }
-    - { name: PBS New Jersey (WNJT), id: PBS.WNJT.us, guide: "tvpassport:nj-pbs-wnjt-trenton-nj-hd/7027" }
+    - { name: PBS West Palm Beach (WXEL), id: PBS.WNJT.us, url: "https://wxeldt.lls.pbs.org/wxeldt-hls.m3u8", guide: "tvpassport:pbs-wxel-west-palm-beach-fl-hd/8255" }
     - { name: PBS Maryland (WMPB), id: PBS.WMPB.us, guide: "tvpassport:pbs-wmpb-baltimore-md-hd/7067" }
     - { name: PBS Create, id: PBS.Create.us, guide: "tvpassport:create-kmos-dt2-warrensburg-mo-hd/19951" }
     - { name: PBS America (UK), id: PBSAmerica.uk }
