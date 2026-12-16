@@ -116,6 +116,28 @@ def country_of(tvg_id: str) -> str:
     return m.group(1) if m else ""
 
 
+REGION_NAME = {
+    "us": "US",
+    "uk": "UK",
+    "ca": "Canada",
+    "au": "Australia",
+    "ie": "Ireland",
+    "nz": "New Zealand",
+}
+TRAILING_REGION_RE = re.compile(
+    r"\s*\((?:US|USA|UK|Canada|Australia|Ireland|New Zealand)\)\s*$", re.I
+)
+
+
+def format_display_name(name: str, country: str, geo: bool) -> str:
+    """Append the country + Geo-blocked marker when a channel needs a VPN."""
+    if not geo:
+        return name
+    base = TRAILING_REGION_RE.sub("", name).rstrip()
+    region = REGION_NAME.get((country or "us").lower(), (country or "us").upper())
+    return f"{base} ({region}, Geo-blocked)"
+
+
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), "utf-8")
