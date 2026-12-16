@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-from common import DATA, PUBLIC
+from common import DATA, PUBLIC, format_display_name
 
 
 def main() -> int:
@@ -21,7 +21,10 @@ def main() -> int:
         if item.get("logo"):
             attrs.append(f'tvg-logo="{item["logo"]}"')
         attrs.append(f'group-title="{item["group"]}"')
-        lines.append(f'#EXTINF:-1 {" ".join(attrs)},{item["name"]}')
+        display = item.get("display_name") or format_display_name(
+            item["name"], item.get("country") or "us", item.get("geo", False)
+        )
+        lines.append(f'#EXTINF:-1 {" ".join(attrs)},{display}')
         lines.append(item["url"])
 
     out = PUBLIC / "playlist.m3u"
