@@ -22,7 +22,7 @@ GitHub Actions and published to GitHub Pages.
 scripts/fetch.py    download upstream playlists, iptv-org API data, MJH metadata
 scripts/index.py    build a normalised channel index with guide + header metadata
 scripts/resolve.py  apply config/lineup.yml and pick the best stream + guide source
-scripts/probe.py    probe streams, swap dead/HTML feeds for live alternates
+scripts/probe.py    deep-verify HLS/TS streams, swap broken feeds, label geo blocks
 scripts/playlist.py write public/playlist.m3u
 scripts/epg.py      grab guide data (iptv-org/epg), merge MJH XMLTV, apply PBS Kids shifts
 scripts/landing.py  write public/index.html
@@ -32,8 +32,8 @@ scripts/build.py    run everything
 ### Curation
 
 Edit `config/lineup.yml`. Each entry is `{ name, id }` plus optional `stream`
-(regex selecting a feed when an id has several), `guide` (source override) and
-`tvg_id` (override the generated id).
+(regex selecting a feed when an id has several), `url`, `quality`, `geo`,
+`logo`, `guide` (source override) and `tvg_id` (override the generated id).
 
 ### Guide sources
 
@@ -50,7 +50,8 @@ Edit `config/lineup.yml`. Each entry is `{ name, id }` plus optional `stream`
 - Streams that need a custom `referrer` or `user_agent` are excluded (TiviMate
   cannot set per-channel headers).
 - Closed channels and iptv-org blocklist entries are excluded.
-- Geo-blocked streams are **kept** — the target device uses a VPN.
+- Geo-blocked streams are **kept** and labelled with their country, e.g.
+  `Sky News (UK, Geo-blocked)` — the target device uses a VPN.
 - `Not 24/7` streams are deprioritised, not excluded.
 
 ## Local build
