@@ -117,10 +117,18 @@ def main() -> int:
                     source="custom",
                     quality=item.get("quality", chosen.get("quality", "")),
                 )
-                if "geo" in item:
-                    custom["geo"] = item["geo"]
+                if "logo" in item:
+                    custom["logo"] = item["logo"]
+                # A custom URL must not inherit the old anchor stream's
+                # geo label; the probe will mark it if it fails geo-like.
+                custom["geo"] = bool(item["geo"]) if "geo" in item else False
                 ranked = [custom] + [c for c in ranked if c["url"] != custom["url"]]
                 chosen = custom
+            elif "geo" in item:
+                pinned = dict(chosen)
+                pinned["geo"] = bool(item["geo"])
+                ranked = [pinned] + [c for c in ranked if c["url"] != pinned["url"]]
+                chosen = pinned
 
             country = chosen["country"] or "us"
             alts: list[str] = []
@@ -152,6 +160,7 @@ def main() -> int:
                     "country": country,
                     "quality": chosen["quality"],
                     "geo": chosen["geo"],
+                    "geo_pinned": "geo" in item,
                     "guide": guide,
                     "guide_alts": alts,
                     "candidates": [
