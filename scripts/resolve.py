@@ -7,7 +7,7 @@ import sys
 import unicodedata
 from collections import defaultdict
 
-from common import CACHE, CONFIG, DATA, read_yaml, write_json
+from common import CACHE, CONFIG, DATA, is_radio_entry, read_yaml, write_json
 
 # Guide sites we trust, most preferred first, per country.
 SITE_PREF = {
@@ -104,7 +104,16 @@ def main() -> int:
             if item.get("stream"):
                 pattern = re.compile(item["stream"], re.I)
                 cands = [c for c in cands if pattern.search(c["raw_name"])]
-            cands = [c for c in cands if not c["needs_headers"]]
+            cands = [
+                c
+                for c in cands
+                if not c["needs_headers"]
+                and not is_radio_entry(
+                    c.get("raw_name") or c.get("name", ""),
+                    c.get("url", ""),
+                    c.get("categories"),
+                )
+            ]
             if not cands:
                 missing.append(f"{group}: {name} ({base})")
                 continue
