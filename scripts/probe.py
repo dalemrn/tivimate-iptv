@@ -15,6 +15,7 @@ from __future__ import annotations
 import concurrent.futures
 import gzip
 import json
+import re
 import socket
 import sys
 import time
@@ -22,7 +23,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from common import DATA, UA, format_display_name
+from common import AUDIO_URL_RE, DATA, UA, format_display_name
 
 TIMEOUT = 15
 RETRIES = 2
@@ -54,6 +55,7 @@ DEAD_STATES = {
     "noseg",
     "noroute",
     "notmedia",
+    "notvideo",
     "novar",
     "refused",
 }
@@ -176,6 +178,8 @@ def path_has(url: str, suffixes: tuple[str, ...]) -> bool:
 
 
 def check_segment(url: str) -> None:
+    if AUDIO_URL_RE.search(url):
+        raise FetchFail("notvideo")
     status, headers, body, _final = get(url, SEGMENT_LIMIT, timeout=10)
     headers = save_headers(headers)
     if status == 204 or not body:
@@ -183,6 +187,8 @@ def check_segment(url: str) -> None:
     if looks_html(headers, body):
         raise FetchFail("html")
     ctype = (headers.get("content-type") or "").lower()
+    if ctype.startswith("audio/"):
+        raise FetchFail("notvideo")
     if "json" in ctype:
         raise FetchFail("badseg")
     if body.lstrip()[:7] == b"#EXTM3U":
@@ -204,6 +210,28 @@ def check_manifest(url: str, text: str, depth: int) -> str:
         raise FetchFail("badmanifest")
 
     if any(ln.startswith("#EXT-X-STREAM-INF") for ln in lines):
+        # Reject radio-style audio-only HLS masters. A video stream always has
+        # a resolution or a video codec on at least one variant.
+        variants = [ln for ln in lines if ln.startswith("#EXT-X-STREAM-INF")]
+        has_video = False
+        has_audio_codec = False
+        for line in variants:
+            upper = line.upper()
+            codecs_m = re.search(r'CODECS="([^"]*)"', line, re.I)
+            codecs = codecs_m.group(1).lower() if codecs_m else ""
+            if "RESOLUTION=" in upper or any(
+                codec in codecs
+                for codec in ("avc1", "hvc1", "hev1", "vp9", "vp8", "av01", "mp4v", "dvh1", "dvhe")
+            ):
+                has_video = True
+            if any(codec in codecs for codec in ("mp4a", "ac-3", "ec-3", "opus", "mp3")):
+                has_audio_codec = True
+        audio_media_only = any(
+            line.startswith("#EXT-X-MEDIA") and "TYPE=AUDIO" in line.upper()
+            for line in lines
+        )
+        if not has_video and (has_audio_codec or audio_media_only):
+            raise FetchFail("notvideo")
         if depth >= MAX_DEPTH:
             raise FetchFail("depth")
         variant = None
@@ -221,7 +249,14 @@ def check_manifest(url: str, text: str, depth: int) -> str:
 
     segments = [ln for ln in lines if not ln.startswith("#")]
     if not segments:
+        if any(
+            line.startswith("#EXT-X-MEDIA") and "TYPE=AUDIO" in line.upper()
+            for line in lines
+        ):
+            raise FetchFail("notvideo")
         raise FetchFail("noseg")
+    if all(AUDIO_URL_RE.search(seg) for seg in segments):
+        raise FetchFail("notvideo")
 
     tries: list[str] = []
     for seg in list(reversed(segments[-2:])) + [segments[0]]:
@@ -252,6 +287,8 @@ def check_mpd(headers_lower: dict, body: bytes) -> str:
 
 
 def check_url(url: str, depth: int = 0) -> str:
+    if AUDIO_URL_RE.search(url):
+        raise FetchFail("notvideo")
     status, headers, body, final_url = get(url, MANIFEST_LIMIT)
     headers = save_headers(headers)
     if status == 204:
@@ -263,6 +300,8 @@ def check_url(url: str, depth: int = 0) -> str:
         raise FetchFail("html")
 
     ctype = (headers.get("content-type") or "").lower()
+    if ctype.startswith("audio/"):
+        raise FetchFail("notvideo")
     head = body.lstrip(b"\xef\xbb\xbf \t\r\n")[:128]
     is_m3u = (
         head.startswith(b"#EXTM3U")
