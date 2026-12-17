@@ -22,7 +22,7 @@ SITE_PREF = {
     "nz": ["nzxmltv.com", "sky.co.nz"],
 }
 
-MJH_PATH = {"pluto": "PlutoTV/us", "samsung": "SamsungTVPlus/us", "roku": "Roku/all"}
+MJH_PATH = {"pluto": "PlutoTV/us", "samsung": "SamsungTVPlus/us", "roku": "Roku/all", "all": "all"}
 
 
 def slug(name: str) -> str:
@@ -148,13 +148,16 @@ def main() -> int:
                 tvg_id = f"{tvg_id}-{slug(base)}"
             seen_ids[tvg_id] = name
 
+            logo = item.get("logo") or chosen.get("logo") or next(
+                (c.get("logo", "") for c in ranked if c.get("logo")), ""
+            )
             out.append(
                 {
                     "group": group,
                     "name": name,
                     "tvg_id": tvg_id,
                     "url": chosen["url"],
-                    "logo": chosen["logo"],
+                    "logo": logo,
                     "source": chosen["source"],
                     "source_id": chosen["id"],
                     "country": country,

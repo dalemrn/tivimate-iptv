@@ -16,7 +16,7 @@
 
 groups:
   News:
-    - { name: CNN, id: CNN.us }
+    - { name: CNN, id: CNN.us, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cnn-us.png" }
     - { name: Fox Business Network, id: FoxBusinessNetwork.us }
     - { name: HLN, id: HLN.us }
     - { name: Newsmax, id: Newsmax2.us }
@@ -43,6 +43,10 @@ groups:
     - { name: One America News Network, id: OneAmericaNewsNetwork.us }
     - { name: CNBC UK (UK), id: CNBCUK.uk }
     - { name: Ici RDI (Canada), id: IciRDI.ca, geo: true }
+    - { name: "BBC News (UK)", id: BBCNews.uk, stream: "North America", guide: "mjh:PlutoTV/us#65d92a8c8b24c80008e285c0" }
+    - { name: "CBS News Boston", id: CBSNewsBoston.us }
+    - { name: "CBS News Miami", id: CBSNewsMiami.us }
+    - { name: "USA TODAY", id: USATODAY.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-60df3e18541143002f3b8607" }
 
   Sports:
     - { name: ESPN, id: ESPN.us }
@@ -51,10 +55,10 @@ groups:
     - { name: 'ESPN8: The Ocho', id: ESPN8TheOcho.us }
     - { name: SEC Network, id: SECNetwork.us }
     - { name: Big Ten Network, id: BigTenNetwork.us }
-    - { name: NBA TV, id: NBATV.us }
+    - { name: NBA TV, id: NBATV.us, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-tv-us.png" }
     - { name: NHL Network, id: NHLNetwork.us }
     - { name: Tennis Channel, id: TennisChannel.us, url: "http://23.237.104.106:8080/USA_TENNIS/index.m3u8", quality: 720p }
-    - { name: CBS Sports HQ, id: CBSSportsHQ.us }
+    - { name: CBS Sports HQ, id: CBSSportsHQ.us, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-sports-hq-us.png" }
     - { name: CBS Sports Golazo Network, id: CBSSportsGolazoNetwork.us }
     - { name: Stadium, id: Stadium.us, guide: "tvpassport:stadium-college-sports--central/3351" }
     - { name: Fox Sports 1, id: FoxSports1.us }
@@ -70,6 +74,8 @@ groups:
     - { name: Racing.com (Australia), id: Racingcom.au, guide: "mjh:au/Sydney/epg#mjh-racing-fast" }
     - { name: NBC Sports NOW, id: NBCSportsNOW.us, guide: "mjh:PlutoTV/us#6549306c83595c000815a696" }
     - { name: Fubo Sports Network, id: FuboSportsNetwork.us, guide: "mjh:SamsungTVPlus/us#USAJ2200023Z0" }
+    - { name: "T2", id: TennisChannel2.us, url: "https://amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv/playlist.m3u8", quality: 1080p, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC600001QL_20260707T035924SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBC600001QL" }
+    - { name: "Pickleball TV", id: PickleballTV.us, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD4200016QR_20240520T220130SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBD4200016QR" }
 
   Networks:
     - { name: ABC, id: ABC.us }
@@ -85,7 +91,7 @@ groups:
     - { name: BBC One (UK), id: BBCOne.uk, url: "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8?bitrate=3192000&audioId=1&videoId=8", quality: 540p }
     - { name: BBC Two (UK), id: BBCTwo.uk }
     - { name: BBC Three (UK), id: BBCThree.uk }
-    - { name: BBC Four (UK), id: BBCFour.uk }
+    - { name: BBC Four (UK), id: BBCFour.uk, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-four-uk.png" }
     - { name: STV (UK), id: STV.uk }
     - { name: Channel 4 (UK), id: Channel4.uk }
     - { name: Channel 5 (UK), id: Channel5.uk }
@@ -113,7 +119,7 @@ groups:
 
   Entertainment:
     - { name: USA Network, id: USANetwork.us, url: "http://4.30.180.36:8420/usa/index.m3u8?token=test", quality: 1080p }
-    - { name: TNT, id: TNT.us }
+    - { name: TNT, id: TNT.us, url: "https://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8", quality: 720p, geo: true }
     - { name: TBS, id: TBS.us }
     - { name: Bravo, id: Bravo.us }
     - { name: 'E!', id: E.us }
@@ -148,6 +154,36 @@ groups:
     - { name: Love Nature (Canada), id: LoveNature.ca, url: "https://pb-ehs1glsha1juy.akamaized.net/Love_Nature_4K.m3u8", quality: 2160p, guide: "ontvtonight.com:ca#69029990/love-nature" }
     - { name: Wild TV (Canada), id: WildTV.ca }
     - { name: HGTV (New Zealand), id: HGTV.nz, guide: "mjh:nz/epg#mjh-sky-hgtv" }
+    - { name: "TV Land Drama", id: TVLandDrama.us, logo: "https://images.pluto.tv/channels/5d40bebc5e3d2750a2239d7e/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5d40bebc5e3d2750a2239d7e" }
+    - { name: "Buzzr", id: Buzzr.us }
+    - { name: "ION Plus", id: IONPlus.us, guide: "mjh:Roku/all#ec00d5b4b8e651b499d3063f48d9e516" }
+    - { name: "Bounce XL", id: BounceXL.us }
+    - { name: "Baywatch", id: Baywatch.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-63e63f20abacad42ed3d1acf" }
+    - { name: "Degrassi", id: Degrassi.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-636d5aa3dc2c550b145ed422" }
+    - { name: "Doctor Who Classic", id: DoctorWhoClassic.us }
+    - { name: "Heartland", id: Heartland.us }
+    - { name: "Midsomer Murders", id: MidsomerMurders.us }
+    - { name: "Hell's Kitchen", id: HellsKitchen.us }
+    - { name: "Mythbusters", id: Mythbusters.us }
+    - { name: "Duck Dynasty", id: DuckDynasty.us }
+    - { name: "Fear Factor", id: FearFactor.us }
+    - { name: "Deal or No Deal", id: DealorNoDeal.us }
+    - { name: "The Price Is Right", id: ThePriceIsRight.us, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-63e63d26abacad42ed3d1acd" }
+    - { name: "Nosey", id: Nosey.us }
+    - { name: "RetroCrush", id: RetroCrush.us }
+
+  Comedy:
+    - { name: "TV Land Sitcoms", id: TVLandSitcoms.us, logo: "https://images.pluto.tv/channels/5c2d64ffbdf11b71587184b8/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5c2d64ffbdf11b71587184b8" }
+    - { name: "Pluto TV Comedy (Canada)", id: PlutoTVComedy.us, stream: "CA", logo: "https://images.pluto.tv/channels/62e92178946c8000079a3160/colorLogoPNG.png", guide: "mjh:PlutoTV/ca#62e92178946c8000079a3160" }
+    - { name: "The Conners", id: TheConners.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-6668b7a5e4f56766e556a415" }
+    - { name: "Are We There Yet?", id: AreWeThereYet.us }
+    - { name: "Weeds & Nurse Jackie", id: WeedsNurseJackie.us, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-66915d35086cb6d46eae12c8" }
+    - { name: "Anger Management Channel", id: AngerManagementChannel.us }
+    - { name: "Comedy Dynamics", id: ComedyDynamics.us }
+    - { name: "FailArmy", id: FailArmy.us }
+    - { name: "Just for Laughs Gags", id: JustforLaughsGags.us }
+    - { name: "Always Funny Videos", id: AlwaysFunnyVideos.us }
+    - { name: "Mystery Science Theater 3000", id: MysteryScienceTheater3000.us }
 
   Movies:
     - { name: TCM, id: TCM.us }
@@ -157,21 +193,28 @@ groups:
     - { name: Sony Movies, id: SonyMovies.us, guide: "tvpassport:sony-movies-hd/33741" }
     - { name: 'Movies!', id: Movies.us, url: "http://4.30.180.36:8420/movies/index.m3u8?token=test", quality: 720p, guide: "tvpassport:movies-k14hc-d2-prescott-az/35568" }
     - { name: MovieSphere, id: MovieSphere.us }
-    - { name: FilmRise Westerns, id: FilmRiseWestern.us, guide: "mjh:SamsungTVPlus/us#USBB32000196O" }
+    - { name: FilmRise Westerns, id: FilmRiseWestern.us, guide: "mjh:SamsungTVPlus/us#USBB32000196O", logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBB32000196O_20260421T133834SQUARE.png" }
     - { name: Cinevault 80s, id: Cinevault80s.us }
     - { name: Paramount Movie Channel, id: ParamountMovieChannel.us }
     - { name: Hallmark Movies & More, id: HallmarkMoviesMore.us }
     - { name: Lifetime Movies, id: LifetimeMovies.us, url: "http://23.237.104.27:8080/USA_LMN/index.m3u8" }
-    - { name: ElectricNOW, id: ElectricNow.us }
+    - { name: ElectricNOW, id: ElectricNow.us, logo: "https://provider-static.plex.tv/epg/cms/production/7685b801-1ef6-4098-947a-4ccada912e33/Electric_Now_Logo_For_Dark_Background_EN.png" }
     - { name: SBS World Movies (Australia), id: SBSWorldMovies.au, guide: "mjh:au/Sydney/epg#mjh-sbs-4syd" }
+    - { name: "50 Cent Action", id: 50CentAction.us }
+    - { name: "Ebony TV by Lionsgate", id: EbonyTVbyLionsgate.us }
+    - { name: "Maverick Black Cinema", id: MaverickBlackCinema.us }
+    - { name: "Nolly Africa (UK)", id: NollyAfrica.uk }
+    - { name: "OuterSphere", id: OuterSphere.us }
+    - { name: "Scares by Shudder", id: ScaresbyShudder.us }
+    - { name: "Dark Matter TV", id: DarkMatterTV.us }
 
   Kids:
     - { name: Cartoon Network, id: CartoonNetwork.us, url: "http://212.5.144.156:8080/cartoon/index.m3u8", quality: 720p, geo: false }
     - { name: Nickelodeon Pluto TV, id: NickelodeonPlutoTV.us }
     - { name: Nicktoons, id: Nicktoons.us }
     - { name: Nick Jr., id: NickJr.us }
-    - { name: Disney Junior, id: DisneyJunior.us, url: "https://tvsen5.aynaott.com/disney/index.m3u8" }
-    - { name: Discovery Family, id: DiscoveryFamily.us, url: "https://tvsen5.aynaott.com/discoveryfamily/index.m3u8", quality: 720p, guide: "tvpassport:discovery-family-channel-hd/8518" }
+    - { name: Disney Junior, id: DisneyJunior.us, url: "https://tvsen5.aynaott.com/disney/index.m3u8", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/disney-jr-us.png" }
+    - { name: Discovery Family, id: DiscoveryFamily.us, url: "https://tvsen5.aynaott.com/discoveryfamily/index.m3u8", quality: 720p, guide: "tvpassport:discovery-family-channel-hd/8518", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/discovery-family-us.png" }
     - { name: Boomerang, id: Boomerang.us }
     - { name: BabyFirst, id: BabyFirst.us }
     - { name: Kartoon Channel!, id: KartoonChannel.us }
@@ -185,6 +228,9 @@ groups:
     - { name: Pop (UK), id: Pop.uk }
     - { name: Tiny Pop (UK), id: TinyPop.uk }
     - { name: ABC Kids (Australia), id: ABCKids.au, guide: "mjh:au/Sydney/epg#mjh-abc-kids" }
+    - { name: "Baby Shark TV", id: BabySharkTV.us }
+    - { name: "Mr Bean Animated (UK)", id: MrBeanAnimated.uk }
+    - { name: "Dove Channel", id: DoveChannel.us }
 
   Documentaries:
     - { name: Discovery Channel, id: DiscoveryChannel.us }
@@ -202,6 +248,26 @@ groups:
     - { name: PBS Travel, id: PBSTravel.us }
     - { name: PBS Retro, id: PBSRetro.us }
     - { name: PBS Antiques Roadshow, id: PBSAntiquesRoadshow.us }
+    - { name: "BBC Earth (UK)", id: BBCEarth.uk, logo: "https://images.pluto.tv/channels/656535fc2c46f30008870fae/colorLogoPNG.png", guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-6414a73254c537d12d8073d7" }
+    - { name: "History Hit (UK)", id: HistoryHit.uk }
+    - { name: "Real Wild (UK)", id: RealWild.uk, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-63584a0cf8e2be1350f802a4" }
+    - { name: "Court TV", id: CourtTV.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-6245d867ddf1ba983d5b8bf8" }
+    - { name: "Law & Crime", id: LawCrime.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-5eea605674085f0040ddc79d" }
+    - { name: "Cold Case Files", id: ColdCaseFiles.us }
+    - { name: "BritBox Mysteries", id: BritBoxMysteries.us }
+
+  Lifestyle:
+    - { name: "America's Test Kitchen", id: AmericasTestKitchen.us }
+    - { name: "BBC Food", id: BBCFood.us }
+    - { name: "Tastemade", id: Tastemade.us }
+    - { name: "The Jamie Oliver Channel", id: TheJamieOliverChannel.us }
+    - { name: "Antiques Roadshow UK", id: AntiquesRoadshowUK.us }
+    - { name: "Antiques Road Trip", id: AntiquesRoadTrip.us }
+    - { name: "This Old House", id: ThisOldHouse.us }
+    - { name: "Homes Under Hammer", id: HomesUnderHammer.us }
+    - { name: "At Home with Family Handyman", id: AtHomewithFamilyHandyman.us }
+    - { name: "The Pet Collective", id: ThePetCollective.us }
+    - { name: "PowerNation TV", id: PowerNationTV.us }
 
   Music:
     - { name: MTV, id: MTV.us }
@@ -218,19 +284,21 @@ groups:
     - { name: Vevo R&B, id: VevoRB.us, url: "https://amg00056-vevotv-vevornb-vizious-emf6z.amagi.tv/playlist/amg00056-vevotv-vevornb-vizious/playlist.m3u8", quality: 1080p }
     - { name: Now 70s (UK), id: Now70s.uk }
     - { name: Now 80s (UK), id: Now80s.uk }
+    - { name: "NOW Rock (UK)", id: NOWRock.uk, guide: "mjh:PlutoTV/gb#6568a78d635c3c0008765f41" }
+    - { name: "Vevo Country", id: VevoCountry.us }
 
   PBS:
-    - { name: PBS East, id: PBS.East.us, guide: "tvpassport:pbs--network-hd--eastern/4259" }
-    - { name: PBS West, id: PBS.West.us, guide: "tvpassport:pbs--network-hd--pacific/4260" }
-    - { name: PBS Kids Eastern/Central, id: PBSKids.East.us, url: "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8", guide: "tvpassport:pbs-kids-247/31867" }
-    - { name: PBS Kids Mountain, id: PBSKids.Mountain.us, guide: "shift:+2h:pbs-kids-eastern-central" }
-    - { name: PBS Kids Pacific, id: PBSKids.Pacific.us, guide: "shift:+3h:pbs-kids-eastern-central" }
-    - { name: PBS Kids Alaska, id: PBSKids.Alaska.us, guide: "shift:+5h:pbs-kids-eastern-central" }
-    - { name: PBS Milwaukee (WMVT), id: PBS.KETS.us, url: "https://wmvtdt.lls.pbs.org/wmvtdt-hls.m3u8", guide: "tvpassport:pbs-wmvt-milwaukee-wi-hd/6854" }
-    - { name: PBS Los Angeles (KCET), id: PBS.KHET.us, url: "https://kcetdt.lls.pbs.org/kcetdt-hls.m3u8", guide: "tvpassport:kcet-los-angeles-ca-hd/4804" }
-    - { name: PBS Arizona Life (KAET), id: PBS.KUON.us, url: "https://kaetdt2.lls.pbs.org/kaetdt2-hls.m3u8", guide: "tvpassport:pbs-life-kaet-dt2-phoenix-az/6322" }
-    - { name: PBS Missouri (KMOS), id: PBS.KMOS.us, guide: "tvpassport:pbs-kmos-warrensburg-mo-hd/8882" }
-    - { name: PBS West Palm Beach (WXEL), id: PBS.WNJT.us, url: "https://wxeldt.lls.pbs.org/wxeldt-hls.m3u8", guide: "tvpassport:pbs-wxel-west-palm-beach-fl-hd/8255" }
-    - { name: PBS Maryland (WMPB), id: PBS.WMPB.us, guide: "tvpassport:pbs-wmpb-baltimore-md-hd/7067" }
-    - { name: PBS Create, id: PBS.Create.us, guide: "tvpassport:create-kmos-dt2-warrensburg-mo-hd/19951" }
+    - { name: PBS East, id: PBS.East.us, guide: "tvpassport:pbs--network-hd--eastern/4259", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
+    - { name: PBS West, id: PBS.West.us, guide: "tvpassport:pbs--network-hd--pacific/4260", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
+    - { name: PBS Kids Eastern/Central, id: PBSKids.East.us, url: "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8", guide: "tvpassport:pbs-kids-247/31867", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-kids-dot-icon-us.png" }
+    - { name: PBS Kids Mountain, id: PBSKids.Mountain.us, guide: "shift:+2h:pbs-kids-eastern-central", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-kids-dot-icon-us.png" }
+    - { name: PBS Kids Pacific, id: PBSKids.Pacific.us, guide: "shift:+3h:pbs-kids-eastern-central", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-kids-dot-icon-us.png" }
+    - { name: PBS Kids Alaska, id: PBSKids.Alaska.us, guide: "shift:+5h:pbs-kids-eastern-central", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-kids-dot-icon-us.png" }
+    - { name: PBS Milwaukee (WMVT), id: PBS.KETS.us, url: "https://wmvtdt.lls.pbs.org/wmvtdt-hls.m3u8", guide: "tvpassport:pbs-wmvt-milwaukee-wi-hd/6854", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
+    - { name: PBS Los Angeles (KCET), id: PBS.KHET.us, url: "https://kcetdt.lls.pbs.org/kcetdt-hls.m3u8", guide: "tvpassport:kcet-los-angeles-ca-hd/4804", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
+    - { name: PBS Arizona Life (KAET), id: PBS.KUON.us, url: "https://kaetdt2.lls.pbs.org/kaetdt2-hls.m3u8", guide: "tvpassport:pbs-life-kaet-dt2-phoenix-az/6322", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
+    - { name: PBS Missouri (KMOS), id: PBS.KMOS.us, guide: "tvpassport:pbs-kmos-warrensburg-mo-hd/8882", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
+    - { name: PBS West Palm Beach (WXEL), id: PBS.WNJT.us, url: "https://wxeldt.lls.pbs.org/wxeldt-hls.m3u8", guide: "tvpassport:pbs-wxel-west-palm-beach-fl-hd/8255", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
+    - { name: PBS Maryland (WMPB), id: PBS.WMPB.us, guide: "tvpassport:pbs-wmpb-baltimore-md-hd/7067", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
+    - { name: PBS Create, id: PBS.Create.us, guide: "tvpassport:create-kmos-dt2-warrensburg-mo-hd/19951", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/create-us.png" }
     - { name: PBS America (UK), id: PBSAmerica.uk }

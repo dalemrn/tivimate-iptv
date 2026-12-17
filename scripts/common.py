@@ -68,7 +68,17 @@ def parse_m3u(text: str) -> list[dict]:
                 "logo": attrs.get("tvg-logo", ""),
                 "group_raw": attrs.get("group-title", ""),
                 "name": name,
+                "user_agent": "",
+                "referrer": "",
             }
+        elif line.startswith("#EXTVLCOPT:"):
+            if pending is not None and "=" in line:
+                key, _, value = line.split(":", 1)[1].partition("=")
+                key = key.strip().lower()
+                if key == "http-user-agent":
+                    pending["user_agent"] = value.strip()
+                elif key in ("http-referrer", "http-referer"):
+                    pending["referrer"] = value.strip()
         elif line.startswith("#"):
             continue
         elif pending is not None:
