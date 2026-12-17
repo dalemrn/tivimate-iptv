@@ -97,6 +97,28 @@ QUALITY_RE = re.compile(r"\((\d{3,4}p)\)")
 TAG_RE = re.compile(r"\[[^\]]*\]")
 MARK_RE = re.compile(r"[ⓎⓈⒼⓉⒻⓃ]")
 UA_LIKE = re.compile(r"Mozilla|Safari|Chrome/\d|Gecko", re.I)
+AUDIO_URL_RE = re.compile(
+    r"\.(?:mp3|aac|m4a|ogg|oga|opus|flac|wav|wma)(?:$|[?#])", re.I
+)
+RADIO_NAME_RE = re.compile(
+    r"(?:\bradio\b|\b\d{2,3}(?:\.\d)?\s*fm\b|\bfm\s*\d{2,3}(?:\.\d)?\b|\bam\s\d{3,4}\b)",
+    re.I,
+)
+# TV brands that contain the word "radio" but are television channels.
+TV_RADIO_BRAND_RE = re.compile(
+    r"\bradio[- ]?(?:canada|t[eé]l[eé]|t[eé]l[eé]vision|tv)\b", re.I
+)
+
+
+def is_radio_entry(name: str, url: str = "", categories=None) -> bool:
+    """True for radio/audio-only entries that should never enter the lineup."""
+    cats = {str(c).lower() for c in (categories or [])}
+    if cats & {"radio", "audio"}:
+        return True
+    if AUDIO_URL_RE.search(url or ""):
+        return True
+    text = name or ""
+    return bool(RADIO_NAME_RE.search(text) and not TV_RADIO_BRAND_RE.search(text))
 
 
 def clean_name(name: str) -> str:

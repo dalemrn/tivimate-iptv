@@ -12,6 +12,7 @@ from common import (
     base_id,
     clean_name,
     country_of,
+    is_radio_entry,
     load_json,
     norm_name,
     parse_m3u,
@@ -118,6 +119,7 @@ def main() -> int:
 
     entries: list[dict] = []
     by_key: dict[tuple[str, str], dict] = {}
+    radio_excluded = 0
 
     ids_by_norm: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for c in load_json("channels.json"):
@@ -136,6 +138,7 @@ def main() -> int:
         return matches[0] if len(matches) == 1 else ""
 
     def add(src: str, e: dict, *, force_id: str | None = None, default_country: str = "") -> None:
+        nonlocal radio_excluded
         url = e.get("url", "")
         if not url:
             return
@@ -169,6 +172,10 @@ def main() -> int:
         elif src == "mjh_all":
             mjh_id = raw_id or cid
             mjh_svc = "all"
+
+        if is_radio_entry(name, url, meta.get("categories")):
+            radio_excluded += 1
+            return
 
         key = (cid or norm_name(name), url)
         if key in by_key:
@@ -341,6 +348,7 @@ def main() -> int:
         "needs_headers": sum(1 for e in entries if e["needs_headers"]),
         "closed": sum(1 for e in entries if e["closed"]),
         "nsfw": sum(1 for e in entries if e["nsfw"]),
+        "radio_excluded": radio_excluded,
     }
     write_json(DATA / "stats.json", stats)
     print(json.dumps(stats, indent=1))

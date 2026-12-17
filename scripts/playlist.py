@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-from common import DATA, PUBLIC, format_display_name
+from common import DATA, PUBLIC, format_display_name, is_radio_entry
 
 
 def main() -> int:
@@ -16,7 +16,11 @@ def main() -> int:
     if epg_url:
         header += f' x-tvg-url="{epg_url}"'
     lines = [header]
+    skipped_radio = 0
     for item in lineup:
+        if is_radio_entry(item.get("name", ""), item.get("url", "")):
+            skipped_radio += 1
+            continue
         attrs = [f'tvg-id="{item["tvg_id"]}"']
         if item.get("logo"):
             attrs.append(f'tvg-logo="{item["logo"]}"')
@@ -29,7 +33,10 @@ def main() -> int:
 
     out = PUBLIC / "playlist.m3u"
     out.write_text("\n".join(lines) + "\n", "utf-8")
-    print(f"wrote {out} ({len(lineup)} channels, {out.stat().st_size / 1024:.0f} KiB)")
+    written = len(lineup) - skipped_radio
+    print(f"wrote {out} ({written} channels, {out.stat().st_size / 1024:.0f} KiB)")
+    if skipped_radio:
+        print(f"skipped {skipped_radio} radio/audio-only entries")
     return 0
 
 
