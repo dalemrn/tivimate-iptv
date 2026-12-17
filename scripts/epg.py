@@ -345,6 +345,9 @@ def main() -> int:
         print(f"  no programmes ({len(missing)}): {', '.join(i['name'] for i in missing)}")
     if stale:
         print(f"  stale only ({len(stale)}): {', '.join(stale)}")
+    if missing or stale:
+        print("ERROR: EPG coverage must be 100% and fresh for every channel")
+        return 1
     return 0
 
 
