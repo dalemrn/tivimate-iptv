@@ -114,6 +114,34 @@ def main() -> int:
                     c.get("categories"),
                 )
             ]
+            if not cands and item.get("url"):
+                # Curated entries can point directly at a verified stream even
+                # when the channel has no indexed upstream candidate.
+                cc = base.rsplit(".", 1)[-1].lower() if "." in base else "us"
+                if cc not in SITE_PREF:
+                    cc = "us"
+                cands = [
+                    {
+                        "source": "custom",
+                        "fast": False,
+                        "id": base,
+                        "base": base,
+                        "name": name,
+                        "raw_name": name,
+                        "url": item["url"],
+                        "logo": item.get("logo", ""),
+                        "country": cc,
+                        "quality": item.get("quality", ""),
+                        "labels": [],
+                        "geo": bool(item.get("geo", False)),
+                        "not24": False,
+                        "needs_headers": False,
+                        "epg_sites": sorted(guide_index.get(base, {})),
+                        "categories": [],
+                        "mjh_id": None,
+                        "mjh_svc": None,
+                    }
+                ]
             if not cands:
                 missing.append(f"{group}: {name} ({base})")
                 continue
@@ -131,7 +159,14 @@ def main() -> int:
                 # A custom URL must not inherit the old anchor stream's
                 # geo label; the probe will mark it if it fails geo-like.
                 custom["geo"] = bool(item["geo"]) if "geo" in item else False
-                ranked = [custom] + [c for c in ranked if c["url"] != custom["url"]]
+                if item.get("fallback") is False:
+                    # Explicitly pinned feed: never substitute another stream
+                    # (for example a signed-language variant of a channel).
+                    ranked = [custom]
+                else:
+                    ranked = [custom] + [
+                        c for c in ranked if c["url"] != custom["url"]
+                    ]
                 chosen = custom
             elif "geo" in item:
                 pinned = dict(chosen)

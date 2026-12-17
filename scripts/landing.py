@@ -36,19 +36,6 @@ PAGE = """<!doctype html>
 <pre>Playlist URL: {playlist_url}
 EPG URL:      {epg_url}</pre>
 
-<h2>Video on Demand (optional)</h2>
-<p>TiviMate's native Movies and Series tabs require an Xtream Codes source. For
-public-domain films and TV from the Internet Archive, add Archive Watch as a
-separate Xtream Codes playlist (public, no signup):</p>
-<pre>Server:   https://archivewatch-pulse.benwilkoff.workers.dev
-Username: archivewatch
-Password: archivewatch</pre>
-<p>Alternatively, add its combined VOD/live M3U as a second playlist:
-<a href="https://archivewatch.org/feeds/archivewatch.m3u">archivewatch.org/feeds/archivewatch.m3u</a>
-(flat list rather than TiviMate's Movies/Series tabs). VOD is separate from the
-live playlist and EPG above. The live playlist contains no radio or audio-only
-streams.</p>
-
 <h2>Groups</h2>
 <table>
 <tr><th>Group</th><th>Channels</th></tr>

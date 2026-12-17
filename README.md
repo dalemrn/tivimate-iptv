@@ -4,7 +4,7 @@ A curated IPTV playlist and matching XMLTV guide for TiviMate, rebuilt nightly b
 GitHub Actions and published to GitHub Pages.
 
 - **Scope:** US, UK, Canada, Australia, Ireland, New Zealand
-- **Size:** 266 channels across 11 groups
+- **Size:** 278 channels across 11 groups
 - **Groups:** News, Sports, Networks, Entertainment, Comedy, Movies, Kids, Documentaries, Lifestyle, Music, PBS
 - **No radio:** audio-only and radio stations are filtered out
 
@@ -16,24 +16,6 @@ GitHub Actions and published to GitHub Pages.
 | `epg.xml` | XMLTV guide matching the playlist `tvg-id`s |
 | `epg.xml.gz` | Gzipped guide (use this URL in TiviMate) |
 | `index.html` | Landing page with the URLs |
-
-## Video on Demand (optional)
-
-TiviMate's native **Movies** and **Series** tabs require an Xtream Codes source;
-M3U playlists only expose live-style entries. For free, legal VOD, use
-[Archive Watch](https://archivewatch.org/), which streams public-domain films
-and TV hosted on the Internet Archive. Add it as a **separate** Xtream Codes
-playlist in TiviMate:
-
-- **Server:** `https://archivewatch-pulse.benwilkoff.workers.dev`
-- **Username:** `archivewatch`
-- **Password:** `archivewatch`
-
-These credentials are published publicly by Archive Watch for its own free
-catalogue. Alternatively add its combined VOD/live M3U as a second playlist:
-`https://archivewatch.org/feeds/archivewatch.m3u` (flat list, not native
-Movies/Series tabs). VOD is kept separate from this repo's live playlist and
-EPG; no live playlist entries are audio-only or radio.
 
 ## How it works
 
@@ -52,6 +34,7 @@ scripts/build.py    run everything
 
 Edit `config/lineup.yml`. Each entry is `{ name, id }` plus optional `stream`
 (regex selecting a feed when an id has several), `url`, `quality`, `geo`,
+`fallback: false` (never substitute another stream for the pinned `url`),
 `logo`, `guide` (source override) and `tvg_id` (override the generated id).
 
 ### Guide sources

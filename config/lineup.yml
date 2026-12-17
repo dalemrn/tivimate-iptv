@@ -46,7 +46,9 @@ groups:
     - { name: "BBC News (UK)", id: BBCNews.uk, stream: "North America", guide: "mjh:PlutoTV/us#65d92a8c8b24c80008e285c0" }
     - { name: "CBS News Boston", id: CBSNewsBoston.us }
     - { name: "CBS News Miami", id: CBSNewsMiami.us }
-    - { name: "USA TODAY", id: USATODAY.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-60df3e18541143002f3b8607" }
+    - { name: "USA TODAY", id: USATODAY.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-60df3e18541143002f3b8607" }
+    - { name: "Inside Edition", id: InsideEdition.us, url: "https://dai.google.com/linear/hls/event/Y2DMgfclT3S2nNxANeIawA/master.m3u8", guide: "mjh:Roku/all#d4a795f8590d54218069b495d273ac5a", logo: "https://image-resizer-cloud-cdn.api.cms.amdvids.com/image/F18D7F32-BC3A-444E-BB73-8F5336F53EFC/3-1x1.png" }
+    - { name: "TYT", id: TYTNetwork.us, url: "https://amg01220-amg01220c1-tclideo-na-4970.playouts.now.amagi.tv/playlist/amg01220-theyoungturksfast-tyt-tclideona/playlist.m3u8", guide: "mjh:SamsungTVPlus/us#USBA30002142", logo: "https://image.xumo.com/v1/channels/channel/99991147/300x300.webp?type=color_onBlack" }
 
   Sports:
     - { name: ESPN, id: ESPN.us }
@@ -78,10 +80,10 @@ groups:
     - { name: "Pickleball TV", id: PickleballTV.us, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD4200016QR_20240520T220130SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBD4200016QR" }
 
   Networks:
-    - { name: ABC, id: ABC.us }
-    - { name: CBS, id: CBS.us }
-    - { name: NBC, id: NBC.us, url: "https://nbculocallive.akamaized.net/hls/live/2037498/miami/stream1/master.m3u8" }
-    - { name: Fox Detroit (WJBK), id: Fox.us, stream: "WJBK" }
+    - { name: ABC, id: ABC.us, url: "http://4.30.180.36:8420/abc/index.m3u8?token=test", quality: 720p }
+    - { name: CBS, id: CBS.us, url: "http://4.30.180.36:8420/cbs/index.m3u8?token=test", quality: 720p }
+    - { name: NBC, id: NBC.us, url: "http://4.30.180.36:8420/nbc/index.m3u8?token=test", quality: 720p }
+    - { name: Fox, id: Fox.us, url: "http://fl2.moveonjoy.com/FOX_EAST/index.m3u8", quality: 720p, fallback: false }
     - { name: The CW, id: TheCW.us }
     - { name: ION Television, id: IONTV.us }
     - { name: CTV (Canada), id: CTV.ca, stream: "CFTO", url: "http://main.light-ott.net:80/play/live.php?mac=00:1A:79:14:B4:DD&stream=907256&extension=ts&play_token=MieI7tgHmi", guide: "tvpassport:ctv-cfto-toronto-on-hd/2814" }
@@ -89,7 +91,7 @@ groups:
     - { name: CBC Television (Canada), id: CBCTelevision.ca, stream: "CBAT|CBC Television", guide: "tvpassport:cbc--network-hd/14173" }
     - { name: TVA (Canada), id: TVA.ca, guide: "tvpassport:tva-cftm-montreal-hd/5934" }
     - { name: BBC One (UK), id: BBCOne.uk, url: "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8?bitrate=3192000&audioId=1&videoId=8", quality: 540p }
-    - { name: BBC Two (UK), id: BBCTwo.uk }
+    - { name: BBC Two (UK), id: BBCTwo.uk, url: "https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_two_hd/iptv_hd_abr_v1.m3u8", quality: 720p, geo: true, fallback: false, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/BBC_Two_logo_2021.svg/960px-BBC_Two_logo_2021.svg.png" }
     - { name: BBC Three (UK), id: BBCThree.uk }
     - { name: BBC Four (UK), id: BBCFour.uk, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-four-uk.png" }
     - { name: STV (UK), id: STV.uk }
@@ -158,8 +160,8 @@ groups:
     - { name: "Buzzr", id: Buzzr.us }
     - { name: "ION Plus", id: IONPlus.us, guide: "mjh:Roku/all#ec00d5b4b8e651b499d3063f48d9e516" }
     - { name: "Bounce XL", id: BounceXL.us }
-    - { name: "Baywatch", id: Baywatch.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-63e63f20abacad42ed3d1acf" }
-    - { name: "Degrassi", id: Degrassi.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-636d5aa3dc2c550b145ed422" }
+    - { name: "Baywatch", id: Baywatch.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-63e63f20abacad42ed3d1acf" }
+    - { name: "Degrassi", id: Degrassi.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-636d5aa3dc2c550b145ed422" }
     - { name: "Doctor Who Classic", id: DoctorWhoClassic.us }
     - { name: "Heartland", id: Heartland.us }
     - { name: "Midsomer Murders", id: MidsomerMurders.us }
@@ -175,7 +177,7 @@ groups:
   Comedy:
     - { name: "TV Land Sitcoms", id: TVLandSitcoms.us, logo: "https://images.pluto.tv/channels/5c2d64ffbdf11b71587184b8/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5c2d64ffbdf11b71587184b8" }
     - { name: "Pluto TV Comedy (Canada)", id: PlutoTVComedy.us, stream: "CA", logo: "https://images.pluto.tv/channels/62e92178946c8000079a3160/colorLogoPNG.png", guide: "mjh:PlutoTV/ca#62e92178946c8000079a3160" }
-    - { name: "The Conners", id: TheConners.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-6668b7a5e4f56766e556a415" }
+    - { name: "The Conners", id: TheConners.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6668b7a5e4f56766e556a415" }
     - { name: "Are We There Yet?", id: AreWeThereYet.us }
     - { name: "Weeds & Nurse Jackie", id: WeedsNurseJackie.us, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-66915d35086cb6d46eae12c8" }
     - { name: "Anger Management Channel", id: AngerManagementChannel.us }
@@ -194,6 +196,11 @@ groups:
     - { name: 'Movies!', id: Movies.us, url: "http://4.30.180.36:8420/movies/index.m3u8?token=test", quality: 720p, guide: "tvpassport:movies-k14hc-d2-prescott-az/35568" }
     - { name: MovieSphere, id: MovieSphere.us }
     - { name: FilmRise Westerns, id: FilmRiseWestern.us, guide: "mjh:SamsungTVPlus/us#USBB32000196O", logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBB32000196O_20260421T133834SQUARE.png" }
+    - { name: "CineLife", id: CineLife.us, url: "https://magnolia-xumo-us.amagi.tv/hls/amagi_hls_data_magnoliaA-cinelife-xumo/CDN/master.m3u8", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-616df1e90dfa27ee465797fa", logo: "https://image.xumo.com/v1/channels/channel/99991399/300x300.webp?type=color_onBlack" }
+    - { name: "HerSphere by Lionsgate", id: HerSphere.us, url: "https://di4chcy8fb6ab.cloudfront.net/11002/88817995/hls/playlist.m3u8?ads.xumo_channelId=88817995", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-644c4bc17472b186783f35a0", logo: "https://image.xumo.com/v1/channels/channel/99951382/300x300.webp?type=color_onBlack" }
+    - { name: "Lawless by Lionsgate", id: Lawless.us, url: "https://dbrb49pjoymg4.cloudfront.net/10001/99951410/hls/playlist.m3u8?ads.xumo_channelId=99951410", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-654a6d313713a28d9f0b917f", logo: "https://image.xumo.com/v1/channels/channel/99951410/300x300.webp?type=color_onBlack" }
+    - { name: "FilmRise Action", id: FilmRiseAction.us, url: "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814502/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88814502", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-66ea0504c24d95b51b7cd189", logo: "https://images.sr.roku.com/idType/roku-trc/context/trc/id/0abef49cfd6759b18f2ce64290cbdda3/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1673450513655_HUDidentifier_filmRiseAction.png" }
+    - { name: "FilmRise Free Movies", id: FilmRiseFreeMovies.us, url: "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814500/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88814500", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-66ea085d9502c5778b828d41", logo: "https://images.sr.roku.com/idType/roku-trc/context/trc/id/d6f71998860459eca1bed73db5988330/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1673451464197_FilmRise_FreeMovies_260x147.png" }
     - { name: Cinevault 80s, id: Cinevault80s.us }
     - { name: Paramount Movie Channel, id: ParamountMovieChannel.us }
     - { name: Hallmark Movies & More, id: HallmarkMoviesMore.us }
@@ -207,6 +214,7 @@ groups:
     - { name: "OuterSphere", id: OuterSphere.us }
     - { name: "Scares by Shudder", id: ScaresbyShudder.us }
     - { name: "Dark Matter TV", id: DarkMatterTV.us }
+    - { name: "Hunter", id: Hunter.us, url: "https://linear-914.frequency.stream/dist/rakuten-uk/914/hls/master/playlist.m3u8", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-66f6b6baac1a1890ef197a4b", logo: "https://image-resizer-cloud-cdn.api.cms.amdvids.com/image/A48FFE37-5FF8-486F-B048-D8793F969F26/3-1x1.png" }
 
   Kids:
     - { name: Cartoon Network, id: CartoonNetwork.us, url: "http://212.5.144.156:8080/cartoon/index.m3u8", quality: 720p, geo: false }
@@ -248,13 +256,16 @@ groups:
     - { name: PBS Travel, id: PBSTravel.us }
     - { name: PBS Retro, id: PBSRetro.us }
     - { name: PBS Antiques Roadshow, id: PBSAntiquesRoadshow.us }
-    - { name: "BBC Earth (UK)", id: BBCEarth.uk, logo: "https://images.pluto.tv/channels/656535fc2c46f30008870fae/colorLogoPNG.png", guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-6414a73254c537d12d8073d7" }
+    - { name: "BBC Earth (UK)", id: BBCEarth.uk, logo: "https://images.pluto.tv/channels/656535fc2c46f30008870fae/colorLogoPNG.png", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6414a73254c537d12d8073d7" }
     - { name: "History Hit (UK)", id: HistoryHit.uk }
-    - { name: "Real Wild (UK)", id: RealWild.uk, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-63584a0cf8e2be1350f802a4" }
-    - { name: "Court TV", id: CourtTV.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-6245d867ddf1ba983d5b8bf8" }
-    - { name: "Law & Crime", id: LawCrime.us, guide: "mjh:Plex/us#5e20b730f2f8d5003d739db7-5eea605674085f0040ddc79d" }
+    - { name: "Real Wild (UK)", id: RealWild.uk, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-63584a0cf8e2be1350f802a4" }
+    - { name: "Court TV", id: CourtTV.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6245d867ddf1ba983d5b8bf8" }
+    - { name: "Law & Crime", id: LawCrime.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-5eea605674085f0040ddc79d" }
     - { name: "Cold Case Files", id: ColdCaseFiles.us }
     - { name: "BritBox Mysteries", id: BritBoxMysteries.us }
+    - { name: "EarthDay 365 (Canada)", id: EarthDay365.ca, url: "https://lotus.stingray.com/ads/earthday-earth001-montreal/whaletv/master.m3u8", guide: "mjh:Roku/all#0a4f2ecbb9d3f127aa5fc5f31be22842", logo: "https://images.sr.roku.com/idType/roku-trc/context/trc/id/0a4f2ecbb9d3f127aa5fc5f31be22842/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1730997018565_Info_HUD_Centered_-_E365.png" }
+    - { name: "FilmRise True Crime", id: FilmRiseTrueCrime.us, url: "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814506/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88814506", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-646e489b58898bf3be94b325", logo: "https://image-resizer-cloud-cdn.api.cms.amdvids.com/image/DDAE054E-F126-420F-89D8-72465BE2FD9A/3-1x1.png" }
+    - { name: "Extreme Jobs", id: ExtremeJobs.us, url: "https://amg00353-amg00353c51-tclideo-na-10968.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-extremejobs-tclideona/playlist.m3u8", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-690ce1d0718f73527d832927", logo: "https://image.xumo.com/v1/channels/channel/99951432/300x300.webp?type=color_onBlack" }
 
   Lifestyle:
     - { name: "America's Test Kitchen", id: AmericasTestKitchen.us }
@@ -286,6 +297,7 @@ groups:
     - { name: Now 80s (UK), id: Now80s.uk }
     - { name: "NOW Rock (UK)", id: NOWRock.uk, guide: "mjh:PlutoTV/gb#6568a78d635c3c0008765f41" }
     - { name: "Vevo Country", id: VevoCountry.us }
+    - { name: "iHeart90s", id: IHeart90s.us, url: "https://dbrb49pjoymg4.cloudfront.net/10001/9995100/hls/hls.m3u8?ads.xumo_channelId=9995100", guide: "mjh:Roku/all#13602541197d5d82883593861f697529", logo: "https://image.xumo.com/v1/channels/channel/9995100/300x300.webp?type=color_onBlack" }
 
   PBS:
     - { name: PBS East, id: PBS.East.us, guide: "tvpassport:pbs--network-hd--eastern/4259", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
