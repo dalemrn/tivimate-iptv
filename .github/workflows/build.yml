@@ -50,6 +50,9 @@ jobs:
           EPG_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/epg.xml.gz
         run: python3 scripts/build.py
 
+      - name: Verify 100% EPG coverage
+        run: python3 scripts/check_guide.py
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
