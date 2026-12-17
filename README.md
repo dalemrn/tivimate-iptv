@@ -37,6 +37,13 @@ Edit `config/lineup.yml`. Each entry is `{ name, id }` plus optional `stream`
 `fallback: false` (never substitute another stream for the pinned `url`),
 `logo`, `guide` (source override) and `tvg_id` (override the generated id).
 
+### Probe results and labels
+
+Probe statuses and geo-block labels come from the automated build sandbox, not
+the target TV. An `http403` can be a datacenter-IP block rather than a real
+geo-block, and a stream that probes OK can still buffer on a TV. Confirm
+important channels on the actual device with and without VPN.
+
 ### Guide sources
 
 1. **MJH XMLTV** (`https://i.mjh.nz/...`): Pluto, Samsung, Roku, Plex, AU and NZ
