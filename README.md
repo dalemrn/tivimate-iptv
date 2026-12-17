@@ -4,8 +4,8 @@ A curated IPTV playlist and matching XMLTV guide for TiviMate, rebuilt nightly b
 GitHub Actions and published to GitHub Pages.
 
 - **Scope:** US, UK, Canada, Australia, Ireland, New Zealand
-- **Size:** ~200 channels across 9 groups
-- **Groups:** News, Sports, Networks, Entertainment, Movies, Kids, Documentaries, Music, PBS
+- **Size:** ~265 channels across 11 groups
+- **Groups:** News, Sports, Networks, Entertainment, Comedy, Movies, Kids, Documentaries, Lifestyle, Music, PBS
 
 ## Outputs (GitHub Pages)
 
