@@ -20,7 +20,28 @@ from common import (
 )
 
 REGIONS = {"us", "uk", "ca", "au", "ie", "nz"}
-FAST_SRCS = {"pluto", "samsung", "roku", "plex", "xumo", "tubi"}
+FAST_SRCS = {
+    "pluto", "samsung", "roku", "plex", "xumo", "tubi",
+    "stirr", "vizio", "firetv", "amagi", "frequency", "sofast", "distro", "tcl",
+    "cbsn", "rakuten", "stingray", "mjh_all",
+}
+SOURCE_COUNTRY = {
+    "us": "us", "ukp": "uk", "cap": "ca", "aup": "au", "iep": "ie", "nzp": "nz",
+    "pluto": "us", "samsung": "us", "roku": "us", "plex": "us", "pbs": "us",
+    "xumo": "us", "tubi": "us", "stirr": "us", "vizio": "us", "firetv": "us",
+    "amagi": "us", "frequency": "us", "sofast": "us", "distro": "us", "tcl": "us",
+    "cbsn": "us", "pluto_uk": "uk", "samsung_uk": "uk", "rakuten_uk": "uk",
+    "bbc_uk": "uk", "pluto_ca": "ca", "samsung_ca": "ca", "stingray_ca": "ca",
+    "samsung_au": "au", "samsung_nz": "nz", "samsung_ie": "ie", "localnow": "us",
+}
+# Bare playlist names that do not normalise to their iptv-org channel name.
+NAME_ALIASES = {
+    "t2tennischannel": "TennisChannel2.us",
+    "t2tennis": "TennisChannel2.us",
+    "t2": "TennisChannel2.us",
+    "pickleballtv": "PickleballTV.us",
+    "pickleball": "PickleballTV.us",
+}
 PLUTO_RE = re.compile(r"plu-([a-f0-9]{24})")
 UA_LIKE = re.compile(r"Mozilla|Safari|Chrome/\d|Gecko", re.I)
 
@@ -90,11 +111,31 @@ def main() -> int:
         svc: {norm_name(info.get("name", "")): cid for cid, info in chans.items()}
         for svc, chans in mjh.items()
     }
+    mjh_logos = {
+        svc: {cid: info.get("logo", "") for cid, info in chans.items() if info.get("logo")}
+        for svc, chans in mjh.items()
+    }
 
     entries: list[dict] = []
     by_key: dict[tuple[str, str], dict] = {}
 
-    def add(src: str, e: dict, *, force_id: str | None = None) -> None:
+    ids_by_norm: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for c in load_json("channels.json"):
+        if c.get("country", "").lower() in REGIONS:
+            ids_by_norm[norm_name(c.get("name", ""))].append(
+                (c.get("country", "").lower(), c["id"])
+            )
+
+    def lookup_id(name: str, country: str) -> str:
+        norm = norm_name(name)
+        if norm in NAME_ALIASES:
+            return NAME_ALIASES[norm]
+        matches = [cid for cc, cid in ids_by_norm.get(norm, []) if not country or cc == country]
+        if not matches:
+            matches = [cid for cc, cid in ids_by_norm.get(norm, []) if cc == "us"]
+        return matches[0] if len(matches) == 1 else ""
+
+    def add(src: str, e: dict, *, force_id: str | None = None, default_country: str = "") -> None:
         url = e.get("url", "")
         if not url:
             return
@@ -104,6 +145,13 @@ def main() -> int:
         meta = channels.get(cid, {})
         if not name or UA_LIKE.search(e.get("name", "")):
             name = meta.get("name", "") or name
+        default_country = default_country or SOURCE_COUNTRY.get(src, "")
+        if not cid and name:
+            matched = lookup_id(name, default_country)
+            if matched:
+                cid = matched
+                raw_id = raw_id or matched
+                meta = channels.get(cid, {})
 
         # Resolve the FAST guide id before de-duplicating so channels that also
         # appear in the English playlist still pick up their MJH mapping.
@@ -118,8 +166,11 @@ def main() -> int:
         elif src == "roku" or "roku" in url.lower():
             mjh_id = mjh_by_norm["roku"].get(norm_name(name))
             mjh_svc = "roku" if mjh_id else None
+        elif src == "mjh_all":
+            mjh_id = raw_id or cid
+            mjh_svc = "all"
 
-        key = (cid, url)
+        key = (cid or norm_name(name), url)
         if key in by_key:
             if mjh_id and not by_key[key]["mjh_id"]:
                 by_key[key]["mjh_id"] = mjh_id
@@ -130,11 +181,18 @@ def main() -> int:
         # Use only this URL's own upstream labels. Aggregating labels from every
         # feed of the channel falsely marked working streams as Geo-blocked.
         labels = set(rec.get("labels") or []) if rec else set()
-        needs_headers = bool(rec and (rec.get("referrer") or rec.get("user_agent")))
+        needs_headers = bool(
+            (rec and (rec.get("referrer") or rec.get("user_agent")))
+            or e.get("referrer")
+            or e.get("user_agent")
+        )
         meta = channels.get(cid, {})
         country = country_of(cid) or meta.get("country", "").lower()
         if country not in REGIONS:
-            country = ""
+            country = default_country if default_country in REGIONS else ""
+        if src == "mjh_all" and not country:
+            group = (e.get("group_raw") or "").lower()
+            country = "nz" if group == "nz" else "au"
 
         mjh_id = None
         if src == "pluto":
@@ -142,7 +200,12 @@ def main() -> int:
             mjh_id = m.group(1) if m else None
         elif src in ("samsung", "roku"):
             mjh_id = mjh_by_norm[src].get(norm_name(name))
+        elif src == "mjh_all":
+            mjh_id = raw_id or cid
 
+        mjh_logo = ""
+        if mjh_id and mjh_svc:
+            mjh_logo = mjh_logos.get(mjh_svc, {}).get(mjh_id, "")
         entry = {
             "source": src,
             "fast": src.split("_")[0] in FAST_SRCS,
@@ -152,7 +215,7 @@ def main() -> int:
             "raw_name": e.get("name", ""),
             "group_raw": e.get("group_raw", ""),
             "url": url,
-            "logo": e.get("logo", ""),
+            "logo": e.get("logo", "") or meta.get("logo", "") or mjh_logo,
             "country": country,
             "quality": quality_of(e.get("name", "")) or (rec or {}).get("quality", ""),
             "labels": sorted(labels),
@@ -175,51 +238,68 @@ def main() -> int:
     for e in parse_m3u((CACHE / "eng.m3u").read_text("utf-8", "replace")):
         add("eng", e)
 
-    for name, src in (
-        ("us.m3u", "us"),
-        ("uk.m3u", "ukp"),
-        ("ca.m3u", "cap"),
-        ("au.m3u", "aup"),
-        ("ie.m3u", "iep"),
-        ("nz.m3u", "nzp"),
+    for name, src, cc in (
+        ("us.m3u", "us", "us"),
+        ("uk.m3u", "ukp", "uk"),
+        ("ca.m3u", "cap", "ca"),
+        ("au.m3u", "aup", "au"),
+        ("ie.m3u", "iep", "ie"),
+        ("nz.m3u", "nzp", "nz"),
     ):
         for e in parse_m3u((CACHE / name).read_text("utf-8", "replace")):
-            add(src, e)
+            add(src, e, default_country=cc)
 
     for e in parse_m3u((CACHE / "freetv.m3u").read_text("utf-8", "replace")):
         if country_of(base_id(e.get("tvg_id", ""))) in REGIONS:
-            add("freetv", e)
+            add("freetv", e, default_country=country_of(base_id(e.get("tvg_id", ""))))
 
-    for name, src in (
-        ("us_pluto.m3u", "pluto"),
-        ("us_samsung.m3u", "samsung"),
-        ("us_roku.m3u", "roku"),
-        ("us_plex.m3u", "plex"),
-        ("us_pbs.m3u", "pbs"),
-        ("us_xumo.m3u", "xumo"),
-        ("us_tubi.m3u", "tubi"),
+    for name, src, cc in (
+        ("us_pluto.m3u", "pluto", "us"),
+        ("us_samsung.m3u", "samsung", "us"),
+        ("us_roku.m3u", "roku", "us"),
+        ("us_plex.m3u", "plex", "us"),
+        ("us_pbs.m3u", "pbs", "us"),
+        ("us_xumo.m3u", "xumo", "us"),
+        ("us_tubi.m3u", "tubi", "us"),
+        ("us_stirr.m3u", "stirr", "us"),
+        ("us_vizio.m3u", "vizio", "us"),
+        ("us_firetv.m3u", "firetv", "us"),
+        ("us_amagi.m3u", "amagi", "us"),
+        ("us_frequency.m3u", "frequency", "us"),
+        ("us_sofast.m3u", "sofast", "us"),
+        ("us_distro.m3u", "distro", "us"),
+        ("us_tcl.m3u", "tcl", "us"),
+        ("us_cbsn.m3u", "cbsn", "us"),
     ):
         text = (CACHE / name).read_text("utf-8", "replace")
         for e in parse_m3u(text):
             if src == "pbs":
-                add(src, e, force_id=pbs_id(e))
+                add(src, e, force_id=pbs_id(e), default_country=cc)
             else:
-                add(src, e)
+                add(src, e, default_country=cc)
 
-    for name, src in (
-        ("uk_pluto.m3u", "pluto_uk"),
-        ("uk_samsung.m3u", "samsung_uk"),
-        ("ca_pluto.m3u", "pluto_ca"),
-        ("ca_samsung.m3u", "samsung_ca"),
-        ("au_samsung.m3u", "samsung_au"),
-        ("nz_samsung.m3u", "samsung_nz"),
-        ("ie_samsung.m3u", "samsung_ie"),
+    for name, src, cc in (
+        ("uk_pluto.m3u", "pluto_uk", "uk"),
+        ("uk_samsung.m3u", "samsung_uk", "uk"),
+        ("uk_rakuten.m3u", "rakuten_uk", "uk"),
+        ("uk_bbc.m3u", "bbc_uk", "uk"),
+        ("ca_pluto.m3u", "pluto_ca", "ca"),
+        ("ca_samsung.m3u", "samsung_ca", "ca"),
+        ("ca_stingray.m3u", "stingray_ca", "ca"),
+        ("au_samsung.m3u", "samsung_au", "au"),
+        ("nz_samsung.m3u", "samsung_nz", "nz"),
+        ("ie_samsung.m3u", "samsung_ie", "ie"),
     ):
         path = CACHE / name
         if not path.exists():
             continue
         for e in parse_m3u(path.read_text("utf-8", "replace")):
-            add(src, e)
+            add(src, e, default_country=cc)
+
+    mjh_all = CACHE / "mjh_all.m3u"
+    if mjh_all.exists():
+        for e in parse_m3u(mjh_all.read_text("utf-8", "replace")):
+            add("mjh_all", e)
 
     # Remaining URLs from the iptv-org stream list are useful fallbacks when a
     # playlist feed goes down. iptv-org marks these with quality/labels; we
