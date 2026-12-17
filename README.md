@@ -4,8 +4,9 @@ A curated IPTV playlist and matching XMLTV guide for TiviMate, rebuilt nightly b
 GitHub Actions and published to GitHub Pages.
 
 - **Scope:** US, UK, Canada, Australia, Ireland, New Zealand
-- **Size:** ~265 channels across 11 groups
+- **Size:** 266 channels across 11 groups
 - **Groups:** News, Sports, Networks, Entertainment, Comedy, Movies, Kids, Documentaries, Lifestyle, Music, PBS
+- **No radio:** audio-only and radio stations are filtered out
 
 ## Outputs (GitHub Pages)
 
@@ -15,6 +16,24 @@ GitHub Actions and published to GitHub Pages.
 | `epg.xml` | XMLTV guide matching the playlist `tvg-id`s |
 | `epg.xml.gz` | Gzipped guide (use this URL in TiviMate) |
 | `index.html` | Landing page with the URLs |
+
+## Video on Demand (optional)
+
+TiviMate's native **Movies** and **Series** tabs require an Xtream Codes source;
+M3U playlists only expose live-style entries. For free, legal VOD, use
+[Archive Watch](https://archivewatch.org/), which streams public-domain films
+and TV hosted on the Internet Archive. Add it as a **separate** Xtream Codes
+playlist in TiviMate:
+
+- **Server:** `https://archivewatch-pulse.benwilkoff.workers.dev`
+- **Username:** `archivewatch`
+- **Password:** `archivewatch`
+
+These credentials are published publicly by Archive Watch for its own free
+catalogue. Alternatively add its combined VOD/live M3U as a second playlist:
+`https://archivewatch.org/feeds/archivewatch.m3u` (flat list, not native
+Movies/Series tabs). VOD is kept separate from this repo's live playlist and
+EPG; no live playlist entries are audio-only or radio.
 
 ## How it works
 
@@ -49,6 +68,8 @@ Edit `config/lineup.yml`. Each entry is `{ name, id }` plus optional `stream`
 
 - Streams that need a custom `referrer` or `user_agent` are excluded (TiviMate
   cannot set per-channel headers).
+- Radio stations and audio-only streams are excluded by name, URL extension and
+  stream/variant probing.
 - Closed channels and iptv-org blocklist entries are excluded.
 - Geo-blocked streams are **kept** and labelled with their country, e.g.
   `Sky News (UK, Geo-blocked)` — the target device uses a VPN.
