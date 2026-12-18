@@ -1,6 +1,7 @@
 """Fail the build when the generated EPG is missing coverage for any channel."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import sys
 import xml.etree.ElementTree as ET
@@ -17,16 +18,40 @@ def main() -> int:
 
     root = ET.parse(epg_path).getroot()
     channels = {ch.get("id") for ch in root.findall("channel")}
+    now = dt.datetime.now(dt.timezone.utc)
+
+    def parse_ts(value: str) -> dt.datetime | None:
+        value = value.strip()
+        try:
+            return dt.datetime.strptime(value, "%Y%m%d%H%M%S %z")
+        except ValueError:
+            try:
+                return dt.datetime.strptime(value[:14], "%Y%m%d%H%M%S").replace(
+                    tzinfo=dt.timezone.utc
+                )
+            except ValueError:
+                return None
+
     with_programmes: set[str] = set()
+    with_current: set[str] = set()
     for prog in root.findall("programme"):
-        if prog.findtext("title"):
-            with_programmes.add(prog.get("channel", ""))
+        if not prog.findtext("title"):
+            continue
+        channel = prog.get("channel", "")
+        with_programmes.add(channel)
+        start = parse_ts(prog.get("start", ""))
+        stop = parse_ts(prog.get("stop", ""))
+        if start and stop and start <= now < stop:
+            with_current.add(channel)
 
     missing_channel = [item["name"] for item in lineup if item["tvg_id"] not in channels]
     missing_programme = [
         item["name"] for item in lineup if item["tvg_id"] not in with_programmes
     ]
-    broken = set(missing_channel) | set(missing_programme)
+    missing_current = [
+        item["name"] for item in lineup if item["tvg_id"] not in with_current
+    ]
+    broken = set(missing_channel) | set(missing_programme) | set(missing_current)
     covered = len(lineup) - len(broken)
     pct = covered / len(lineup) * 100 if lineup else 100.0
     print(f"EPG coverage: {covered}/{len(lineup)} ({pct:.1f}%)")
@@ -34,6 +59,8 @@ def main() -> int:
         print("Missing channel elements: " + ", ".join(missing_channel))
     if missing_programme:
         print("Channels without programmes: " + ", ".join(missing_programme))
+    if missing_current:
+        print("Channels without a current programme: " + ", ".join(missing_current))
     if covered != len(lineup):
         print("ERROR: EPG coverage must be 100%")
         return 1
