@@ -115,7 +115,7 @@ groups:
     - { name: BBC Parliament (UK), id: BBCParliament.uk }
     - { name: ABC Entertains (Australia), id: ABCEntertains.au, guide: "mjh:au/Sydney/epg#mjh-abc-me", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/3/35/ABC_Entertains_logo.svg/960px-ABC_Entertains_logo.svg.png" }
     - { name: 7mate (Australia), id: 7mate.au, guide: "mjh:au/Sydney/epg#mjh-7mate-syd" }
-    - { name: ICI Montreal (Canada), id: CBFTDT.ca, guide: "tvhebdo:src/CBFT" }
+    - { name: ICI Montreal (Canada), id: CBFTDT.ca, guide: "tvpassport:ici-cbft-montreal-qc-hd/2837" }
     - { name: Te Reo (New Zealand), id: TeReo.nz, guide: "mjh:nz/epg#mjh-te-reo" }
     - { name: Parliament TV (New Zealand), id: ParliamentTV.nz, guide: "mjh:nz/epg#mjh-parliament-tv" }
 
