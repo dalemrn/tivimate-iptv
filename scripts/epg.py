@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt
 import gzip
 import json
+import os
 import re
 import subprocess
 import sys
@@ -21,7 +22,7 @@ from common import CACHE, DATA, PUBLIC, fetch, format_display_name
 
 GRABBER = CACHE.parent / ".grabber"
 GRAB_DIR = CACHE / "grab"
-DAYS = 3
+DAYS = 4
 MAX_CONNECTIONS = 2
 DELAY_MS = 500
 MAX_ROUNDS = 12
@@ -91,7 +92,7 @@ def write_grab_channels(pairs: list[tuple[str, str, str, str]]) -> Path:
     return path
 
 
-def run_grabber(channels: Path, output: Path) -> None:
+def run_grabber(channels: Path, output: Path, curr_date: str) -> None:
     cmd = [
         "npm", "run", "grab", "---",
         f"--channels={channels}",
@@ -100,7 +101,11 @@ def run_grabber(channels: Path, output: Path) -> None:
         f"--maxConnections={MAX_CONNECTIONS}",
         f"--delay={DELAY_MS}",
     ]
-    result = subprocess.run(cmd, cwd=GRABBER, capture_output=True, text=True)
+    env = os.environ.copy()
+    # Start from the previous UTC day so evening schedules west of UTC are
+    # included even when the build runs just after midnight UTC.
+    env["CURR_DATE"] = curr_date
+    result = subprocess.run(cmd, cwd=GRABBER, capture_output=True, text=True, env=env)
     if result.returncode != 0:
         print(result.stdout[-1500:])
         print(result.stderr[-1500:])
@@ -132,15 +137,17 @@ def parse_ts(value: str) -> dt.datetime | None:
 
 
 def is_fresh(progs: list[tuple[str, str, str, str]], now: dt.datetime) -> bool:
-    """True when at least one programme overlaps the current guide window."""
+    """True when a programme covers the current moment.
+
+    A guide that only starts hours in the future shows "No program" in
+    TiviMate, so future-only schedules must fall through to another source.
+    """
     if not progs:
         return False
-    lo = now - dt.timedelta(hours=FRESH_PAST_HOURS)
-    hi = now + dt.timedelta(hours=FRESH_FUTURE_HOURS)
     for start, stop, _, _ in progs:
         s = parse_ts(start)
         e = parse_ts(stop)
-        if s and e and e > lo and s < hi:
+        if s and e and s <= now < e:
             return True
     return False
 
@@ -154,6 +161,10 @@ def shift_ts(value: str, hours: int) -> str:
 def main() -> int:
     lineup = json.loads((DATA / "lineup.json").read_text("utf-8"))
     now = dt.datetime.now(dt.timezone.utc)
+    grab_start = (now - dt.timedelta(days=1)).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+    grab_curr_date = grab_start.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     programs: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
     channels_meta: dict[str, dict] = {}
@@ -267,7 +278,8 @@ def main() -> int:
         print(f"  round {round_no + 1}: {len(ordered)} channels from {', '.join(sites)}")
         output = GRAB_DIR / f"grab{round_no}.xml"
         output.unlink(missing_ok=True)
-        run_grabber(write_grab_channels(ordered), output)
+        run_grabber(write_grab_channels(ordered), output, grab_curr_date)
+        now = dt.datetime.now(dt.timezone.utc)
 
         fetched: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
         icons: dict[str, str] = {}
@@ -334,6 +346,7 @@ def main() -> int:
         fh.write(body.encode("utf-8"))
 
     missing = [item for item in lineup if not programs.get(item["tvg_id"])]
+    now = dt.datetime.now(dt.timezone.utc)
     stale = [
         item["name"]
         for item in lineup
