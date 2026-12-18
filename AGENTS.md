@@ -10,6 +10,10 @@ Documentaries, Lifestyle, Music, PBS.
 - Every channel must have a working live stream, a logo, and live EPG whose
   XMLTV id matches the playlist `tvg-id`. CI fails below 100% EPG coverage
   (`scripts/check_guide.py`) and `epg.py` fails on missing or stale guides.
+  A guide only counts as fresh when a programme covers the current moment;
+  future-only schedules (which show "No program" in TiviMate) are rejected.
+  The grabber starts from the previous UTC day so evening US schedules remain
+  covered when the build runs just after midnight UTC.
 - Sports: only add T2 and Pickleball TV beyond the existing curated sports.
 - Include TV Land content and Pluto TV Comedy (Canada) 24-hour Everybody Loves
   Raymond.
@@ -40,7 +44,11 @@ Documentaries, Lifestyle, Music, PBS.
   -> epg -> site. `public/` and `data/` are generated and gitignored.
 - Config lives in `config/lineup.yml`. A custom `url` overrides indexed
   candidates or supplies a direct candidate; `fallback: false` pins it so probe
-  never swaps in another stream (used for BBC Two and Fox).
+  never swaps in another stream (used for BBC Two and Fox). A
+  `pluto-ca-roku://<channel-id>` URL is resolved at build time to a fresh CA
+  Pluto Roku-profile token; the Roku profile is muxed (single TS rendition) and
+  avoids the TiviMate freeze during Pluto's SSAI ad breaks. Tokens last about
+  24 hours, so the 6-hourly build refreshes them.
 - Probe results and geo labels are sandbox-verified, not device-confirmed.
   403s may be datacenter-IP blocks; streams that probe OK may still buffer on
   the target TV. Verify on device with and without VPN when possible.
@@ -60,3 +68,10 @@ Documentaries, Lifestyle, Music, PBS.
   the sign-language variant and must not be used.
 - Some channels may still buffer on the target device even when the sandbox
   probe reports OK; device-specific testing is still needed.
+- Pluto TV Comedy (Canada) is CA-only; its playlist URL carries a build-time
+  refreshed CA token (valid ~24h) so it plays without a VPN. If a build is
+  skipped for more than a day the channel will fail until the next build.
+- CTV and CTV 2 Atlantic use the credential-free public `cammonitorplus` HLS
+  relays and are pinned/labelled geo-blocked; they time out from the build
+  sandbox. BNN Bloomberg was removed because its only public streams are DRM
+  encrypted or shared-credential relays.
