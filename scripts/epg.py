@@ -228,6 +228,30 @@ def shift_ts(value: str, hours: int) -> str:
     return moment.strftime("%Y%m%d%H%M%S") + " +0000"
 
 
+def clean_programs(
+    progs: list[tuple[str, str, str, str]],
+) -> list[tuple[str, str, str, str]]:
+    """Remove exact duplicates and overlapping entries for strict XMLTV clients."""
+    seen: set[tuple[str, str, str, str]] = set()
+    cleaned: list[tuple[str, str, str, str]] = []
+    for start, stop, title, desc in sorted(progs, key=lambda row: (row[0], row[1])):
+        if stop <= start:
+            continue
+        key = (start, stop, title, desc)
+        if key in seen:
+            continue
+        seen.add(key)
+        if cleaned and start < cleaned[-1][1]:
+            prev_start, prev_stop, prev_title, prev_desc = cleaned[-1]
+            if start == prev_start:
+                if stop > prev_stop:
+                    cleaned[-1] = (start, stop, title, desc)
+                continue
+            cleaned[-1] = (prev_start, start, prev_title, prev_desc)
+        cleaned.append((start, stop, title, desc))
+    return cleaned
+
+
 def main() -> int:
     lineup = json.loads((DATA / "lineup.json").read_text("utf-8"))
     now = dt.datetime.now(dt.timezone.utc)
@@ -415,7 +439,7 @@ def main() -> int:
     count = 0
     for item in lineup:
         tvg = item["tvg_id"]
-        for start, stop, title, desc in sorted(programs.get(tvg, [])):
+        for start, stop, title, desc in clean_programs(programs.get(tvg, [])):
             lines.append(
                 f'  <programme start="{start}" stop="{stop}" channel="{xml_escape(tvg)}">'
             )
