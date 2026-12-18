@@ -177,7 +177,7 @@ groups:
     - { name: "INSP", id: "INSP.us", url: "https://a-cdn.klowdtv.com/live2/insp_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/YgOC51j.png", guide: "tvpassport.com:insp/1082" }
     - { name: "PetsTV", id: "PetsTV.us", url: "https://a-cdn.klowdtv.com/live2/petstv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/qPqQmYo.png", guide: "tvpassport.com:petstv/14990" }
     - { name: "TheFirstTV", id: "TheFirstTV.us", url: "https://a-cdn.klowdtv.com/live2/thefirst_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://images.pluto.tv/channels/5d486acc34ceb37d3c458a64/colorLogoPNG.png" }
-    - { name: "LATV", id: "LATV.us", url: "https://amg00779-latv-amg00779c1-cineverse-us-1746.playouts.now.amagi.tv/playlist/amg00779-latvnetworkllc-latv-cineverse", quality: 720p, geo: true, logo: "https://i.imgur.com/Vr9LLc5.png" }
+    - { name: "LATV", id: "LATV.us", url: "https://amg00779-latv-amg00779c1-cineverse-us-1746.playouts.now.amagi.tv/playlist/amg00779-latvnetworkllc-latv-cineverse", quality: 720p, geo: true, logo: "https://i.imgur.com/Vr9LLc5.png", guide: "tvpassport.com:latv--network/36007" }
 
   Comedy:
     - { name: "TV Land Sitcoms", id: TVLandSitcoms.us, logo: "https://images.pluto.tv/channels/5c2d64ffbdf11b71587184b8/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5c2d64ffbdf11b71587184b8" }
