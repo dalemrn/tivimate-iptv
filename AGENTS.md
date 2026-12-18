@@ -14,7 +14,9 @@ Documentaries, Lifestyle, Music, PBS.
   future-only schedules (which show "No program" in TiviMate) are rejected.
   The grabber starts from the previous UTC day so evening US schedules remain
   covered when the build runs just after midnight UTC.
-- Sports: only add T2 and Pickleball TV beyond the existing curated sports.
+- Sports: only add T2, Pickleball TV, and the curated soccer channels (TUDN,
+  Fox Deportes, ESPN Deportes, UniMas, beIN SPORTS XTRA en Español, FIFA+)
+  beyond the existing curated sports.
 - Include TV Land content and Pluto TV Comedy (Canada) 24-hour Everybody Loves
   Raymond.
 - Geo-blocked channels are kept and labelled `Name (Country, Geo-blocked)`.
