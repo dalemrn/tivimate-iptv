@@ -5,9 +5,12 @@ import json
 import re
 import sys
 import unicodedata
+import urllib.parse
+import urllib.request
+import uuid
 from collections import defaultdict
 
-from common import CACHE, CONFIG, DATA, is_radio_entry, read_yaml, write_json
+from common import CACHE, CONFIG, DATA, UA, is_radio_entry, read_yaml, write_json
 
 # Guide sites we trust, most preferred first, per country.
 SITE_PREF = {
@@ -23,6 +26,59 @@ SITE_PREF = {
 }
 
 MJH_PATH = {"pluto": "PlutoTV/us", "samsung": "SamsungTVPlus/us", "roku": "Roku/all", "all": "all"}
+
+
+def pluto_ca_roku_url(channel_id: str) -> str:
+    """Resolve a CA-only Pluto channel to a fresh muxed Roku HLS master URL.
+
+    Pluto's web profile serves separate audio/video renditions, which can
+    stall in players when SSAI ad breaks switch clips and key methods. The
+    Roku profile is muxed (single TS rendition) and more tolerant. Tokens are
+    short-lived, so the playlist build refreshes this URL on every run.
+    """
+    client_id = str(uuid.uuid4())
+    params = {
+        "appName": "rokuchannel",
+        "appVersion": "1.0",
+        "deviceVersion": "1.0",
+        "deviceModel": "web",
+        "deviceMake": "rokuChannel",
+        "deviceType": "rokuchannel",
+        "embedPartner": "rokuchannel",
+        "clientModelNumber": "1.0.0",
+        "clientID": client_id,
+        "channelId": channel_id,
+        "serverSideAds": "false",
+        "country": "CA",
+        "language": "en",
+    }
+    req = urllib.request.Request(
+        "https://boot.pluto.tv/v4/start?" + urllib.parse.urlencode(params),
+        headers={"User-Agent": UA, "X-Forwarded-For": "192.206.151.131"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.load(resp)
+    params = {
+        "jwt": data["sessionToken"],
+        "includeExtendedEvents": "true",
+        "masterJWTPassthrough": "true",
+    }
+    server = data["servers"]["stitcher"].rstrip("/")
+    return (
+        f"{server}/v2/stitch/hls/channel/{channel_id}/master.m3u8?"
+        + urllib.parse.urlencode(params)
+    )
+
+
+def resolve_custom_url(url: str, fallback: str) -> str:
+    if url.startswith("pluto-ca-roku://"):
+        channel_id = url.split("://", 1)[1]
+        try:
+            return pluto_ca_roku_url(channel_id)
+        except Exception as exc:  # noqa: BLE001 - keep the indexed fallback
+            print(f"warning: Pluto Roku token refresh failed ({exc}); using indexed feed", file=sys.stderr)
+            return fallback
+    return url
 
 
 def slug(name: str) -> str:
@@ -150,7 +206,7 @@ def main() -> int:
             if item.get("url"):
                 custom = dict(chosen)
                 custom.update(
-                    url=item["url"],
+                    url=resolve_custom_url(item["url"], chosen["url"]),
                     source="custom",
                     quality=item.get("quality", chosen.get("quality", "")),
                 )
