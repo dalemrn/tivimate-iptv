@@ -1,10 +1,10 @@
 # TiviMate IPTV
 
-A curated IPTV playlist and matching XMLTV guide for TiviMate, rebuilt nightly by
+A curated IPTV playlist and matching XMLTV guide for TiviMate, rebuilt every 6 hours by
 GitHub Actions and published to GitHub Pages.
 
 - **Scope:** US, UK, Canada, Australia, Ireland, New Zealand
-- **Size:** 278 channels across 11 groups
+- **Size:** 277 channels across 11 groups
 - **Groups:** News, Sports, Networks, Entertainment, Comedy, Movies, Kids, Documentaries, Lifestyle, Music, PBS
 - **No radio:** audio-only and radio stations are filtered out
 
@@ -36,6 +36,10 @@ Edit `config/lineup.yml`. Each entry is `{ name, id }` plus optional `stream`
 (regex selecting a feed when an id has several), `url`, `quality`, `geo`,
 `fallback: false` (never substitute another stream for the pinned `url`),
 `logo`, `guide` (source override) and `tvg_id` (override the generated id).
+A `url` of `pluto-ca-roku://<channel-id>` is refreshed at build time into a
+short-lived CA Pluto token using the muxed Roku profile (single TS rendition
+with audio and video together), which avoids the ad-break freeze seen with
+Pluto's separate web audio/video renditions.
 
 ### Probe results and labels
 
@@ -80,7 +84,7 @@ Useful flags: `--no-fetch` (reuse cached upstream data), `--no-epg` (playlist on
 
 1. Push this repo to GitHub.
 2. Settings → Pages → Source: **GitHub Actions**.
-3. The workflow runs on push, on demand, and nightly at 06:17 UTC.
+3. The workflow runs on push, on demand, and every 6 hours at :17 UTC.
 
 Then in TiviMate add the playlist URL
 `https://<user>.github.io/<repo>/playlist.m3u` and the EPG URL
