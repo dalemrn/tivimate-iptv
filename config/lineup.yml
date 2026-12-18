@@ -3,7 +3,8 @@
 # Each entry: name (display), id (iptv-org channel id), optional:
 #   stream: regex matched against the source EXTINF name when a channel id has
 #           several feeds (e.g. Fox affiliates share `Fox.us`)
-#   url:    explicit stream URL override (tried before the indexed feeds)
+#   url:    explicit stream URL override (tried before the indexed feeds);
+#           pluto-ca-roku://<channel-id> refreshes a muxed CA Pluto token at build time
 #   quality: override/display quality label (e.g. 720p, 1080p)
 #   geo:    true/false to pin Geo-blocked status (otherwise derived from the
 #           chosen stream's upstream label and live probe result)
@@ -35,7 +36,6 @@ groups:
     - { name: Sky News (UK), id: SkyNews.uk, url: "https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/843b9d8c-6622-4872-a404-87fbbf02c829/4.m3u8" }
     - { name: GB News (UK), id: GBNews.uk }
     - { name: CBC News Network (Canada), id: CBCNewsNetwork.ca }
-    - { name: BNN Bloomberg (Canada), id: BNNBloomberg.ca, url: "http://main.light-ott.net:80/play/live.php?mac=00:1A:79:14:B4:DD&stream=907401&extension=ts&play_token=rLkpaE97Bl" }
     - { name: ABC News (Australia), id: ABCNews.au, guide: "mjh:au/Sydney/epg#mjh-abc-news" }
     - { name: RTÉ News (Ireland), id: RTENews.ie, geo: true }
     - { name: Sky News (Ireland), id: SkyNews.ie }
@@ -60,6 +60,7 @@ groups:
     - { name: NBA TV, id: NBATV.us, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-tv-us.png" }
     - { name: NHL Network, id: NHLNetwork.us }
     - { name: Tennis Channel, id: TennisChannel.us, url: "http://23.237.104.106:8080/USA_TENNIS/index.m3u8", quality: 720p }
+    - { name: "T2", id: TennisChannel2.us, url: "https://amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv/playlist.m3u8", quality: 1080p, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC600001QL_20260707T035924SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBC600001QL" }
     - { name: CBS Sports HQ, id: CBSSportsHQ.us, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-sports-hq-us.png" }
     - { name: CBS Sports Golazo Network, id: CBSSportsGolazoNetwork.us }
     - { name: Stadium, id: Stadium.us, guide: "tvpassport:stadium-college-sports--central/3351" }
@@ -76,18 +77,17 @@ groups:
     - { name: Racing.com (Australia), id: Racingcom.au, guide: "mjh:au/Sydney/epg#mjh-racing-fast" }
     - { name: NBC Sports NOW, id: NBCSportsNOW.us, guide: "mjh:PlutoTV/us#6549306c83595c000815a696" }
     - { name: Fubo Sports Network, id: FuboSportsNetwork.us, guide: "mjh:SamsungTVPlus/us#USAJ2200023Z0" }
-    - { name: "T2", id: TennisChannel2.us, url: "https://amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv/playlist.m3u8", quality: 1080p, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC600001QL_20260707T035924SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBC600001QL" }
     - { name: "Pickleball TV", id: PickleballTV.us, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD4200016QR_20240520T220130SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBD4200016QR" }
 
   Networks:
     - { name: ABC, id: ABC.us, url: "http://4.30.180.36:8420/abc/index.m3u8?token=test", quality: 720p }
     - { name: CBS, id: CBS.us, url: "http://4.30.180.36:8420/cbs/index.m3u8?token=test", quality: 720p }
-    - { name: NBC, id: NBC.us, url: "http://4.30.180.36:8420/nbc/index.m3u8?token=test", quality: 720p }
+    - { name: NBC, id: NBC.us, url: "http://170.254.17.2/NBC/index.m3u8", quality: 720p }
     - { name: Fox, id: Fox.us, url: "http://fl2.moveonjoy.com/FOX_EAST/index.m3u8", quality: 720p, fallback: false }
     - { name: The CW, id: TheCW.us }
     - { name: ION Television, id: IONTV.us }
-    - { name: CTV (Canada), id: CTV.ca, stream: "CFTO", url: "http://main.light-ott.net:80/play/live.php?mac=00:1A:79:14:B4:DD&stream=907256&extension=ts&play_token=MieI7tgHmi", guide: "tvpassport:ctv-cfto-toronto-on-hd/2814" }
-    - { name: CTV 2 Atlantic (Canada), id: CTV2Atlantic.ca, url: "http://main.light-ott.net:80/play/live.php?mac=00:1A:79:14:B4:DD&stream=907277&extension=ts&play_token=4KQsTkfrxT", guide: "tvpassport:ctv2-atlantic-region-hd/8383" }
+    - { name: CTV (Canada), id: CTV.ca, stream: "CFTO", url: "http://stream.cammonitorplus.net/1712/index.m3u8", geo: true, guide: "tvpassport:ctv-cfto-toronto-on-hd/2814" }
+    - { name: CTV 2 Atlantic (Canada), id: CTV2Atlantic.ca, url: "http://stream.cammonitorplus.net/1731/index.m3u8", geo: true, guide: "tvpassport:ctv2-atlantic-region-hd/8383" }
     - { name: CBC Television (Canada), id: CBCTelevision.ca, stream: "CBAT|CBC Television", guide: "tvpassport:cbc--network-hd/14173" }
     - { name: TVA (Canada), id: TVA.ca, guide: "tvpassport:tva-cftm-montreal-hd/5934" }
     - { name: BBC One (UK), id: BBCOne.uk, url: "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8?bitrate=3192000&audioId=1&videoId=8", quality: 540p }
@@ -113,29 +113,26 @@ groups:
     - { name: 7flix (Australia), id: 7flix.au, guide: "mjh:au/Sydney/epg#mjh-7flix-syd" }
     - { name: 10 Peach (Australia), id: 10Peach.au, guide: "mjh:au/Sydney/epg#mjh-10peach-nsw" }
     - { name: BBC Parliament (UK), id: BBCParliament.uk }
-    - { name: ABC TV Plus (Australia), id: ABCTVPlus.au, guide: "mjh:au/Sydney/epg#mjh-abc-tv-plus" }
+    - { name: ABC Entertains (Australia), id: ABCEntertains.au, guide: "mjh:au/Sydney/epg#mjh-abc-me", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/3/35/ABC_Entertains_logo.svg/960px-ABC_Entertains_logo.svg.png" }
     - { name: 7mate (Australia), id: 7mate.au, guide: "mjh:au/Sydney/epg#mjh-7mate-syd" }
-    - { name: ICI Montreal (Canada), id: CBFTDT.ca }
+    - { name: ICI Montreal (Canada), id: CBFTDT.ca, guide: "tvhebdo:src/CBFT" }
     - { name: Te Reo (New Zealand), id: TeReo.nz, guide: "mjh:nz/epg#mjh-te-reo" }
     - { name: Parliament TV (New Zealand), id: ParliamentTV.nz, guide: "mjh:nz/epg#mjh-parliament-tv" }
 
   Entertainment:
-    - { name: USA Network, id: USANetwork.us, url: "http://4.30.180.36:8420/usa/index.m3u8?token=test", quality: 1080p }
+    - { name: USA Network, id: USANetwork.us, url: "http://4.30.180.36:8420/usa/index.m3u8?token=test", quality: 1080p, guide: "tvpassport:usa-network--pacific/2144" }
     - { name: TNT, id: TNT.us, url: "https://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8", quality: 720p, geo: true }
     - { name: TBS, id: TBS.us }
     - { name: Bravo, id: Bravo.us }
     - { name: 'E!', id: E.us }
     - { name: FX, id: FX.us, url: "http://4.30.180.36:8420/fx/index.m3u8?token=test", quality: 540p }
     - { name: FXX, id: FXX.us, url: "http://23.237.104.27:8080/USA_FXX/index.m3u8", quality: 720p }
+    - { name: Adult Swim, id: AdultSwim.us, stream: "^Adult Swim \\(", url: "https://turnerlive.warnermediacdn.com/hls/live/2023183/aseast/noslate/VIDEO_1_5128000.m3u8", quality: 1080p, geo: true, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Adult_Swim_2003_logo.svg/960px-Adult_Swim_2003_logo.svg.png", guide: "tvpassport:adult-swim--east/607" }
     - { name: Hallmark Channel, id: Freeform.us, url: "http://23.237.104.27:8080/USA_HALLMARK/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hallmark-channel-us.png", guide: "tvpassport:hallmark-channel-hd--eastern/6213" }
     - { name: Comedy Central, id: ComedyCentral.us }
     - { name: Paramount Network, id: ParamountNetwork.us }
     - { name: truTV, id: truTV.us }
-    - { name: Gusto TV (Canada), id: GustoTV.ca, url: "https://e75fc053c0d2406fb74cdd71d77e1a7f.mediatailor.us-east-1.amazonaws.com/v1/master/f4e8c53a8367a5b58e20ce054ea3ce25a3e904d3/RakutenTV-eu_GustoTV/playlist.m3u8", quality: 1080p, guide: "ontvtonight.com:ca#716748794/gustohd" }
     - { name: VICE TV, id: VICETV.us }
-    - { name: Cooking Channel, id: CookingChannel.us }
-    - { name: HGTV, id: HGTV.us, url: "http://4.30.180.36:8420/hgtv/index.m3u8?token=test", quality: 720p }
-    - { name: Food Network, id: FoodNetwork.us }
     - { name: Lifetime, id: Lifetime.us, url: "http://4.30.180.36:8420/lifetime/index.m3u8?token=test", quality: 720p }
     - { name: OWN, id: OWN.us }
     - { name: We TV, id: WeTV.us }
@@ -176,7 +173,7 @@ groups:
 
   Comedy:
     - { name: "TV Land Sitcoms", id: TVLandSitcoms.us, logo: "https://images.pluto.tv/channels/5c2d64ffbdf11b71587184b8/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5c2d64ffbdf11b71587184b8" }
-    - { name: "Pluto TV Comedy (Canada)", id: PlutoTVComedy.us, stream: "CA", logo: "https://images.pluto.tv/channels/62e92178946c8000079a3160/colorLogoPNG.png", guide: "mjh:PlutoTV/ca#62e92178946c8000079a3160" }
+    - { name: "Pluto TV Comedy (Canada)", id: PlutoTVComedy.us, stream: "CA", url: "pluto-ca-roku://62e92178946c8000079a3160", quality: 720p, logo: "https://images.pluto.tv/channels/62e92178946c8000079a3160/colorLogoPNG.png", guide: "mjh:PlutoTV/ca#62e92178946c8000079a3160" }
     - { name: "The Conners", id: TheConners.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6668b7a5e4f56766e556a415" }
     - { name: "Are We There Yet?", id: AreWeThereYet.us }
     - { name: "Weeds & Nurse Jackie", id: WeedsNurseJackie.us, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-66915d35086cb6d46eae12c8" }
@@ -222,7 +219,6 @@ groups:
     - { name: Nicktoons, id: Nicktoons.us }
     - { name: Nick Jr., id: NickJr.us }
     - { name: Disney Junior, id: DisneyJunior.us, url: "https://tvsen5.aynaott.com/disney/index.m3u8", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/disney-jr-us.png" }
-    - { name: Discovery Family, id: DiscoveryFamily.us, url: "https://tvsen5.aynaott.com/discoveryfamily/index.m3u8", quality: 720p, guide: "tvpassport:discovery-family-channel-hd/8518", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/discovery-family-us.png" }
     - { name: Boomerang, id: Boomerang.us }
     - { name: BabyFirst, id: BabyFirst.us }
     - { name: Kartoon Channel!, id: KartoonChannel.us }
@@ -230,14 +226,14 @@ groups:
     - { name: KidsFlix, id: KidsFlix.us }
     - { name: Ryan and Friends, id: RyanandFriends.us }
     - { name: Yu-Gi-Oh!, id: YuGiOh.us }
-    - { name: Sonic TV, id: SonicTV.us }
+    - { name: Sonic TV, id: SonicTV.us, guide: "epgshare01.online:PLEX1#plex.tv.Sonic.TV.plex" }
     - { name: CBBC (UK), id: CBBC.uk }
     - { name: CBeebies (UK), id: CBeebies.uk }
     - { name: Pop (UK), id: Pop.uk }
     - { name: Tiny Pop (UK), id: TinyPop.uk }
     - { name: ABC Kids (Australia), id: ABCKids.au, guide: "mjh:au/Sydney/epg#mjh-abc-kids" }
     - { name: "Baby Shark TV", id: BabySharkTV.us }
-    - { name: "Mr Bean Animated (UK)", id: MrBeanAnimated.uk }
+    - { name: "Mr Bean Animated (UK)", id: MrBeanAnimated.uk, guide: "mjh:SamsungTVPlus/gb#GB900003KR" }
     - { name: "Dove Channel", id: DoveChannel.us }
 
   Documentaries:
@@ -272,6 +268,10 @@ groups:
     - { name: "BBC Food", id: BBCFood.us }
     - { name: "Tastemade", id: Tastemade.us }
     - { name: "The Jamie Oliver Channel", id: TheJamieOliverChannel.us }
+    - { name: Gusto TV (Canada), id: GustoTV.ca, url: "https://d31d5kw64c7b6i.cloudfront.net/v1/gustotv_samsung/samsungheadend_us/latest/main/hls/playlist.m3u8", quality: 720p, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USAK3508724A_20250325T014839SQUARE.png", guide: "xumo.tv:250#99991328" }
+    - { name: Cooking Channel, id: CookingChannel.us }
+    - { name: HGTV, id: HGTV.us, url: "http://4.30.180.36:8420/hgtv/index.m3u8?token=test", quality: 720p }
+    - { name: Food Network, id: FoodNetwork.us }
     - { name: "Antiques Roadshow UK", id: AntiquesRoadshowUK.us }
     - { name: "Antiques Road Trip", id: AntiquesRoadTrip.us }
     - { name: "This Old House", id: ThisOldHouse.us }
