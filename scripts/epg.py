@@ -36,6 +36,8 @@ def classify(guide: str):
     if guide.startswith("mjh:"):
         path, _, ident = guide[4:].partition("#")
         return "mjh", path, ident
+    if guide.startswith("adultswim:"):
+        return "adultswim", "adultswim.com", guide.split(":", 1)[1]
     if guide.startswith("shift:"):
         rest = guide[6:]
         offset, _, target = rest.partition(":")
@@ -44,6 +46,74 @@ def classify(guide: str):
     if "." not in site:
         site += ".com"
     return "grab", site, site_id
+
+
+def adultswim_programs(slug: str) -> list[tuple[str, str, str, str]]:
+    """Build a schedule from the official Adult Swim stream page.
+
+    The marathon page embeds its rolling episode schedule (epoch milliseconds
+    plus duration) in __NEXT_DATA__. Programmes are stretched to the next
+    episode start so the short ad-break gaps do not leave TiviMate without a
+    current programme.
+    """
+    url = f"https://www.adultswim.com/streams/{slug}"
+    cache_name = "adultswim_" + re.sub(r"[^A-Za-z0-9]+", "_", slug) + ".html"
+    try:
+        body = fetch(url, cache_name, max_age_hours=0.5)
+    except Exception as exc:  # noqa: BLE001 - fall back to a cached page if any
+        cached = CACHE / cache_name
+        if not cached.exists():
+            print(f"   WARN adultswim:{slug} unavailable ({exc})")
+            return []
+        body = cached.read_bytes()
+    html = body.decode("utf-8", "replace")
+    match = re.search(
+        r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
+        html,
+        re.S,
+    )
+    if not match:
+        print(f"   WARN adultswim:{slug} has no schedule payload")
+        return []
+    try:
+        state = json.loads(match.group(1))["props"]["__REDUX_STATE__"]
+        marathon = state["marathon"]
+    except (KeyError, TypeError, ValueError) as exc:
+        print(f"   WARN adultswim:{slug} schedule unreadable ({exc})")
+        return []
+    episodes = []
+    seen = set()
+    for items in marathon.values():
+        for ep in items:
+            start_ms = ep.get("startTime")
+            duration = ep.get("duration")
+            if start_ms is None or not duration or start_ms in seen:
+                continue
+            seen.add(start_ms)
+            start = dt.datetime.fromtimestamp(
+                start_ms / 1000, tz=dt.timezone.utc
+            )
+            stop = start + dt.timedelta(seconds=float(duration))
+            title = ep.get("episodeName") or ep.get("seriesName") or "Programme"
+            if ep.get("seriesName") and ep.get("episodeName"):
+                title = f"{ep['seriesName']} - {ep['episodeName']}"
+            episodes.append((start, stop, title))
+    episodes.sort(key=lambda row: row[0])
+    programs: list[tuple[str, str, str, str]] = []
+    for idx, (start, stop, title) in enumerate(episodes):
+        if idx + 1 < len(episodes):
+            next_start = episodes[idx + 1][0]
+            if next_start > start:
+                stop = next_start
+        programs.append(
+            (
+                start.strftime("%Y%m%d%H%M%S +0000"),
+                stop.strftime("%Y%m%d%H%M%S +0000"),
+                title,
+                "",
+            )
+        )
+    return programs
 
 
 def xml_escape(value: str) -> str:
@@ -189,6 +259,7 @@ def main() -> int:
         queues[tvg] = queue
 
     mjh_cache: dict[str, dict | None] = {}
+    adultswim_cache: dict[str, list[tuple[str, str, str, str]]] = {}
 
     def get_mjh_feed(path: str) -> dict | None:
         if path in mjh_cache:
@@ -251,6 +322,22 @@ def main() -> int:
 
     for round_no in range(MAX_ROUNDS):
         drain_mjh()
+
+        # Resolve Adult Swim marathon streams from their official page schedule.
+        for tvg, queue in queues.items():
+            if not queue or programs.get(tvg):
+                continue
+            if queue[0].startswith("adultswim:"):
+                kind, _, slug = classify(queue[0])
+                if kind == "adultswim":
+                    if slug not in adultswim_cache:
+                        adultswim_cache[slug] = adultswim_programs(slug)
+                    progs = adultswim_cache[slug]
+                    if progs and is_fresh(progs, now):
+                        programs[tvg] = progs
+                        queue.clear()
+                    else:
+                        queue.pop(0)
 
         batch: list[tuple[str, str, str, str]] = []
         for tvg, queue in queues.items():
