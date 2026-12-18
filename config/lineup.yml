@@ -46,7 +46,7 @@ groups:
     - { name: "BBC News (UK)", id: BBCNews.uk, stream: "North America", guide: "mjh:PlutoTV/us#65d92a8c8b24c80008e285c0" }
     - { name: "CBS News Boston", id: CBSNewsBoston.us }
     - { name: "CBS News Miami", id: CBSNewsMiami.us }
-    - { name: "USA TODAY", id: USATODAY.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-60df3e18541143002f3b8607" }
+    - { name: "USA TODAY", id: USATODAY.us, guide: "ontvtonight.com:us#8171988600/usa-today-news-hdtv" }
     - { name: "Inside Edition", id: InsideEdition.us, url: "https://dai.google.com/linear/hls/event/Y2DMgfclT3S2nNxANeIawA/master.m3u8", guide: "mjh:Roku/all#d4a795f8590d54218069b495d273ac5a", logo: "https://image-resizer-cloud-cdn.api.cms.amdvids.com/image/F18D7F32-BC3A-444E-BB73-8F5336F53EFC/3-1x1.png" }
     - { name: "TYT", id: TYTNetwork.us, url: "https://amg01220-amg01220c1-tclideo-na-4970.playouts.now.amagi.tv/playlist/amg01220-theyoungturksfast-tyt-tclideona/playlist.m3u8", guide: "mjh:SamsungTVPlus/us#USBA30002142", logo: "https://image.xumo.com/v1/channels/channel/99991147/300x300.webp?type=color_onBlack" }
 
@@ -170,12 +170,12 @@ groups:
     - { name: "The Price Is Right", id: ThePriceIsRight.us, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-63e63d26abacad42ed3d1acd" }
     - { name: "Nosey", id: Nosey.us }
     - { name: "RetroCrush", id: RetroCrush.us }
-    - { name: "AWE", id: "AWE.us", url: "https://a-cdn.klowdtv.com/live1/awe_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/OjpCtGj.png" }
+    - { name: "AWE", id: "AWE.us", url: "https://a-cdn.klowdtv.com/live1/awe_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/OjpCtGj.png", guide: "tvpassport.com:awe-tv-network-hd/6306" }
     - { name: "CarsTV", id: "CarsTV.us", url: "https://a-cdn.klowdtv.com/live2/carstv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/JLSHiTp.png" }
     - { name: "ESTV", id: "ESTV.us", url: "https://a-cdn.klowdtv.com/live2/estv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/ihY01ao.png" }
     - { name: "GameShowNetwork", id: "GameShowNetwork.us", url: "https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Game_Show_Network.svg/960px-Game_Show_Network.svg.png" }
-    - { name: "INSP", id: "INSP.us", url: "https://a-cdn.klowdtv.com/live2/insp_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/YgOC51j.png" }
-    - { name: "PetsTV", id: "PetsTV.us", url: "https://a-cdn.klowdtv.com/live2/petstv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/qPqQmYo.png" }
+    - { name: "INSP", id: "INSP.us", url: "https://a-cdn.klowdtv.com/live2/insp_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/YgOC51j.png", guide: "tvpassport.com:insp/1082" }
+    - { name: "PetsTV", id: "PetsTV.us", url: "https://a-cdn.klowdtv.com/live2/petstv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/qPqQmYo.png", guide: "tvpassport.com:petstv/14990" }
     - { name: "TheFirstTV", id: "TheFirstTV.us", url: "https://a-cdn.klowdtv.com/live2/thefirst_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://images.pluto.tv/channels/5d486acc34ceb37d3c458a64/colorLogoPNG.png" }
     - { name: "LATV", id: "LATV.us", url: "https://amg00779-latv-amg00779c1-cineverse-us-1746.playouts.now.amagi.tv/playlist/amg00779-latvnetworkllc-latv-cineverse", quality: 720p, geo: true, logo: "https://i.imgur.com/Vr9LLc5.png" }
 
@@ -191,7 +191,7 @@ groups:
     - { name: "Just for Laughs Gags", id: JustforLaughsGags.us }
     - { name: "Always Funny Videos", id: AlwaysFunnyVideos.us }
     - { name: "Mystery Science Theater 3000", id: MysteryScienceTheater3000.us }
-    - { name: "ComedyTV", id: "ComedyTV.us", url: "https://a-cdn.klowdtv.com/live2/comedytv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/KLfXnba.png" }
+    - { name: "ComedyTV", id: "ComedyTV.us", url: "https://a-cdn.klowdtv.com/live2/comedytv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/KLfXnba.png", guide: "tvpassport.com:comedytv/14995" }
 
   Movies:
     - { name: TCM, id: TCM.us }
@@ -289,8 +289,7 @@ groups:
     - { name: "At Home with Family Handyman", id: AtHomewithFamilyHandyman.us }
     - { name: "The Pet Collective", id: ThePetCollective.us }
     - { name: "PowerNation TV", id: PowerNationTV.us }
-    - { name: "MyDestinationTV", id: "MyDestinationTV.us", url: "https://a-cdn.klowdtv.com/live2/mydestinationtv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/VJndl0m.png" }
-    - { name: "Tastemade", id: "Tastemade.us", url: "https://tastemade-tdint-rakuten.amagi.tv/playlist.m3u8", quality: 1080p, geo: false, logo: "https://i.imgur.com/8s6aRwv.png" }
+    - { name: "MyDestinationTV", id: "MyDestinationTV.us", url: "https://a-cdn.klowdtv.com/live2/mydestinationtv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/VJndl0m.png", guide: "tvpassport.com:mydestinationtv/14989" }
     - { name: "TastemadeTravel", id: "TastemadeTravel.us", url: "https://d6ef3usc6d9cl.cloudfront.net/Tastemade_Travel.m3u8", quality: 1080p, geo: false, logo: "https://i.imgur.com/8s6aRwv.png" }
     - { name: "GoTraveler", id: "GoTraveler.us", url: "https://amg09501-questar-amg09501c1-vizio-us-2907.playouts.now.amagi.tv/playlist/amg09501-questar-amg09501c1-vizio-us-2907.playlist.m3u8", quality: 720p, geo: true, logo: "https://i.imgur.com/IaRcN1G.png" }
 
