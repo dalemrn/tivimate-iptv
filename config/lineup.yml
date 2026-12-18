@@ -200,7 +200,7 @@ groups:
     - { name: Showtime Family Zone, id: ShowtimeFamilyZone.us }
     - { name: Sony Movies, id: SonyMovies.us, guide: "tvpassport:sony-movies-hd/33741" }
     - { name: 'Movies!', id: Movies.us, url: "http://4.30.180.36:8420/movies/index.m3u8?token=test", quality: 720p, guide: "tvpassport:movies-k14hc-d2-prescott-az/35568" }
-    - { name: MovieSphere, id: MovieSphere.us }
+    - { name: MovieSphere, id: MovieSphere.us, guide: "mjh:Roku/all#e1192d17771c5a059930192d439957ee" }
     - { name: FilmRise Westerns, id: FilmRiseWestern.us, guide: "mjh:SamsungTVPlus/us#USBB32000196O", logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBB32000196O_20260421T133834SQUARE.png" }
     - { name: "CineLife", id: CineLife.us, url: "https://magnolia-xumo-us.amagi.tv/hls/amagi_hls_data_magnoliaA-cinelife-xumo/CDN/master.m3u8", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-616df1e90dfa27ee465797fa", logo: "https://image.xumo.com/v1/channels/channel/99991399/300x300.webp?type=color_onBlack" }
     - { name: "HerSphere by Lionsgate", id: HerSphere.us, url: "https://di4chcy8fb6ab.cloudfront.net/11002/88817995/hls/playlist.m3u8?ads.xumo_channelId=88817995", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-644c4bc17472b186783f35a0", logo: "https://image.xumo.com/v1/channels/channel/99951382/300x300.webp?type=color_onBlack" }
