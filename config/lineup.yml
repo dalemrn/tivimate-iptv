@@ -73,8 +73,8 @@ groups:
     - { name: SPEEDVISION, id: SPEEDVISION.us }
     - { name: TSN The Ocho (Canada), id: TSNTheOcho.ca }
     - { name: Game+ (Canada), id: GamePlus.ca, guide: "tvpassport:game-hd/14465" }
-    - { name: Fox Sports News (Australia), id: FoxSportsNews.au, guide: "foxtel.com.au:Fox-Sports-News/FSN" }
-    - { name: Sky Racing 1 (Australia), id: SkyRacing1.au, guide: "foxtel.com.au:SKY-Racing/SRA" }
+    - { name: Fox Sports News (Australia), id: FoxSportsNews.au, guide: "tvwatch:FoxSportsNews.au" }
+    - { name: Sky Racing 1 (Australia), id: SkyRacing1.au, guide: "tvwatch:SkyRacing1.au" }
     - { name: Racing.com (Australia), id: Racingcom.au, guide: "mjh:au/Sydney/epg#mjh-racing-fast" }
     - { name: NBC Sports NOW, id: NBCSportsNOW.us, guide: "mjh:PlutoTV/us#6549306c83595c000815a696" }
     - { name: Fubo Sports Network, id: FuboSportsNetwork.us, guide: "mjh:SamsungTVPlus/us#USAJ2200023Z0" }
