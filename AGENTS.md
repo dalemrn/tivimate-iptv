@@ -14,9 +14,9 @@ Documentaries, Lifestyle, Music, PBS.
   future-only schedules (which show "No program" in TiviMate) are rejected.
   The grabber starts from the previous UTC day so evening US schedules remain
   covered when the build runs just after midnight UTC.
-- Sports: only add T2, Pickleball TV, and the curated soccer channels (TUDN,
-  Fox Deportes, ESPN Deportes, UniMas, beIN SPORTS XTRA en Español, FIFA+)
-  beyond the existing curated sports.
+- Sports: only add T2, Pickleball TV, NFL Network, and the curated soccer
+  channels (TUDN, Fox Deportes, ESPN Deportes, UniMas, beIN SPORTS XTRA en
+  Español, FIFA+) beyond the existing curated sports.
 - Include TV Land content and Pluto TV Comedy (Canada) 24-hour Everybody Loves
   Raymond.
 - Geo-blocked channels are kept and labelled `Name (Country, Geo-blocked)`.
@@ -46,11 +46,14 @@ Documentaries, Lifestyle, Music, PBS.
   -> epg -> site. `public/` and `data/` are generated and gitignored.
 - Config lives in `config/lineup.yml`. A custom `url` overrides indexed
   candidates or supplies a direct candidate; `fallback: false` pins it so probe
-  never swaps in another stream (used for BBC Two and Fox). A
+  never swaps in another stream (used for BBC Two, Fox, and NFL Network). A
   `pluto-ca-roku://<channel-id>` URL is resolved at build time to a fresh CA
   Pluto Roku-profile token; the Roku profile is muxed (single TS rendition) and
   avoids the TiviMate freeze during Pluto's SSAI ad breaks. Tokens last about
-  24 hours, so the 6-hourly build refreshes them.
+  24 hours, so the 6-hourly build refreshes them. `guide_fallback` adds an
+  extra EPG source after the normal guide candidates; `static:<label>` is a
+  self-generated label block used to cover short-horizon or gapped guides
+  without leaving TiviMate with "No program".
 - Probe results and geo labels are sandbox-verified, not device-confirmed.
   403s may be datacenter-IP blocks; streams that probe OK may still buffer on
   the target TV. Verify on device with and without VPN when possible.
