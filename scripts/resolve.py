@@ -239,6 +239,12 @@ def main() -> int:
             for ref in guide_candidates(chosen, guide_index, country):
                 if ref not in alts:
                     alts.append(ref)
+            fallbacks = item.get("guide_fallback") or []
+            if isinstance(fallbacks, str):
+                fallbacks = [fallbacks]
+            for ref in fallbacks:
+                if ref not in alts:
+                    alts.append(ref)
             guide = alts[0] if alts else None
             if not guide:
                 no_guide.append(f"{group}: {name} ({base})")
