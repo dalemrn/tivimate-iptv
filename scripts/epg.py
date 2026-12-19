@@ -284,6 +284,8 @@ def main() -> int:
 
     mjh_cache: dict[str, dict | None] = {}
     adultswim_cache: dict[str, list[tuple[str, str, str, str]]] = {}
+    attempts: dict[tuple[str, str], int] = defaultdict(int)
+    MAX_ATTEMPTS = 2
 
     def get_mjh_feed(path: str) -> dict | None:
         if path in mjh_cache:
@@ -413,7 +415,10 @@ def main() -> int:
                     channels_meta[tvg] = {"icon": icons[tvg]}
                 queues[tvg] = []
             elif queues[tvg]:
-                queues[tvg].pop(0)
+                key = (tvg, queues[tvg][0])
+                attempts[key] += 1
+                if attempts[key] >= MAX_ATTEMPTS:
+                    queues[tvg].pop(0)
 
     # ---- local time-shifted copies (PBS Kids zones) ----
     for tvg, (offset, source) in shifts.items():
