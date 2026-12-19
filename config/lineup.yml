@@ -346,7 +346,7 @@ groups:
     - { name: "PowerNation TV", id: PowerNationTV.us }
     - { name: "MyDestinationTV", id: "MyDestinationTV.us", url: "https://a-cdn.klowdtv.com/live2/mydestinationtv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/VJndl0m.png", guide: "tvpassport.com:mydestinationtv/14989" }
     - { name: "TastemadeTravel", id: "TastemadeTravel.us", url: "https://d6ef3usc6d9cl.cloudfront.net/Tastemade_Travel.m3u8", quality: 1080p, geo: false, logo: "https://i.imgur.com/8s6aRwv.png", guide: "mjh:Roku/all#95a0b94ff13a4dc14fea6e9eb47ecf09" }
-    - { name: "GoTraveler", id: "GoTraveler.us", url: "https://amg09501-questar-amg09501c1-vizio-us-2907.playouts.now.amagi.tv/playlist/amg09501-questar-amg09501c1-vizio-us-2907.playlist.m3u8", quality: 720p, geo: true, logo: "https://i.imgur.com/IaRcN1G.png" }
+    - { name: "GoTraveler", id: "GoTraveler.us", url: "https://amg09501-questar-amg09501c1-vizio-us-2907.playouts.now.amagi.tv/playlist/amg09501-questar-amg09501c1-vizio-us-2907.playlist.m3u8", quality: 720p, geo: true, logo: "https://i.imgur.com/IaRcN1G.png", guide_fallback: "static:GoTraveler" }
 
   Music:
     - { name: MTV Live, id: MTVLive.us }
