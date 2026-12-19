@@ -150,7 +150,7 @@ groups:
     - { name: Comet, id: Comet.us }
     - { name: 'Charge!', id: Charge.us }
     - { name: Laff, id: Laff.us, url: "https://tvsen3.aynaott.com/UC6a8nsf/index.m3u8" }
-    - { name: Bounce, id: Bounce.us }
+    - { name: Bounce, id: Bounce.us, guide_fallback: "static:Bounce" }
     - { name: Stories by AMC, id: StoriesbyAMC.us }
     - { name: AMC Thrillers, id: AMCThrillers.us }
     - { name: BET Pluto TV, id: BETPlutoTV.us }
@@ -267,7 +267,7 @@ groups:
     - { name: CBeebies (UK), id: CBeebies.uk }
     - { name: Pop (UK), id: Pop.uk }
     - { name: Tiny Pop (UK), id: TinyPop.uk }
-    - { name: ABC Kids (Australia), id: ABCKids.au, guide: "mjh:au/Sydney/epg#mjh-abc-kids" }
+    - { name: ABC Kids (Australia), id: ABCKids.au, guide: "mjh:au/Sydney/epg#mjh-abc-kids", guide_fallback: "static:ABC Kids" }
     - { name: "Baby Shark TV", id: BabySharkTV.us }
     - { name: "Mr Bean Animated (UK)", id: MrBeanAnimated.uk, guide: "mjh:SamsungTVPlus/gb#GB900003KR" }
     - { name: "Pokémon", id: Pokemon.us, tvg_id: pokemon, url: "https://dbrb49pjoymg4.cloudfront.net/10001/99951558/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951558&ads.xumo_streamId=99951558&ads.channelId=99951558&ads.channelName=WildbrainPokemon&ads.caid=WildbrainPokemon&ads.csid=xumo_web_WildbrainPokemon_ssai&ads.genre=Entertainment,Family,GV&ads._fw_content_genre=Entertainment,Family,GV&ads._fw_coppa=1&ads.xumo_contentId=4456&ads.xumo_contentName=WildbrainPokemon&ads.xumo_providerId=4456&ads.xumo_providerName=WildbrainPokemon&ads.asnw=&ads.xumo_channelName=WildbrainPokemon&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=2ce7e2c9-5c03-4005-a800-c4f3812e8cfb&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo", guide: "xumo.tv:350#99951558", logo: "https://image.xumo.com/v1/channels/channel/99951558/168x168.png?type=color_onBlack" }
