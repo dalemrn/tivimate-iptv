@@ -287,6 +287,17 @@ def is_fresh(progs: list[tuple[str, str, str, str]], now: dt.datetime) -> bool:
     return False
 
 
+def has_upcoming(progs: list[tuple[str, str, str, str]], now: dt.datetime) -> bool:
+    """True when a guide has programmes later in the output window."""
+    horizon = now + dt.timedelta(days=4)
+    for start, stop, _, _ in progs:
+        s = parse_ts(start)
+        e = parse_ts(stop)
+        if s and e and e > now and s < horizon:
+            return True
+    return False
+
+
 def static_programs(label: str, now: dt.datetime) -> list[tuple[str, str, str, str]]:
     """Fallback label block used when no reliable schedule covers the channel."""
     start = (now - dt.timedelta(days=1)).replace(microsecond=0)
@@ -391,11 +402,17 @@ def main() -> int:
     queues: dict[str, list[str]] = {}
     shifts: dict[str, tuple[int, str]] = {}
     names: dict[str, str] = {}
+    static_labels: dict[str, str] = {}
 
     for item in lineup:
         tvg = item["tvg_id"]
         names[tvg] = item["name"]
         refs = item.get("guide_alts") or ([item["guide"]] if item.get("guide") else [])
+        label = next(
+            (classify(ref)[2] for ref in refs if ref.startswith("static:")), None
+        )
+        if label:
+            static_labels[tvg] = label
         if refs and refs[0].startswith("shift:"):
             kind, offset, target = classify(refs[0])
             match = SHIFT_RE.match(offset)
@@ -438,7 +455,7 @@ def main() -> int:
         print(f"   mjh {path}: {len(chans)} channels, {root_len(progs)} programmes")
         return feed
 
-    def match_mjh(path: str, ident: str) -> tuple[list, dict] | None:
+    def match_mjh(path: str, ident: str, allow_gap: bool = False) -> tuple[list, dict] | None:
         feed = get_mjh_feed(path)
         if not feed:
             return None
@@ -452,7 +469,9 @@ def main() -> int:
         if cid is None:
             return None
         progs = feed["programs"].get(cid, [])
-        if not is_fresh(progs, now):
+        if not is_fresh(progs, now) and not (
+            allow_gap and has_upcoming(progs, now)
+        ):
             return None
         return progs, chans[cid]
 
@@ -464,7 +483,7 @@ def main() -> int:
             while queue and queue[0].startswith("mjh:"):
                 ref = queue[0]
                 _, path, ident = classify(ref)
-                result = match_mjh(path, ident)
+                result = match_mjh(path, ident, allow_gap=tvg in static_labels)
                 if result:
                     progs, meta = result
                     programs[tvg] = list(progs)
@@ -565,7 +584,9 @@ def main() -> int:
 
         for tvg, _, _, _ in ordered:
             progs = fetched.get(tvg, [])
-            if progs and is_fresh(progs, now):
+            fresh = is_fresh(progs, now)
+            partial = tvg in static_labels and has_upcoming(progs, now)
+            if progs and (fresh or partial):
                 programs[tvg] = progs
                 if icons.get(tvg):
                     channels_meta[tvg] = {"icon": icons[tvg]}
@@ -580,10 +601,7 @@ def main() -> int:
     fill_now = dt.datetime.now(dt.timezone.utc)
     for item in lineup:
         tvg = item["tvg_id"]
-        refs = item.get("guide_alts") or ([item["guide"]] if item.get("guide") else [])
-        label = next(
-            (classify(ref)[2] for ref in refs if ref.startswith("static:")), None
-        )
+        label = static_labels.get(tvg)
         if label:
             if programs.get(tvg):
                 programs[tvg] = fill_static_gaps(programs[tvg], label, fill_now)
