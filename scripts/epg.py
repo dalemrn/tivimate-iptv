@@ -38,6 +38,8 @@ def classify(guide: str):
         return "mjh", path, ident
     if guide.startswith("adultswim:"):
         return "adultswim", "adultswim.com", guide.split(":", 1)[1]
+    if guide.startswith("tvwatch:"):
+        return "tvwatch", "tvwatch.app", guide.split(":", 1)[1]
     if guide.startswith("shift:"):
         rest = guide[6:]
         offset, _, target = rest.partition(":")
@@ -114,6 +116,67 @@ def adultswim_programs(slug: str) -> list[tuple[str, str, str, str]]:
             )
         )
     return programs
+
+
+def tvwatch_programs(slug: str) -> list[tuple[str, str, str, str]]:
+    """Read a channel schedule from the JSON embedded in a TvWatch page.
+
+    TvWatch refreshes its guides throughout the day and keeps the full
+    multi-day schedule in a single JSON blob, which avoids the stale MJH
+    Foxtel feed and the broken Foxtel site scrape.
+    """
+    url = f"https://tvwatch.app/channel/{slug}"
+    cache_name = "tvwatch_" + re.sub(r"[^A-Za-z0-9]+", "_", slug) + ".html"
+    try:
+        body = fetch(url, cache_name, max_age_hours=0.5)
+    except Exception as exc:  # noqa: BLE001 - fall back to a cached page if any
+        cached = CACHE / cache_name
+        if not cached.exists():
+            print(f"   WARN tvwatch:{slug} unavailable ({exc})")
+            return []
+        body = cached.read_bytes()
+    html = body.decode("utf-8", "replace")
+    match = re.search(
+        r'<script id="guide-data" type="application/json">(.*?)</script>',
+        html,
+        re.S,
+    )
+    if not match:
+        print(f"   WARN tvwatch:{slug} has no guide payload")
+        return []
+    try:
+        data = json.loads(match.group(1))
+    except ValueError as exc:
+        print(f"   WARN tvwatch:{slug} guide unreadable ({exc})")
+        return []
+    entries = data.get("channels") or []
+    preferred = [e for e in entries if e.get("slug") == slug] or entries
+    for entry in preferred:
+        programs: list[tuple[str, str, str, str]] = []
+        for prog in entry.get("programmes") or []:
+            start_ms = prog.get("start")
+            end_ms = prog.get("end")
+            title = (prog.get("title") or "").strip()
+            if (
+                not isinstance(start_ms, (int, float))
+                or not isinstance(end_ms, (int, float))
+                or end_ms <= start_ms
+            ):
+                continue
+            start = dt.datetime.fromtimestamp(start_ms / 1000, tz=dt.timezone.utc)
+            stop = dt.datetime.fromtimestamp(end_ms / 1000, tz=dt.timezone.utc)
+            programs.append(
+                (
+                    start.strftime("%Y%m%d%H%M%S +0000"),
+                    stop.strftime("%Y%m%d%H%M%S +0000"),
+                    title,
+                    "",
+                )
+            )
+        if programs:
+            programs.sort(key=lambda row: (row[0], row[1]))
+            return programs
+    return []
 
 
 def xml_escape(value: str) -> str:
@@ -284,6 +347,7 @@ def main() -> int:
 
     mjh_cache: dict[str, dict | None] = {}
     adultswim_cache: dict[str, list[tuple[str, str, str, str]]] = {}
+    tvwatch_cache: dict[str, list[tuple[str, str, str, str]]] = {}
     attempts: dict[tuple[str, str], int] = defaultdict(int)
     MAX_ATTEMPTS = 2
 
@@ -359,6 +423,22 @@ def main() -> int:
                     if slug not in adultswim_cache:
                         adultswim_cache[slug] = adultswim_programs(slug)
                     progs = adultswim_cache[slug]
+                    if progs and is_fresh(progs, now):
+                        programs[tvg] = progs
+                        queue.clear()
+                    else:
+                        queue.pop(0)
+
+        # Resolve TvWatch channel guides from their embedded JSON schedules.
+        for tvg, queue in queues.items():
+            if not queue or programs.get(tvg):
+                continue
+            if queue[0].startswith("tvwatch:"):
+                kind, _, slug = classify(queue[0])
+                if kind == "tvwatch":
+                    if slug not in tvwatch_cache:
+                        tvwatch_cache[slug] = tvwatch_programs(slug)
+                    progs = tvwatch_cache[slug]
                     if progs and is_fresh(progs, now):
                         programs[tvg] = progs
                         queue.clear()
