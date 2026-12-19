@@ -62,7 +62,7 @@ groups:
     - { name: "NHK World-Japan", id: NHKWorldJapan.jp, url: "https://cdn.pishow.tv/ott/live/455/master.m3u8", guide: "epg.iptvx.one:nhk-world", guide_fallback: "freeview.co.uk:64257#16322", logo: "https://jiotvimages.cdn.jio.com/dare_images/images/NHK_World_Japan.png" }
     - { name: "TRT World", id: TRTWorld.tr, url: "https://tv-trtworld.medya.trt.com.tr/master.m3u8", guide: "sky.com:GB#5237", guide_fallback: "tvireland.ie:2083/trt-world-hd", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png" }
     - { name: "i24NEWS English", id: i24NEWSEnglishWorld.il, url: "https://hlspackager.akamaized.net/live/DB/i24_ENGLISH/HLS/i24_ENGLISH.m3u8", guide: "i24news.tv:en", guide_fallback: "tv.blue.ch:208", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png" }
-    - { name: "Yahoo Finance", id: YahooFinance.us, url: "https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-5f170f01b898490041b49dd1", guide_fallback: "mjh:SamsungTVPlus/us#USAJ4300005PJ", logo: "https://i.imgur.com/43oHsHL.png" }
+    - { name: "Yahoo Finance", id: YahooFinance.us, url: "https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8", guide: "mjh:SamsungTVPlus/us#USAJ4300005PJ", guide_fallback: "mjh:Plex/us#6a1610bebdf296985fd95603-5f170f01b898490041b49dd1", logo: "https://i.imgur.com/43oHsHL.png" }
     - { name: "CNN International", id: CNNInternational.us, url: "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8", guide: "tvpassport:cnn-international-north-america/3008", guide_fallback: "epg.iptvx.one:cnn", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/CNN-International-Logo.svg/960px-CNN-International-Logo.svg.png" }
 
   Sports:
@@ -176,7 +176,7 @@ groups:
     - { name: "Buzzr", id: Buzzr.us, logo: "https://images.pluto.tv/channels/5812bfbe4ced4f7b601b12e6/colorLogoPNG.png" }
     - { name: "ION Plus", id: IONPlus.us, guide: "mjh:Roku/all#ec00d5b4b8e651b499d3063f48d9e516" }
     - { name: "Bounce XL", id: BounceXL.us }
-    - { name: "Baywatch", id: Baywatch.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-63e63f20abacad42ed3d1acf" }
+    - { name: "Baywatch", id: Baywatch.us, guide: "mjh:Roku/all#ab47c5037be851e6a929a4d09daafeac", guide_fallback: "mjh:SamsungTVPlus/us#USBA2000001BR" }
     - { name: "Degrassi", id: Degrassi.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-636d5aa3dc2c550b145ed422" }
     - { name: "Doctor Who Classic", id: DoctorWhoClassic.us }
     - { name: "Heartland", id: Heartland.us }
@@ -274,7 +274,7 @@ groups:
     - { name: Kartoon Channel!, id: KartoonChannel.us, guide: "mewatch.sg:556893" }
     - { name: HappyKids, id: HappyKids.us, guide: "mjh:SamsungTVPlus/us#USBC44000072I", guide_fallback: "static:HappyKids" }
     - { name: KidsFlix, id: KidsFlix.us }
-    - { name: Ryan and Friends, id: RyanandFriends.us }
+    - { name: Ryan and Friends, id: RyanandFriends.us, guide: "mjh:PlutoTV/us#5fb584b7613a31000789de5a" }
     - { name: Yu-Gi-Oh!, id: YuGiOh.us }
     - { name: Sonic TV, id: SonicTV.us, guide: "epgshare01.online:PLEX1#plex.tv.Sonic.TV.plex" }
     - { name: CBBC (UK), id: CBBC.uk }
