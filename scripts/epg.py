@@ -40,6 +40,8 @@ def classify(guide: str):
         return "adultswim", "adultswim.com", guide.split(":", 1)[1]
     if guide.startswith("tvwatch:"):
         return "tvwatch", "tvwatch.app", guide.split(":", 1)[1]
+    if guide.startswith("static:"):
+        return "static", "", guide.split(":", 1)[1]
     if guide.startswith("shift:"):
         rest = guide[6:]
         offset, _, target = rest.partition(":")
@@ -285,6 +287,67 @@ def is_fresh(progs: list[tuple[str, str, str, str]], now: dt.datetime) -> bool:
     return False
 
 
+def static_programs(label: str, now: dt.datetime) -> list[tuple[str, str, str, str]]:
+    """Fallback label block used when no reliable schedule covers the channel."""
+    start = (now - dt.timedelta(days=1)).replace(microsecond=0)
+    stop = (now + dt.timedelta(days=4)).replace(microsecond=0)
+    return [
+        (
+            start.strftime("%Y%m%d%H%M%S +0000"),
+            stop.strftime("%Y%m%d%H%M%S +0000"),
+            label,
+            "",
+        )
+    ]
+
+
+def fill_static_gaps(
+    progs: list[tuple[str, str, str, str]], label: str, now: dt.datetime
+) -> list[tuple[str, str, str, str]]:
+    """Cover missing windows in an otherwise usable guide with a fallback label.
+
+    Short-horizon FAST guides can end a few hours after a build, and some Plex
+    feeds leave ad-break-sized holes. Filling uncovered gaps keeps TiviMate from
+    showing "No program" without replacing real programme titles.
+    """
+    window_start = (now - dt.timedelta(days=1)).replace(microsecond=0)
+    window_stop = (now + dt.timedelta(days=4)).replace(microsecond=0)
+    intervals: list[tuple[dt.datetime, dt.datetime]] = []
+    for start, stop, _, _ in progs:
+        s = parse_ts(start)
+        e = parse_ts(stop)
+        if s and e and e > window_start and s < window_stop:
+            intervals.append((max(s, window_start), min(e, window_stop)))
+    intervals.sort()
+    merged: list[tuple[dt.datetime, dt.datetime]] = []
+    for s, e in intervals:
+        if merged and s <= merged[-1][1]:
+            if e > merged[-1][1]:
+                merged[-1] = (merged[-1][0], e)
+        else:
+            merged.append((s, e))
+    gaps: list[tuple[dt.datetime, dt.datetime]] = []
+    cursor = window_start
+    for s, e in merged:
+        if s > cursor:
+            gaps.append((cursor, s))
+        cursor = max(cursor, e)
+    if cursor < window_stop:
+        gaps.append((cursor, window_stop))
+    out = list(progs)
+    for s, e in gaps:
+        if s <= now < e or (e - s) >= dt.timedelta(minutes=10):
+            out.append(
+                (
+                    s.strftime("%Y%m%d%H%M%S +0000"),
+                    e.strftime("%Y%m%d%H%M%S +0000"),
+                    label,
+                    "",
+                )
+            )
+    return out
+
+
 def shift_ts(value: str, hours: int) -> str:
     stamp = value.split(" ")[0]
     moment = dt.datetime.strptime(stamp, "%Y%m%d%H%M%S") + dt.timedelta(hours=hours)
@@ -348,6 +411,7 @@ def main() -> int:
     mjh_cache: dict[str, dict | None] = {}
     adultswim_cache: dict[str, list[tuple[str, str, str, str]]] = {}
     tvwatch_cache: dict[str, list[tuple[str, str, str, str]]] = {}
+    static_cache: dict[str, list[tuple[str, str, str, str]]] = {}
     attempts: dict[tuple[str, str], int] = defaultdict(int)
     MAX_ATTEMPTS = 2
 
@@ -445,6 +509,18 @@ def main() -> int:
                     else:
                         queue.pop(0)
 
+        # Resolve static fallback labels (always cover the current moment).
+        for tvg, queue in queues.items():
+            if not queue or programs.get(tvg):
+                continue
+            if queue[0].startswith("static:"):
+                kind, _, label = classify(queue[0])
+                if kind == "static":
+                    if label not in static_cache:
+                        static_cache[label] = static_programs(label, now)
+                    programs[tvg] = list(static_cache[label])
+                    queue.clear()
+
         batch: list[tuple[str, str, str, str]] = []
         for tvg, queue in queues.items():
             if not queue or programs.get(tvg):
@@ -499,6 +575,20 @@ def main() -> int:
                 attempts[key] += 1
                 if attempts[key] >= MAX_ATTEMPTS:
                     queues[tvg].pop(0)
+
+    # ---- fill gaps for channels with a static fallback label ----
+    fill_now = dt.datetime.now(dt.timezone.utc)
+    for item in lineup:
+        tvg = item["tvg_id"]
+        refs = item.get("guide_alts") or ([item["guide"]] if item.get("guide") else [])
+        label = next(
+            (classify(ref)[2] for ref in refs if ref.startswith("static:")), None
+        )
+        if label:
+            if programs.get(tvg):
+                programs[tvg] = fill_static_gaps(programs[tvg], label, fill_now)
+            else:
+                programs[tvg] = static_programs(label, fill_now)
 
     # ---- local time-shifted copies (PBS Kids zones) ----
     for tvg, (offset, source) in shifts.items():
