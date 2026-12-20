@@ -1,4 +1,4 @@
-"""Write public/playlist.m3u from the resolved lineup."""
+"""Write public/playlist.m3u from the resolved lineup, alphabetized within groups."""
 from __future__ import annotations
 
 import json
@@ -10,6 +10,9 @@ from common import DATA, PUBLIC, format_display_name, is_radio_entry
 
 def main() -> int:
     lineup = json.loads((DATA / "lineup.json").read_text("utf-8"))
+
+    # Sort all items alphabetically by name
+    lineup = sorted(lineup, key=lambda x: x.get("name", "").lower())
 
     header = "#EXTM3U"
     epg_url = os.environ.get("EPG_URL", "").strip()
