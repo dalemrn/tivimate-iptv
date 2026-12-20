@@ -10,7 +10,8 @@
 #           chosen stream's upstream label and live probe result)
 #   logo:   explicit logo URL override
 #   guide:  explicit EPG source, either "<site>:<site_id>",
-#           "mjh:<path>#<id>", "adultswim:<stream-slug>",
+#           "mjh:<path>#<id>", "xmltv:<url>#<channel-id>",
+#           "adultswim:<stream-slug>",
 #           "static:<label>" or "shift:+Nh:<source-tvg-id>"
 #   guide_fallback: extra EPG source appended after the normal candidates
 #           (e.g. "static:<label>" to cover short-horizon or gapped guides)
@@ -76,7 +77,7 @@ groups:
     - { name: NHL Network, id: NHLNetwork.us }
     - { name: "NFL Network", id: NFLNetwork.us, url: "http://23.237.104.27:8080/USA_NFL_NETWORK/index.m3u8", fallback: false, quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nfl-network-us.png", guide: "tvpassport:nfl-network/3349" }
     - { name: Tennis Channel, id: TennisChannel.us, url: "http://23.237.104.106:8080/USA_TENNIS/index.m3u8", quality: 720p }
-    - { name: "T2", id: TennisChannel2.us, url: "https://amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv/playlist.m3u8", quality: 1080p, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC600001QL_20260707T035924SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBC600001QL" }
+    - { name: "T2", id: TennisChannel2.us, url: "https://amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv/playlist.m3u8", quality: 1080p, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC600001QL_20260707T035924SQUARE.png", guide: "xmltv:https://raw.githubusercontent.com/BuddyChewChew/xumo-playlist-generator/main/playlists/xumo_epg.xml.gz#99951389", guide_fallback: "static:T2" }
     - { name: CBS Sports HQ, id: CBSSportsHQ.us, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-sports-hq-us.png" }
     - { name: CBS Sports Golazo Network, id: CBSSportsGolazoNetwork.us }
     - { name: Stadium, id: Stadium.us, guide: "tvpassport:stadium-college-sports--central/3351" }
@@ -253,7 +254,6 @@ groups:
     - { name: ElectricNOW, id: ElectricNow.us, logo: "https://provider-static.plex.tv/epg/cms/production/7685b801-1ef6-4098-947a-4ccada912e33/Electric_Now_Logo_For_Dark_Background_EN.png" }
     - { name: SBS World Movies (Australia), id: SBSWorldMovies.au, guide: "mjh:au/Sydney/epg#mjh-sbs-4syd" }
     - { name: "50 Cent Action", id: 50CentAction.us }
-    - { name: "Ebony TV by Lionsgate", id: EbonyTVbyLionsgate.us }
     - { name: "Maverick Black Cinema", id: MaverickBlackCinema.us }
     - { name: "Nolly Africa (UK)", id: NollyAfrica.uk }
     - { name: "OuterSphere", id: OuterSphere.us }
