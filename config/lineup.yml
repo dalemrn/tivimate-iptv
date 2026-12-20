@@ -67,7 +67,7 @@ groups:
     - { name: "CNN International", id: CNNInternational.us, url: "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8", guide: "tvpassport:cnn-international-north-america/3008", guide_fallback: "epg.iptvx.one:cnn", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/CNN-International-Logo.svg/960px-CNN-International-Logo.svg.png" }
 
   Sports:
-    - { name: ESPN, id: ESPN.us }
+    - { name: ESPN, id: ESPN.us, url: "http://23.237.104.27:8080/USA_ESPN1/index.m3u8", quality: 720p, fallback: false }
     - { name: ESPN2, id: ESPN2.us }
     - { name: ESPNU, id: ESPNU.us }
     - { name: 'ESPN8: The Ocho', id: ESPN8TheOcho.us, guide: "mjh:Roku/all#aad0f36f2f811fc2f0491d3a7b51285e" }
@@ -96,8 +96,6 @@ groups:
     - { name: Fubo Sports Network, id: FuboSportsNetwork.us, guide: "mjh:Roku/all#b4273871759a5631bd536d2214f175e5" }
     - { name: "Pickleball TV", id: PickleballTV.us, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD4200016QR_20240520T220130SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBD4200016QR" }
     - { name: "TUDN", id: TUDN.us, guide: "tvpassport:tudn-hd/11146" }
-    - { name: "Fox Deportes", id: FoxDeportes.us, url: "https://live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u8", fallback: false, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/FOX_Deportes_logo.png/960px-FOX_Deportes_logo.png", guide: "tvpassport:fox-deportes-hd/10502" }
-    - { name: "ESPN Deportes", id: ESPNDeportes.us, url: "http://168.228.194.242:48002/play/a11t/index.m3u8", quality: 720p, fallback: false, logo: "https://imgx.fubo.tv/station_logos/espn-hd-deportes_c.png", guide: "tvpassport:espn-deportes-hd/10347" }
     - { name: "UniMas", id: UniMas.us, stream: "KUVN", guide: "tvpassport:unimas--network-eastern-hd/11522" }
     - { name: "beIN SPORTS XTRA en Español", id: beINSPORTSXTRAenEspanol.us, guide: "beinsports.com:5223E3D7-FB4E-4155-885A-9165996B22FA" }
     - { name: "FIFA+ (UK)", id: FIFAPlus.uk, url: "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8", quality: 720p, guide: "mjh:Roku/all#b8c4d1dc632d5402afce99ee70859b5e" }
@@ -209,7 +207,6 @@ groups:
     - { name: "MTV", id: MTV.us }
     - { name: "VH1", id: VH1.us }
     - { name: "CMT", id: CMT.us }
-    - { name: "Dove Channel", id: DoveChannel.us, guide: "mjh:Roku/all#d93912b4b21158fd95af2ceb8979c586" }
     - { name: "BritBox Mysteries", id: BritBoxMysteries.us }
     - { name: "ION Mystery", id: IONMystery.us, url: "https://bdd9b4ef.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fSU9OTXlzdGVyeV9ITFM/playlist.m3u8", guide: "mjh:Roku/all#16f751e2330d5a09a5e1a25a52b2b09c", guide_fallback: "mjh:SamsungTVPlus/us#USBC24000223S", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/ION_Mystery_logo.svg/960px-ION_Mystery_logo.svg.png" }
     - { name: "Game Show Central", id: GameShowCentral.us, url: "https://d56be438.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fR2FtZVNob3dDZW50cmFsX0hMUw/playlist.m3u8", guide: "mjh:PlutoTV/us#5e54187aae660e00093561d6", guide_fallback: "mjh:Roku/all#b89f979c548a5576a27bbe515c906814", logo: "https://i.imgur.com/Uuc5h1s.png" }
