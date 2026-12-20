@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -40,6 +41,12 @@ def classify(guide: str):
         return "adultswim", "adultswim.com", guide.split(":", 1)[1]
     if guide.startswith("tvwatch:"):
         return "tvwatch", "tvwatch.app", guide.split(":", 1)[1]
+    if guide.startswith("xmltv:"):
+        rest = guide[6:]
+        url, sep, ident = rest.rpartition("#")
+        if not sep:
+            url, ident = rest, ""
+        return "xmltv", url, ident
     if guide.startswith("static:"):
         return "static", "", guide.split(":", 1)[1]
     if guide.startswith("shift:"):
@@ -207,6 +214,26 @@ def fetch_mjh(path: str) -> ET.Element | None:
             return ET.fromstring(fh.read())
     except Exception as exc:  # noqa: BLE001
         print(f"   WARN mjh:{path} unreadable ({exc})")
+        return None
+
+
+def fetch_xmltv(url: str) -> ET.Element | None:
+    """Fetch a third-party XMLTV feed (plain or gzip) into the cache."""
+    digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
+    dest = CACHE / f"xmltv_{digest}.xml"
+    try:
+        body = fetch(url, dest.name, max_age_hours=6)
+    except Exception as exc:  # noqa: BLE001 - a dead source must not fail the build
+        if not dest.exists():
+            print(f"   WARN xmltv:{url} unavailable ({exc})")
+            return None
+        body = dest.read_bytes()
+    try:
+        if body[:2] == b"\x1f\x8b":
+            body = gzip.decompress(body)
+        return ET.fromstring(body)
+    except Exception as exc:  # noqa: BLE001
+        print(f"   WARN xmltv:{url} unreadable ({exc})")
         return None
 
 
@@ -426,6 +453,7 @@ def main() -> int:
         queues[tvg] = queue
 
     mjh_cache: dict[str, dict | None] = {}
+    xmltv_cache: dict[str, dict | None] = {}
     adultswim_cache: dict[str, list[tuple[str, str, str, str]]] = {}
     tvwatch_cache: dict[str, list[tuple[str, str, str, str]]] = {}
     static_cache: dict[str, list[tuple[str, str, str, str]]] = {}
@@ -493,8 +521,54 @@ def main() -> int:
                     break
                 queue.pop(0)
 
+    def get_xmltv_feed(url: str) -> dict | None:
+        if url in xmltv_cache:
+            return xmltv_cache[url]
+        root = fetch_xmltv(url)
+        if root is None:
+            xmltv_cache[url] = None
+            return None
+        chans: dict[str, dict] = {}
+        progs: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
+        for ch in root.findall("channel"):
+            cid = ch.get("id", "")
+            icon = ch.find("icon")
+            chans[cid] = {
+                "name": (ch.findtext("display-name") or "").strip(),
+                "icon": icon.get("src") if icon is not None else "",
+            }
+        for prog in root.findall("programme"):
+            progs[prog.get("channel", "")].append(program_tuple(prog))
+        feed = {"channels": chans, "programs": progs}
+        xmltv_cache[url] = feed
+        print(f"   xmltv {url}: {len(chans)} channels, {root_len(progs)} programmes")
+        return feed
+
+    def drain_xmltv() -> None:
+        """Resolve channels whose next candidate is a direct XMLTV URL."""
+        for tvg, queue in queues.items():
+            if not queue or programs.get(tvg):
+                continue
+            while queue and queue[0].startswith("xmltv:"):
+                ref = queue[0]
+                _, url, ident = classify(ref)
+                feed = get_xmltv_feed(url)
+                if feed and ident in feed["channels"]:
+                    progs = feed["programs"].get(ident, [])
+                    if is_fresh(progs, now) or (
+                        tvg in static_labels and has_upcoming(progs, now)
+                    ):
+                        programs[tvg] = list(progs)
+                        meta = feed["channels"][ident]
+                        if meta.get("icon"):
+                            channels_meta[tvg] = {"icon": meta["icon"]}
+                        queue.clear()
+                        break
+                queue.pop(0)
+
     for round_no in range(MAX_ROUNDS):
         drain_mjh()
+        drain_xmltv()
 
         # Resolve Adult Swim marathon streams from their official page schedule.
         for tvg, queue in queues.items():
