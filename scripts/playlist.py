@@ -19,7 +19,7 @@ def main() -> int:
         "Sports": ["ESPN", "ESPN2", "ESPNU", "ESPN8: The Ocho", "Fox Sports 1", "Fox Sports 2",
                     "Fubo Sports Network", "NBC Sports NOW", "NFL Network", "NHL Network",
                     "Pickleball TV", "SEC Network", "SPEEDVISION", "SportsGrid", "Stadium",
-                    "T2", "Tennis Channel", "Big Ten Network", "Willow Sports", "FIFA+", "Game+",
+                    "Tennis Channel", "T2", "Big Ten Network", "Willow Sports", "FIFA+", "Game+",
                     "TSN The Ocho", "UniMas", "TUDN"],
     }
 
