@@ -1,4 +1,4 @@
-"""Write public/playlist.m3u from the resolved lineup, alphabetized within groups."""
+"""Write public/playlist.m3u from the resolved lineup, grouped by country within each group."""
 from __future__ import annotations
 
 import json
@@ -11,8 +11,35 @@ from common import DATA, PUBLIC, format_display_name, is_radio_entry
 def main() -> int:
     lineup = json.loads((DATA / "lineup.json").read_text("utf-8"))
 
-    # Sort all items alphabetically by name
-    lineup = sorted(lineup, key=lambda x: x.get("name", "").lower())
+    # Sorting: within each group, US first, then UK, then CA, AU, IE, NZ, then others
+    country_rank = {"us": 0, "uk": 1, "ca": 2, "au": 3, "ie": 4, "nz": 5}
+
+    # Popular channels that should appear first within each group (case-insensitive prefix match)
+    popular = {
+        "Sports": ["ESPN", "ESPN2", "ESPNU", "ESPN8: The Ocho", "Fox Sports 1", "Fox Sports 2",
+                    "Fubo Sports Network", "NBC Sports NOW", "NFL Network", "NHL Network",
+                    "Pickleball TV", "SEC Network", "SPEEDVISION", "SportsGrid", "Stadium",
+                    "T2", "Tennis Channel", "Big Ten Network", "Willow Sports", "FIFA+", "Game+",
+                    "TSN The Ocho", "UniMas", "TUDN"],
+    }
+
+    def sort_key(item):
+        group = item.get("group", "")
+        country = item.get("country", "")
+        rank = country_rank.get(country.lower(), 6)  # default 6 for others
+        name = item.get("name", "").lower()
+        # popularity index within group: earlier index = higher priority; unmatched get len(popular)
+        if group in popular:
+            pop_index = len(popular[group])
+            for i, p in enumerate(popular[group]):
+                if name.startswith(p.lower()):
+                    pop_index = i
+                    break
+        else:
+            pop_index = len(popular.get(group, []))
+        return (group, rank, pop_index, name)
+
+    lineup.sort(key=sort_key)
 
     header = "#EXTM3U"
     epg_url = os.environ.get("EPG_URL", "").strip()
@@ -35,7 +62,9 @@ def main() -> int:
         lines.append(item["url"])
 
     out = PUBLIC / "playlist.m3u"
-    out.write_text("\n".join(lines) + "\n", "utf-8")
+    out.write_text("
+".join(lines) + "
+", "utf-8")
     written = len(lineup) - skipped_radio
     print(f"wrote {out} ({written} channels, {out.stat().st_size / 1024:.0f} KiB)")
     if skipped_radio:
