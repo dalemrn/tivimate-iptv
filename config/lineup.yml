@@ -146,7 +146,7 @@ groups:
     - { name: FX, id: FX.us, url: "http://4.30.180.36:8420/fx/index.m3u8?token=test", quality: 540p }
     - { name: FXX, id: FXX.us, url: "http://23.237.104.27:8080/USA_FXX/index.m3u8", quality: 720p }
     - { name: Adult Swim, id: AdultSwim.us, stream: "^Adult Swim \\(", url: "https://turnerlive.warnermediacdn.com/hls/live/2023183/aseast/noslate/VIDEO_1_5128000.m3u8", quality: 1080p, geo: true, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Adult_Swim_2003_logo.svg/960px-Adult_Swim_2003_logo.svg.png", guide: "tvpassport:adult-swim--east/607" }
-    - { name: Hallmark Channel, id: Freeform.us, url: "http://23.237.104.27:8080/USA_HALLMARK/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hallmark-channel-us.png", guide: "tvpassport:hallmark-channel-hd--eastern/6213" }
+    - { name: Hallmark Channel, id: HallmarkChannel.us, url: "http://23.237.104.27:8080/USA_HALLMARK/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hallmark-channel-us.png", guide: "tvpassport:hallmark-channel-hd--eastern/6213" }
     - { name: Comedy Central, id: ComedyCentral.us }
     - { name: Paramount Network, id: ParamountNetwork.us }
     - { name: truTV, id: truTV.us }
@@ -232,10 +232,15 @@ groups:
 
   Movies:
     - { name: TCM, id: TCM.us }
-    - { name: Cinemax, id: Cinemax.us }
+    - { name: Cinemax, id: Cinemax.us, url: "http://23.237.104.106:8080/USA_CINEMAX_WEST/index.m3u8", quality: 720p, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cinemax_2016.svg/960px-Cinemax_2016.svg.png", guide: "tvpassport:cinemax--pacific-feed/1215" }
+    - { name: Freeform, id: Freeform.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/freeform/index.m3u8", quality: 432p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/freeform-us.png", guide: "tvpassport:freeform--east-feed/1011" }
     - { name: HBO Comedy, id: HBOComedy.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/hbo_comedy/index.m3u8" }
     - { name: IFC, id: IFC.us }
-    - { name: Starz, id: Starz.us }
+    - { name: Starz, id: Starz.us, url: "http://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8", quality: 720p, logo: "https://i.imgur.com/N7oSm4d.png", guide: "tvpassport:starz--pacific/1217" }
+    - { name: Starz Comedy, id: StarzComedy.us, url: "http://23.237.104.106:8080/USA_STARZ_COMEDY/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-comedy-us.png", guide: "tvpassport:starz-comedy--eastern/4223" }
+    - { name: Starz Edge, id: StarzEdge.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/starz_edge/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-edge-us.png", guide: "tvpassport:starz-edge--eastern/2120" }
+    - { name: Starz Encore, id: StarzEncore.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/starz_encore/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-us.png", guide: "tvpassport:starz-encore--eastern/667" }
+    - { name: Starz Encore Family, id: StarzEncoreFamily.us, url: "http://23.237.104.106:8080/USA_STARZ_FAMILY/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-family-us.png", guide: "tvpassport:starz-encore-family--eastern/2128" }
     - { name: Showtime 2, id: Showtime2.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/showtime_2/index.m3u8" }
     - { name: Showtime Showcase, id: ShowtimeShowcase.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/showtime_showcase/index.m3u8" }
     - { name: Showtime Family Zone, id: ShowtimeFamilyZone.us }
