@@ -62,9 +62,7 @@ def main() -> int:
         lines.append(item["url"])
 
     out = PUBLIC / "playlist.m3u"
-    out.write_text("
-".join(lines) + "
-", "utf-8")
+    out.write_text("\n".join(lines) + "\n", "utf-8")
     written = len(lineup) - skipped_radio
     print(f"wrote {out} ({written} channels, {out.stat().st_size / 1024:.0f} KiB)")
     if skipped_radio:
