@@ -232,8 +232,12 @@ groups:
 
   Movies:
     - { name: TCM, id: TCM.us }
+    - { name: Cinemax, id: Cinemax.us }
+    - { name: HBO Comedy, id: HBOComedy.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/hbo_comedy/index.m3u8" }
     - { name: IFC, id: IFC.us }
     - { name: Starz, id: Starz.us }
+    - { name: Showtime 2, id: Showtime2.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/showtime_2/index.m3u8" }
+    - { name: Showtime Showcase, id: ShowtimeShowcase.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/showtime_showcase/index.m3u8" }
     - { name: Showtime Family Zone, id: ShowtimeFamilyZone.us }
     - { name: Sony Movies, id: SonyMovies.us, guide: "tvpassport:sony-movies-hd/33741" }
     - { name: 'Movies!', id: Movies.us, url: "http://4.30.180.36:8420/movies/index.m3u8?token=test", quality: 720p, guide: "tvpassport:movies-k14hc-d2-prescott-az/35568" }
