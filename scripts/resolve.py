@@ -28,14 +28,23 @@ SITE_PREF = {
 MJH_PATH = {"pluto": "PlutoTV/us", "samsung": "SamsungTVPlus/us", "roku": "Roku/all", "all": "all"}
 
 
-def pluto_ca_roku_url(channel_id: str) -> str:
-    """Resolve a CA-only Pluto channel to a fresh muxed Roku HLS master URL.
+PLUTO_COUNTRY_IPS = {
+    "US": "73.15.11.1",
+    "CA": "192.206.151.131",
+}
+
+
+def pluto_roku_url(channel_id: str, country: str = "US") -> str:
+    """Resolve a Pluto channel to a fresh muxed Roku HLS master URL.
 
     Pluto's web profile serves separate audio/video renditions, which can
     stall in players when SSAI ad breaks switch clips and key methods. The
     Roku profile is muxed (single TS rendition) and more tolerant. Tokens are
     short-lived, so the playlist build refreshes this URL on every run.
     """
+    country = country.upper()
+    if country not in PLUTO_COUNTRY_IPS:
+        raise ValueError(f"unsupported Pluto Roku country: {country}")
     client_id = str(uuid.uuid4())
     params = {
         "appName": "rokuchannel",
@@ -49,12 +58,12 @@ def pluto_ca_roku_url(channel_id: str) -> str:
         "clientID": client_id,
         "channelId": channel_id,
         "serverSideAds": "false",
-        "country": "CA",
+        "country": country,
         "language": "en",
     }
     req = urllib.request.Request(
         "https://boot.pluto.tv/v4/start?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": UA, "X-Forwarded-For": "192.206.151.131"},
+        headers={"User-Agent": UA, "X-Forwarded-For": PLUTO_COUNTRY_IPS[country]},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.load(resp)
@@ -70,11 +79,26 @@ def pluto_ca_roku_url(channel_id: str) -> str:
     )
 
 
+def pluto_ca_roku_url(channel_id: str) -> str:
+    """Backward-compatible helper for Canada-only Pluto channels."""
+    return pluto_roku_url(channel_id, "CA")
+
+
 def resolve_custom_url(url: str, fallback: str) -> str:
+    if url.startswith("pluto-roku://"):
+        target = url.split("://", 1)[1]
+        country, sep, channel_id = target.partition("/")
+        if not sep:
+            country, channel_id = "US", target
+        try:
+            return pluto_roku_url(channel_id, country)
+        except Exception as exc:  # noqa: BLE001 - keep the indexed fallback
+            print(f"warning: Pluto Roku token refresh failed ({exc}); using indexed feed", file=sys.stderr)
+            return fallback
     if url.startswith("pluto-ca-roku://"):
         channel_id = url.split("://", 1)[1]
         try:
-            return pluto_ca_roku_url(channel_id)
+            return pluto_roku_url(channel_id, "CA")
         except Exception as exc:  # noqa: BLE001 - keep the indexed fallback
             print(f"warning: Pluto Roku token refresh failed ({exc}); using indexed feed", file=sys.stderr)
             return fallback
