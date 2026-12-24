@@ -36,10 +36,10 @@ Edit `config/lineup.yml`. Each entry is `{ name, id }` plus optional `stream`
 (regex selecting a feed when an id has several), `url`, `quality`, `geo`,
 `fallback: false` (never substitute another stream for the pinned `url`),
 `logo`, `guide` (source override) and `tvg_id` (override the generated id).
-A `url` of `pluto-ca-roku://<channel-id>` is refreshed at build time into a
-short-lived CA Pluto token using the muxed Roku profile (single TS rendition
-with audio and video together), which avoids the ad-break freeze seen with
-Pluto's separate web audio/video renditions.
+A `url` of `pluto-roku://<cc>/<channel-id>` is refreshed at build time into a
+short-lived Pluto token using the muxed Roku profile (single TS rendition with
+audio and video together), which avoids the ad-break freeze seen with Pluto's
+separate web audio/video renditions. Use `us` or `ca` for the country code.
 
 ### Probe results and labels
 
