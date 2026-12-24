@@ -87,7 +87,7 @@ groups:
     - { name: Willow Sports, id: WillowSports.us, guide: "mjh:Roku/all#52361d5aea45dadb3168c2ecea7d984a" }
     - { name: SportsGrid, id: SportsGrid.us }
     - { name: SPEEDVISION, id: SPEEDVISION.us }
-    - { name: TSN The Ocho (Canada), id: TSNTheOcho.ca }
+    - { name: TSN The Ocho (Canada), id: TSNTheOcho.ca, guide_fallback: "static:TSN The Ocho" }
     - { name: Game+ (Canada), id: GamePlus.ca, guide: "tvpassport:game-hd/14465" }
     - { name: Fox Sports News (Australia), id: FoxSportsNews.au, guide: "tvwatch:FoxSportsNews.au" }
     - { name: Sky Racing 1 (Australia), id: SkyRacing1.au, guide: "tvwatch:SkyRacing1.au" }
