@@ -45,7 +45,7 @@ groups:
     - { name: Sky News (Ireland), id: SkyNews.ie }
     - { name: WeatherNation, id: WeatherNation.us, guide: "mjh:Roku/all#a1e38b83ae2a56f09f4d2ee8ed206b35" }
     - { name: One America News Network, id: OneAmericaNewsNetwork.us }
-    - { name: CNBC UK (UK), id: CNBCUK.uk }
+    - { name: CNBC UK (UK), id: CNBCUK.uk, guide: "sky.com:GB#1088", guide_fallback: ["tv.blue.ch:106", "mytelly.co.uk:1511/cnbc-uk", "tvireland.ie:2242/cnbc-uk-hd", "static:CNBC UK"] }
     - { name: Ici RDI (Canada), id: IciRDI.ca, geo: true }
     - { name: "BBC News (UK)", id: BBCNews.uk, stream: "North America", guide: "mjh:PlutoTV/us#65d92a8c8b24c80008e285c0" }
     - { name: "CBS News Boston", id: CBSNewsBoston.us }
@@ -233,14 +233,19 @@ groups:
   Movies:
     - { name: TCM, id: TCM.us }
     - { name: Cinemax, id: Cinemax.us, url: "http://23.237.104.106:8080/USA_CINEMAX_WEST/index.m3u8", quality: 720p, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cinemax_2016.svg/960px-Cinemax_2016.svg.png", guide: "tvpassport:cinemax--pacific-feed/1215" }
+    - { name: Cinemax Classics, id: CinemaxClassics.us, url: "http://23.237.104.106:8080/USA_5STARMAX/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cinemax-classics-us.png", guide: "tvguide.com:9233011931", guide_fallback: ["tvpassport:5-star-max--eastern/636", "static:Cinemax Classics"] }
+    - { name: Cinemax Hits, id: CinemaxHits.us, url: "http://23.237.104.106:8080/USA_MOREMAX/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cinemax-hits-us.png", guide: "tvguide.com:9233015766", guide_fallback: ["tvpassport:moremax-eastern/634", "static:Cinemax Hits"] }
     - { name: Freeform, id: Freeform.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/freeform/index.m3u8", quality: 432p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/freeform-us.png", guide: "tvpassport:freeform--east-feed/1011" }
+    - { name: HBO, id: HBO.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/hbo_zone/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hbo-us.png", guide: "tvguide.com:9200004886", guide_fallback: ["tvpassport:hbo-hd--eastern-feed/627", "static:HBO"] }
     - { name: HBO Comedy, id: HBOComedy.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/hbo_comedy/index.m3u8" }
     - { name: IFC, id: IFC.us }
+    - { name: MGM+, id: MGMPlus.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/epix/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/mgm-plus-us.png", guide: "tvpassport:mgm--east/7609", guide_fallback: ["static:MGM+"] }
     - { name: Starz, id: Starz.us, url: "http://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8", quality: 720p, logo: "https://i.imgur.com/N7oSm4d.png", guide: "tvpassport:starz--pacific/1217" }
     - { name: Starz Comedy, id: StarzComedy.us, url: "http://23.237.104.106:8080/USA_STARZ_COMEDY/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-comedy-us.png", guide: "tvpassport:starz-comedy--eastern/4223" }
     - { name: Starz Edge, id: StarzEdge.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/starz_edge/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-edge-us.png", guide: "tvpassport:starz-edge--eastern/2120" }
     - { name: Starz Encore, id: StarzEncore.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/starz_encore/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-us.png", guide: "tvpassport:starz-encore--eastern/667" }
     - { name: Starz Encore Family, id: StarzEncoreFamily.us, url: "http://23.237.104.106:8080/USA_STARZ_FAMILY/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-family-us.png", guide: "tvpassport:starz-encore-family--eastern/2128" }
+    - { name: Starz Encore Action, id: StarzEncoreAction.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/the_movie_channel/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-action-us.png", guide: "tvguide.com:9233005667", guide_fallback: ["tvpassport:starz-encore-action--eastern/2078", "static:Starz Encore Action"] }
     - { name: Showtime 2, id: Showtime2.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/showtime_2/index.m3u8" }
     - { name: Showtime Showcase, id: ShowtimeShowcase.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/showtime_showcase/index.m3u8" }
     - { name: Showtime Family Zone, id: ShowtimeFamilyZone.us }
@@ -279,7 +284,7 @@ groups:
     - { name: Nicktoons, id: Nicktoons.us }
     - { name: Nick Jr., id: NickJr.us }
     - { name: Disney Junior, id: DisneyJunior.us, url: "https://tvsen5.aynaott.com/disney/index.m3u8", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/disney-jr-us.png" }
-    - { name: Boomerang, id: Boomerang.us }
+    - { name: Boomerang (UK), id: Boomerang.uk, url: "http://85.237.89.70:9590/uk-s/Boomerang/index.m3u8", quality: 1080p, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Boomerang_2014_logo.svg/960px-Boomerang_2014_logo.svg.png", guide: "sky.com:GB#5609", guide_fallback: ["tvireland.ie:215/boomerang", "static:Boomerang (UK)"] }
     - { name: BabyFirst, id: BabyFirst.us }
     - { name: Kartoon Channel!, id: KartoonChannel.us, guide: "mewatch.sg:556893" }
     - { name: HappyKids, id: HappyKids.us, guide: "mjh:SamsungTVPlus/us#USBC44000072I", guide_fallback: "static:HappyKids" }
@@ -318,7 +323,7 @@ groups:
     - { name: "BBC Earth (UK)", id: BBCEarth.uk, logo: "https://images.pluto.tv/channels/656535fc2c46f30008870fae/colorLogoPNG.png", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6414a73254c537d12d8073d7" }
     - { name: "History Hit (UK)", id: HistoryHit.uk }
     - { name: "Real Wild (UK)", id: RealWild.uk, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-63584a0cf8e2be1350f802a4" }
-    - { name: "Court TV", id: CourtTV.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6245d867ddf1ba983d5b8bf8" }
+    - { name: "Court TV", id: CourtTV.us, guide: "tvpassport:court-tv-network/33650", guide_fallback: ["mjh:Plex/us#6a1610bebdf296985fd95603-6245d867ddf1ba983d5b8bf8", "static:Court TV"] }
     - { name: "Law & Crime", id: LawCrime.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-5eea605674085f0040ddc79d" }
     - { name: "Cold Case Files", id: ColdCaseFiles.us, guide: "mjh:Roku/all#a3b243e7a1ea5ac99bb3e5560721d1f6" }
     - { name: "EarthDay 365 (Canada)", id: EarthDay365.ca, url: "https://lotus.stingray.com/ads/earthday-earth001-montreal/whaletv/master.m3u8", guide: "mjh:Roku/all#0a4f2ecbb9d3f127aa5fc5f31be22842", logo: "https://images.sr.roku.com/idType/roku-trc/context/trc/id/0a4f2ecbb9d3f127aa5fc5f31be22842/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1730997018565_Info_HUD_Centered_-_E365.png" }
