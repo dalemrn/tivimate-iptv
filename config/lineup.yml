@@ -4,7 +4,7 @@
 #   stream: regex matched against the source EXTINF name when a channel id has
 #           several feeds (e.g. Fox affiliates share `Fox.us`)
 #   url:    explicit stream URL override (tried before the indexed feeds);
-#           pluto-ca-roku://<channel-id> refreshes a muxed CA Pluto token at build time
+#           pluto-roku://<cc>/<channel-id> refreshes a muxed Pluto token at build time
 #   quality: override/display quality label (e.g. 720p, 1080p)
 #   geo:    true/false to pin Geo-blocked status (otherwise derived from the
 #           chosen stream's upstream label and live probe result)
@@ -175,7 +175,7 @@ groups:
     - { name: Love Nature (Canada), id: LoveNature.ca, url: "https://pb-ehs1glsha1juy.akamaized.net/Love_Nature_4K.m3u8", quality: 2160p, guide: "ontvtonight.com:ca#69029990/love-nature" }
     - { name: Wild TV (Canada), id: WildTV.ca }
     - { name: HGTV (New Zealand), id: HGTV.nz, guide: "mjh:nz/epg#mjh-sky-hgtv" }
-    - { name: "TV Land Drama", id: TVLandDrama.us, logo: "https://images.pluto.tv/channels/5d40bebc5e3d2750a2239d7e/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5d40bebc5e3d2750a2239d7e" }
+    - { name: "TV Land Drama", id: TVLandDrama.us, url: "pluto-roku://us/5d40bebc5e3d2750a2239d7e", fallback: false, logo: "https://images.pluto.tv/channels/5d40bebc5e3d2750a2239d7e/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5d40bebc5e3d2750a2239d7e" }
     - { name: "Buzzr", id: Buzzr.us, logo: "https://images.pluto.tv/channels/5812bfbe4ced4f7b601b12e6/colorLogoPNG.png" }
     - { name: "ION Plus", id: IONPlus.us, guide: "mjh:Roku/all#ec00d5b4b8e651b499d3063f48d9e516" }
     - { name: "Bounce XL", id: BounceXL.us }
@@ -213,8 +213,8 @@ groups:
     - { name: "The Nest", id: TheNest.us, url: "https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8", guide: "tvpassport:the-nest/14118", logo: "https://iili.io/JGqD21e.png" }
 
   Comedy:
-    - { name: "TV Land Sitcoms", id: TVLandSitcoms.us, logo: "https://images.pluto.tv/channels/5c2d64ffbdf11b71587184b8/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5c2d64ffbdf11b71587184b8" }
-    - { name: "Pluto TV Comedy (Canada)", id: PlutoTVComedy.us, stream: "CA", url: "pluto-ca-roku://62e92178946c8000079a3160", quality: 720p, logo: "https://images.pluto.tv/channels/62e92178946c8000079a3160/colorLogoPNG.png", guide: "mjh:PlutoTV/ca#62e92178946c8000079a3160" }
+    - { name: "TV Land Sitcoms", id: TVLandSitcoms.us, url: "pluto-roku://us/5c2d64ffbdf11b71587184b8", fallback: false, logo: "https://images.pluto.tv/channels/5c2d64ffbdf11b71587184b8/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5c2d64ffbdf11b71587184b8" }
+    - { name: "Pluto TV Comedy (Canada)", id: PlutoTVComedy.us, stream: "CA", url: "pluto-roku://ca/62e92178946c8000079a3160", fallback: false, quality: 720p, logo: "https://images.pluto.tv/channels/62e92178946c8000079a3160/colorLogoPNG.png", guide: "mjh:PlutoTV/ca#62e92178946c8000079a3160" }
     - { name: "The Conners", id: TheConners.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6668b7a5e4f56766e556a415" }
     - { name: "Are We There Yet?", id: AreWeThereYet.us }
     - { name: "Weeds & Nurse Jackie", id: WeedsNurseJackie.us, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-66915d35086cb6d46eae12c8" }
