@@ -191,7 +191,7 @@ groups:
     - { name: "Deal or No Deal", id: DealorNoDeal.us, guide_fallback: "static:Deal or No Deal" }
     - { name: "The Price Is Right", id: ThePriceIsRight.us, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-63e63d26abacad42ed3d1acd" }
     - { name: "Nosey", id: Nosey.us }
-    - { name: "RetroCrush", id: RetroCrush.us }
+    - { name: "RetroCrush", id: RetroCrush.us, guide_fallback: "static:RetroCrush" }
     - { name: "AWE", id: "AWE.us", url: "https://a-cdn.klowdtv.com/live1/awe_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/OjpCtGj.png", guide: "tvpassport.com:awe-tv-network-hd/6306" }
     - { name: "CarsTV", id: "CarsTV.us", url: "https://a-cdn.klowdtv.com/live2/carstv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/JLSHiTp.png" }
     - { name: "ESTV", id: "ESTV.us", url: "https://a-cdn.klowdtv.com/live2/estv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/ihY01ao.png" }
