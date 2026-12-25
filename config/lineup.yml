@@ -163,7 +163,7 @@ groups:
     - { name: "GetTV (Great Entertainment Television)", id: GreatEntertainmentTelevision.us, tvg_id: gettv, url: "https://a-cdn.klowdtv.com/live2/greattv_720p/playlist.m3u8", quality: 720p, logo: "https://images.prismic.io/gettv/aZX-m8FoBIGEgiJX_great_logo_magenta_no_ET.png", guide: "tvpassport:gettv/11258", guide_fallback: "static:Great Entertainment Television" }
     - { name: Start TV, id: StartTV.us, url: "https://rpn.bozztv.com/dvrfl03/hdirect/hdirect-ovair1-starttv/index.m3u8", quality: 480p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/start-tv-us.png", guide: "ontvtonight.com:us#69023109/wral-start-tv", guide_fallback: "static:Start TV" }
     - { name: Catchy Comedy, id: CatchyComedy.us, url: "https://rpn.bozztv.com/dvrfl03/hdirect/hdirect-ovair1-decades/index.m3u8", quality: 480p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/catchy-comedy-us.png", guide: "ontvtonight.com:us#1387140145/catchy-comedy", guide_fallback: "static:Catchy Comedy" }
-    - { name: Stories by AMC, id: StoriesbyAMC.us }
+    - { name: Stories by AMC, id: StoriesbyAMC.us, guide: "xmltv:https://raw.githubusercontent.com/BuddyChewChew/xumo-playlist-generator/main/playlists/xumo_epg.xml.gz#99991622" }
     - { name: AMC Thrillers, id: AMCThrillers.us }
     - { name: BET Pluto TV, id: BETPlutoTV.us }
     - { name: All Reality by WE tv, id: AllRealitybyWEtv.us }
