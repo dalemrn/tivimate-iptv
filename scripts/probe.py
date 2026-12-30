@@ -26,7 +26,7 @@ import urllib.request
 from common import AUDIO_URL_RE, DATA, UA, format_display_name
 
 TIMEOUT = 15
-RETRIES = 2
+RETRIES = 3
 MANIFEST_LIMIT = 512 * 1024
 SEGMENT_LIMIT = 16 * 1024
 MAX_DEPTH = 4
@@ -50,8 +50,11 @@ DEAD_STATES = {
     "dns",
     "empty",
     "html",
+    "http401",
     "http404",
     "http410",
+    "http429",
+    "token403",
     "noseg",
     "noroute",
     "notmedia",
@@ -95,6 +98,15 @@ def _request(url: str, limit: int, timeout: float) -> tuple[int, object, bytes, 
         code = exc.code
         if code == 204:
             raise FetchFail("204") from exc
+        if code == 401:
+            # Auth failure: never mislabel as geo-blocked.
+            raise FetchFail("http401") from exc
+        if code == 403 and "token=test" in url:
+            # Public restreamer test tokens get rate-limited/revoked; this
+            # is a dead endpoint, not a geo-block.
+            raise FetchFail("token403") from exc
+        if code == 429:
+            raise FetchFail("http429") from exc
         raise FetchFail(f"http{code}") from exc
     except urllib.error.URLError as exc:
         reason = str(getattr(exc, "reason", exc)).lower()
@@ -117,7 +129,7 @@ def _request(url: str, limit: int, timeout: float) -> tuple[int, object, bytes, 
 
 def _retryable(state: str) -> bool:
     return (
-        state in ("timeout", "err", "http429")
+        state in ("timeout", "err", "http429", "token403")
         or state.startswith("http5")
         and len(state) == 7
     )
@@ -131,7 +143,9 @@ def get(url: str, limit: int, timeout: float = TIMEOUT) -> tuple[int, object, by
         except FetchFail as exc:
             last = exc
             if attempt + 1 < RETRIES and _retryable(exc.state):
-                time.sleep(0.4)
+                # Give rate-limited restreamers a moment to recover before
+                # declaring the endpoint dead.
+                time.sleep(0.6 * (attempt + 1))
                 continue
             raise
     raise last or FetchFail("err")
