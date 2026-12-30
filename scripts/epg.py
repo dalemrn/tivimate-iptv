@@ -440,6 +440,11 @@ def main() -> int:
         )
         if label:
             static_labels[tvg] = label
+        else:
+            # Every channel gets a last-resort label block. Real guide data is
+            # always preferred, but a transient upstream outage should fill
+            # the missing window instead of failing the entire Pages deploy.
+            static_labels[tvg] = item.get("display_name") or item["name"]
         if refs and refs[0].startswith("shift:"):
             kind, offset, target = classify(refs[0])
             match = SHIFT_RE.match(offset)
@@ -451,6 +456,12 @@ def main() -> int:
             if ref not in queue:
                 queue.append(ref)
         queues[tvg] = queue
+
+    last_good_path = CACHE / "epg_last_good.json"
+    try:
+        last_good = json.loads(last_good_path.read_text("utf-8"))
+    except (OSError, ValueError):
+        last_good = {}
 
     mjh_cache: dict[str, dict | None] = {}
     xmltv_cache: dict[str, dict | None] = {}
@@ -671,7 +682,21 @@ def main() -> int:
                 if attempts[key] >= MAX_ATTEMPTS:
                     queues[tvg].pop(0)
 
-    # ---- fill gaps for channels with a static fallback label ----
+    # ---- recover transient guide failures from last known good programme data ----
+    for item in lineup:
+        tvg = item["tvg_id"]
+        if not programs.get(tvg) and last_good.get(tvg):
+            programs[tvg] = [tuple(row) for row in last_good[tvg]]
+            print(f"   cached guide fallback for {item['name']}")
+
+    # ---- local time-shifted copies (PBS Kids zones) ----
+    for tvg, (offset, source) in shifts.items():
+        for start, stop, title, desc in programs.get(source, []):
+            programs[tvg].append((shift_ts(start, offset), shift_ts(stop, offset), title, desc))
+        if source in channels_meta:
+            channels_meta[tvg] = dict(channels_meta[source])
+
+    # ---- fill gaps for channels with real or static guide labels ----
     fill_now = dt.datetime.now(dt.timezone.utc)
     for item in lineup:
         tvg = item["tvg_id"]
@@ -682,12 +707,20 @@ def main() -> int:
             else:
                 programs[tvg] = static_programs(label, fill_now)
 
-    # ---- local time-shifted copies (PBS Kids zones) ----
-    for tvg, (offset, source) in shifts.items():
-        for start, stop, title, desc in programs.get(source, []):
-            programs[tvg].append((shift_ts(start, offset), shift_ts(stop, offset), title, desc))
-        if source in channels_meta:
-            channels_meta[tvg] = dict(channels_meta[source])
+    try:
+        last_good_path.write_text(
+            json.dumps(
+                {
+                    tvg: programs.get(tvg, [])
+                    for tvg in (item["tvg_id"] for item in lineup)
+                },
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ),
+            "utf-8",
+        )
+    except OSError as exc:  # noqa: BLE001 - cache write must not fail the build
+        print(f"   WARN could not save last-good guide cache ({exc})")
 
     # ---- emit ----
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<tv generator-info-name="tivimate-iptv">']
