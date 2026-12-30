@@ -26,30 +26,30 @@ groups:
     - { name: HLN, id: HLN.us }
     - { name: Newsmax, id: Newsmax2.us }
     - { name: Bloomberg Originals, id: BloombergOriginals.us, guide: "tvpassport:bloomberg-quicktake/36703" }
-    - { name: ABC News Live, id: ABCNewsLive.us }
-    - { name: CBS News 24/7, id: CBSNews247.us }
+    - { name: ABC News Live, id: ABCNewsLive.us, url: pluto-roku://us/6508be683a0d700008c534e4, fallback: false, guide: "mjh:PlutoTV/us#6508be683a0d700008c534e4" }
+    - { name: CBS News 24/7, id: CBSNews247.us, url: "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8", fallback: false, guide: "mjh:PlutoTV/us#6350fdd266e9ea0007bedec5" }
     - { name: NBC News NOW, id: NBCNewsNOW.us, guide: "mjh:PlutoTV/us#5df97894467dfa00091c873c" }
-    - { name: Scripps News, id: ScrippsNews.us }
-    - { name: LiveNOW from FOX, id: LiveNOWfromFOX.us }
+    - { name: Scripps News, id: ScrippsNews.us, url: "https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8", fallback: false }
+    - { name: LiveNOW from FOX, id: LiveNOWfromFOX.us, url: "https://amg00488-foxdigital-livenowbyfox-lgus-y0a81.amagi.tv/playlist/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8", fallback: false }
     - { name: The Weather Channel, id: TheWeatherChannel.us }
     - { name: AccuWeather NOW, id: AccuWeatherNOW.us }
-    - { name: Fox Weather, id: FoxWeather.us }
+    - { name: Fox Weather, id: FoxWeather.us, url: "https://247wlive.foxweather.com/stream/index.m3u8", fallback: false }
     - { name: CBS News Detroit, id: CBSNewsDetroit.us, url: "https://detro3a34841.airspace-cdn.cbsivideo.com/live/manifest.m3u8" }
-    - { name: TODAY All Day, id: TODAYAllDay.us }
+    - { name: TODAY All Day, id: TODAYAllDay.us, url: pluto-roku://us/5d695f7db53adf96b78e7ce3, fallback: false, guide: "mjh:PlutoTV/us#5d695f7db53adf96b78e7ce3" }
     - { name: Cheddar News, id: CheddarNews.us, guide: "tvpassport:cheddar-news/33695" }
     - { name: Sky News (UK), id: SkyNews.uk, url: "https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/843b9d8c-6622-4872-a404-87fbbf02c829/4.m3u8" }
     - { name: GB News (UK), id: GBNews.uk }
-    - { name: CBC News Network (Canada), id: CBCNewsNetwork.ca }
+    - { name: CBC News Network (Canada), id: CBCNewsNetwork.ca, url: "https://amg00788-cbc-amg00788c4-xumo-us-3045.playouts.now.amagi.tv/master.m3u8", fallback: false }
     - { name: ABC News (Australia), id: ABCNews.au, guide: "mjh:au/Sydney/epg#mjh-abc-news" }
     - { name: RTÉ News (Ireland), id: RTENews.ie, geo: true }
     - { name: Sky News (Ireland), id: SkyNews.ie }
-    - { name: WeatherNation, id: WeatherNation.us, guide: "mjh:Roku/all#a1e38b83ae2a56f09f4d2ee8ed206b35" }
+    - { name: WeatherNation, id: WeatherNation.us, url: "https://d2ferbiwcx1539.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8", fallback: false, guide: "mjh:Roku/all#a1e38b83ae2a56f09f4d2ee8ed206b35" }
     - { name: One America News Network, id: OneAmericaNewsNetwork.us }
-    - { name: CNBC UK (UK), id: CNBCUK.uk, guide: "sky.com:GB#1088", guide_fallback: ["tv.blue.ch:106", "mytelly.co.uk:1511/cnbc-uk", "tvireland.ie:2242/cnbc-uk-hd", "static:CNBC UK"] }
+    - { name: CNBC UK (UK), id: CNBCUK.uk, url: "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8", fallback: false, guide: "sky.com:GB#1088", guide_fallback: ["tv.blue.ch:106", "mytelly.co.uk:1511/cnbc-uk", "tvireland.ie:2242/cnbc-uk-hd", "static:CNBC UK"] }
     - { name: Ici RDI (Canada), id: IciRDI.ca, geo: true }
     - { name: "BBC News (UK)", id: BBCNews.uk, stream: "North America", guide: "mjh:PlutoTV/us#65d92a8c8b24c80008e285c0" }
-    - { name: "CBS News Boston", id: CBSNewsBoston.us }
-    - { name: "CBS News Miami", id: CBSNewsMiami.us }
+    - { name: "CBS News Boston", id: CBSNewsBoston.us, url: "https://dai.google.com/linear/hls/event/dHA193vxQ_WqZNVoC-W5MA/master.m3u8", fallback: false }
+    - { name: "CBS News Miami", id: CBSNewsMiami.us, url: "https://lineup.cbsivideo.com/playout/8796731e-7ce7-4bcf-bb04-41ef5a969c62/master.m3u8", fallback: false }
     - { name: "USA TODAY", id: USATODAY.us, guide: "ontvtonight.com:us#8171988600/usa-today-news-hdtv" }
     - { name: "Inside Edition", id: InsideEdition.us, url: "https://dai.google.com/linear/hls/event/Y2DMgfclT3S2nNxANeIawA/master.m3u8", guide: "mjh:Roku/all#d4a795f8590d54218069b495d273ac5a", logo: "https://image-resizer-cloud-cdn.api.cms.amdvids.com/image/F18D7F32-BC3A-444E-BB73-8F5336F53EFC/3-1x1.png" }
     - { name: "TYT", id: TYTNetwork.us, url: "https://amg01220-amg01220c1-tclideo-na-4970.playouts.now.amagi.tv/playlist/amg01220-theyoungturksfast-tyt-tclideona/playlist.m3u8", guide: "xumo.tv:0#99991147", logo: "https://image.xumo.com/v1/channels/channel/99991147/300x300.png?type=color_onBlack" }
@@ -57,7 +57,7 @@ groups:
     - { name: "Bloomberg TV+", id: BloombergTVPlus.us, url: "https://dbrb49pjoymg4.cloudfront.net/10001/99951533/hls/index.m3u8?includeAssetTags=true&ads.xumo_channelId=99951533&ads.xumo_streamId=99951533&ads.channelId=99951533&ads.channelName=Bloomberg&ads.caid=Bloomberg&ads.csid=xumo_web_Bloomberg_ssai&ads.genre=News,N&ads._fw_content_genre=News,N&ads._fw_coppa=0&ads.xumo_contentId=39&ads.xumo_contentName=Bloomberg&ads.xumo_providerId=39&ads.xumo_providerName=Bloomberg&ads.asnw=&ads.xumo_channelName=Bloomberg&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=5f4a25c1-082a-4a08-86cf-2828f0def6f1&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo", guide: "xumo.tv:0#99951533", logo: "https://image.xumo.com/v1/channels/channel/99951533/168x168.png?type=color_onBlack" }
     - { name: "Reuters 60", id: Reuters60.us, url: "https://dbrb49pjoymg4.cloudfront.net/10001/99951197/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951197&ads.xumo_streamId=99951197&ads.channelId=99951197&ads.channelName=ReutersNow&ads.caid=ReutersNow&ads.csid=xumo_web_ReutersNow_ssai&ads.genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_coppa=0&ads.xumo_contentId=3850&ads.xumo_contentName=ReutersNow&ads.xumo_providerId=3850&ads.xumo_providerName=ReutersNow&ads.asnw=&ads.xumo_channelName=ReutersNow&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=d171cf98-ea10-4d48-be15-e3d1e2b636e0&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo", guide: "xumo.tv:0#99951197", logo: "https://image.xumo.com/v1/channels/channel/99951197/168x168.png?type=color_onBlack" }
     - { name: "Al Jazeera English", id: AlJazeera.qa, url: "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8", guide: "aljazeera.com:aje#", guide_fallback: "freeview.co.uk:64257#16278", logo: "https://i.imgur.com/7bRVpnu.png" }
-    - { name: "Euronews", id: EuronewsEnglish.fr, url: "https://jmp2.uk/plu-5ca1da6c593a5d78f0e7edce.m3u8", guide: "mjh:PlutoTV/gb#5ca1da6c593a5d78f0e7edce", guide_fallback: "mjh:Roku/all#dafd06b712a35fbe9935d4c04c2e8b53", logo: "https://images.pluto.tv/channels/5ca1da6c593a5d78f0e7edce/colorLogoPNG.png" }
+    - { name: "Euronews", id: EuronewsEnglish.fr, url: "https://streams.sofast.tv/euronewsen/live/eds/euronews-en/25017/euronews-en.m3u8", fallback: false, guide: "mjh:PlutoTV/gb#5ca1da6c593a5d78f0e7edce", guide_fallback: "mjh:Roku/all#dafd06b712a35fbe9935d4c04c2e8b53", logo: "https://images.pluto.tv/channels/5ca1da6c593a5d78f0e7edce/colorLogoPNG.png" }
     - { name: "France 24", id: France24.fr, url: "https://amg00106-amg00106c1-samsung-nz-4151.playouts.now.amagi.tv/playlist.m3u8", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-678fe7959407a53556d3e8eb", guide_fallback: "tvpassport:france-24-english/14114", logo: "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png" }
     - { name: "DW News", id: DW.de, url: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", guide: "tvpassport:dw-english/426", guide_fallback: "tv.blue.ch:142", logo: "https://i.imgur.com/8MRNFb9.png" }
     - { name: "NHK World-Japan", id: NHKWorldJapan.jp, url: "https://cdn.pishow.tv/ott/live/455/master.m3u8", guide: "epg.iptvx.one:nhk-world", guide_fallback: "freeview.co.uk:64257#16322", logo: "https://jiotvimages.cdn.jio.com/dare_images/images/NHK_World_Japan.png" }
@@ -79,10 +79,10 @@ groups:
     - { name: "NFL Network", id: NFLNetwork.us, url: "http://23.237.104.27:8080/USA_NFL_NETWORK/index.m3u8", fallback: false, quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nfl-network-us.png", guide: "tvpassport:nfl-network/3349" }
     - { name: Tennis Channel, id: TennisChannel.us, url: "http://23.237.104.106:8080/USA_TENNIS/index.m3u8", quality: 720p }
     - { name: "T2", id: TennisChannel2.us, url: "https://amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv/playlist.m3u8", quality: 1080p, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC600001QL_20260707T035924SQUARE.png", guide: "xmltv:https://raw.githubusercontent.com/BuddyChewChew/xumo-playlist-generator/main/playlists/xumo_epg.xml.gz#99951389", guide_fallback: "static:T2" }
-    - { name: CBS Sports HQ, id: CBSSportsHQ.us, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-sports-hq-us.png" }
+    - { name: CBS Sports HQ, id: CBSSportsHQ.us, url: "https://propee33f9c2.airspace-cdn.cbsivideo.com/index.m3u8", fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-sports-hq-us.png" }
     - { name: CBS Sports Golazo Network, id: CBSSportsGolazoNetwork.us }
     - { name: Stadium, id: Stadium.us, guide: "tvpassport:stadium-college-sports--central/3351" }
-    - { name: Fox Sports 1, id: FoxSports1.us }
+    - { name: Fox Sports 1, id: FoxSports1.us, url: "http://23.237.104.27:8080/USA_FS1/index.m3u8", quality: 720p, fallback: false }
     - { name: Fox Sports 2, id: FoxSports2.us, url: "http://23.237.104.27:8080/USA_FS2/index.m3u8" }
     - { name: beIN Sports XTRA, id: beINSPORTSXTRA.us, guide: "tvpassport:azteca-kohc-oklahoma-city-ok/5669" }
     - { name: Willow Sports, id: WillowSports.us, guide: "mjh:Roku/all#52361d5aea45dadb3168c2ecea7d984a" }
@@ -100,20 +100,15 @@ groups:
     - { name: NBC Sports NOW, id: NBCSportsNOW.us, guide: "mjh:PlutoTV/us#6549306c83595c000815a696" }
     - { name: Fubo Sports Network, id: FuboSportsNetwork.us, guide: "mjh:Roku/all#b4273871759a5631bd536d2214f175e5" }
     - { name: "Pickleball TV", id: PickleballTV.us, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD4200016QR_20240520T220130SQUARE.png", guide: "mjh:SamsungTVPlus/us#USBD4200016QR" }
-    - { name: "TUDN", id: TUDN.us, guide: "tvpassport:tudn-hd/11146" }
-    - { name: "UniMas", id: UniMas.us, stream: "KUVN", url: "https://streaming-live-fcdn.api.prd.univisionnow.com/kuvn/kuvn.isml/hls/kuvn.m3u8", quality: 1080p, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Logo_UniM%C3%A1s_2021.svg/960px-Logo_UniM%C3%A1s_2021.svg.png", guide: "tvpassport:unimas--network-eastern-hd/11522" }
-    - { name: "beIN SPORTS XTRA en Español", id: beINSPORTSXTRAenEspanol.us, guide: "beinsports.com:5223E3D7-FB4E-4155-885A-9165996B22FA" }
     - { name: "FIFA+ (UK)", id: FIFAPlus.uk, url: "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8", quality: 720p, guide: "mjh:Roku/all#b8c4d1dc632d5402afce99ee70859b5e" }
 
   Networks:
-    - { name: ABC, id: ABC.us, url: "http://4.30.180.36:8420/abc/index.m3u8?token=test", quality: 720p }
-    - { name: CBS, id: CBS.us, url: "http://4.30.180.36:8420/cbs/index.m3u8?token=test", quality: 720p }
+    - { name: ABC, id: ABC.us, url: "http://23.237.104.27:8080/USA_ABC/index.m3u8", quality: 720p, fallback: false }
+    - { name: CBS, id: CBS.us, url: "https://content.uplynk.com/channel/328d1434fb51476cb6567c74d5b2cc70.m3u8", quality: 720p, fallback: false }
     - { name: NBC, id: NBC.us, url: "http://170.254.17.2/NBC/index.m3u8", quality: 720p }
     - { name: Fox, id: Fox.us, url: "http://23.237.104.27:8080/USA_FOX/index.m3u8", quality: 720p, fallback: false, guide: "tvpassport:fox-wnyw-new-york-ny-hd/4557", guide_fallback: "static:Fox" }
     - { name: The CW, id: TheCW.us }
     - { name: ION Television, id: IONTV.us, url: "http://23.237.104.106:8080/USA_ION/index.m3u8", quality: 720p, fallback: false }
-    - { name: CTV (Canada), id: CTV.ca, stream: "CFTO", url: "http://stream.cammonitorplus.net/1712/index.m3u8", geo: true, guide: "tvpassport:ctv-cfto-toronto-on-hd/2814" }
-    - { name: CTV 2 Atlantic (Canada), id: CTV2Atlantic.ca, url: "http://stream.cammonitorplus.net/1731/index.m3u8", geo: true, guide: "tvpassport:ctv2-atlantic-region-hd/8383" }
     - { name: CBC Television (Canada), id: CBCTelevision.ca, stream: "CBAT|CBC Television", guide: "tvpassport:cbc--network-hd/14173" }
     - { name: TVA (Canada), id: TVA.ca, guide: "tvpassport:tva-cftm-montreal-hd/5934" }
     - { name: BBC One (UK), id: BBCOne.uk, url: "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8?bitrate=3192000&audioId=1&videoId=8", quality: 540p }
@@ -143,27 +138,27 @@ groups:
     - { name: 7mate (Australia), id: 7mate.au, guide: "mjh:au/Sydney/epg#mjh-7mate-syd" }
 
   Entertainment:
-    - { name: USA Network, id: USANetwork.us, url: "http://4.30.180.36:8420/usa/index.m3u8?token=test", quality: 1080p, guide: "tvpassport:usa-network--pacific/2144" }
-    - { name: TNT, id: TNT.us, url: "https://turnerlive.warnermediacdn.com/hls/live/2023168/tnteast/slate/VIDEO_0_3564000.m3u8", quality: 720p, geo: true }
+    - { name: USA Network, id: USANetwork.us, url: "http://138.121.15.230:9002/USA/playlist.m3u8", fallback: false, quality: 1080p, guide: "tvpassport:usa-network--pacific/2144" }
+    - { name: TNT, id: TNT.us, url: "http://138.121.15.230:9002/TNT/playlist.m3u8", quality: 720p, fallback: false }
     - { name: TBS, id: TBS.us }
     - { name: Bravo, id: Bravo.us }
     - { name: 'E!', id: E.us, guide: "tvguide.com:9200012343", guide_fallback: "tvpassport:e-entertainment-usa--eastern-feed/617" }
-    - { name: FX, id: FX.us, url: "http://4.30.180.36:8420/fx/index.m3u8?token=test", quality: 540p }
+    - { name: FX, id: FX.us, url: "http://23.237.104.27:8080/USA_FX/index.m3u8", fallback: false, quality: 540p }
     - { name: FXX, id: FXX.us, url: "http://23.237.104.27:8080/USA_FXX/index.m3u8", quality: 720p, fallback: false }
-    - { name: AMC, id: AMC.us, url: "http://4.30.180.36:8420/amc/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/amc-us.png", guide: "tvguide.com:9233011832", guide_fallback: ["tvpassport:amc--eastern-feed/177", "static:AMC"] }
-    - { name: Syfy, id: Syfy.us, url: "http://4.30.180.36:8420/syfy/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/syfy-us.png", guide: "tvguide.com:9200004316", guide_fallback: ["tvpassport:syfy--eastern-feed/596", "static:Syfy"] }
+    - { name: AMC, id: AMC.us, url: "http://138.121.15.230:9002/AMC/playlist.m3u8", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/amc-us.png", guide: "tvguide.com:9233011832", guide_fallback: ["tvpassport:amc--eastern-feed/177", "static:AMC"] }
+    - { name: Syfy, id: Syfy.us, url: "http://23.237.104.106:8080/USA_SYFY/index.m3u8", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/syfy-us.png", guide: "tvguide.com:9200004316", guide_fallback: ["tvpassport:syfy--eastern-feed/596", "static:Syfy"] }
     - { name: Adult Swim, id: AdultSwim.us, stream: "^Adult Swim \\(", url: "https://turnerlive.warnermediacdn.com/hls/live/2023183/aseast/noslate/VIDEO_1_5128000.m3u8", quality: 1080p, geo: true, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Adult_Swim_2003_logo.svg/960px-Adult_Swim_2003_logo.svg.png", guide: "tvpassport:adult-swim--east/607" }
     - { name: Hallmark Channel, id: HallmarkChannel.us, url: "http://23.237.104.27:8080/USA_HALLMARK/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hallmark-channel-us.png", guide: "tvpassport:hallmark-channel-hd--eastern/6213" }
     - { name: Comedy Central, id: ComedyCentral.us }
     - { name: Paramount Network, id: ParamountNetwork.us }
     - { name: truTV, id: truTV.us }
     - { name: VICE TV, id: VICETV.us }
-    - { name: Lifetime, id: Lifetime.us, url: "http://4.30.180.36:8420/lifetime/index.m3u8?token=test", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/lifetime-us.png" }
+    - { name: Lifetime, id: Lifetime.us, url: "http://138.121.15.230:9002/LIFETIME/playlist.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/lifetime-us.png" }
     - { name: OWN, id: OWN.us }
     - { name: We TV, id: WeTV.us }
     - { name: Grit Xtra, id: GritXtra.us }
     - { name: Comet, id: Comet.us }
-    - { name: 'Charge!', id: Charge.us, logo: "https://static.wikia.nocookie.net/logopedia/images/0/09/Charge!_network_logo.png/revision/latest/scale-to-width-down/512?format=png" }
+    - { name: 'Charge!', id: Charge.us, logo: "https://d12lhx8qhim5rg.cloudfront.net/uploads/2021/07/Charge_Yellow-1.png" }
     - { name: Bounce, id: Bounce.us, guide_fallback: "static:Bounce" }
     - { name: Cozi TV, id: CoziTV.us, url: "http://173.225.32.123/Cozi-2358/index.m3u8", quality: 480p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cozi-tv-us.png", guide: "ontvtonight.com:us#342773012/cozi-tv", guide_fallback: "static:Cozi TV" }
     - { name: "GetTV (Great Entertainment Television)", id: GreatEntertainmentTelevision.us, tvg_id: gettv, url: "https://a-cdn.klowdtv.com/live2/greattv_720p/playlist.m3u8", quality: 720p, logo: "https://images.prismic.io/gettv/aZX-m8FoBIGEgiJX_great_logo_magenta_no_ET.png", guide: "tvpassport:gettv/11258", guide_fallback: "static:Great Entertainment Television" }
@@ -171,21 +166,21 @@ groups:
     - { name: Catchy Comedy, id: CatchyComedy.us, url: "https://rpn.bozztv.com/dvrfl03/hdirect/hdirect-ovair1-decades/index.m3u8", quality: 480p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/catchy-comedy-us.png", guide: "ontvtonight.com:us#1387140145/catchy-comedy", guide_fallback: "static:Catchy Comedy" }
     - { name: Stories by AMC, id: StoriesbyAMC.us, guide: "xmltv:https://raw.githubusercontent.com/BuddyChewChew/xumo-playlist-generator/main/playlists/xumo_epg.xml.gz#99991622" }
     - { name: AMC Thrillers, id: AMCThrillers.us }
-    - { name: BET Pluto TV, id: BETPlutoTV.us }
+    - { name: BET Pluto TV, id: BETPlutoTV.us, url: pluto-roku://us/5ca670f6593a5d78f0e85aed, fallback: false }
     - { name: All Reality by WE tv, id: AllRealitybyWEtv.us }
-    - { name: Comedy Central Pluto TV, id: ComedyCentralPlutoTV.us }
+    - { name: Comedy Central Pluto TV, id: ComedyCentralPlutoTV.us, url: pluto-roku://us/5ca671f215a62078d2ec0abf, fallback: false }
     - { name: Talking Pictures TV (UK), id: TalkingPicturesTV.uk }
-    - { name: True Crime (UK), id: TrueCrime.uk }
+    - { name: True Crime (UK), id: TrueCrime.uk, url: "https://b6cca454.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9UcnVlQ3JpbWVVS2Zyb21DQlNSZWFsaXR5X0hMUw/playlist.m3u8", fallback: false }
     - { name: Blaze (UK), id: Blaze.uk }
-    - { name: That's 70s (UK), id: Thats70s.uk }
+    - { name: That's 70s (UK), id: Thats70s.uk, url: pluto-roku://us/69ef53e12f4d2b4f9c582e76, fallback: false }
     - { name: Love Nature (Canada), id: LoveNature.ca, url: "https://pb-ehs1glsha1juy.akamaized.net/Love_Nature_4K.m3u8", quality: 2160p, guide: "ontvtonight.com:ca#69029990/love-nature" }
     - { name: Wild TV (Canada), id: WildTV.ca }
     - { name: HGTV (New Zealand), id: HGTV.nz, guide: "mjh:nz/epg#mjh-sky-hgtv" }
     - { name: "TV Land Drama", id: TVLandDrama.us, url: "pluto-roku://us/5d40bebc5e3d2750a2239d7e", fallback: false, logo: "https://images.pluto.tv/channels/5d40bebc5e3d2750a2239d7e/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5d40bebc5e3d2750a2239d7e" }
     - { name: "ION Plus", id: IONPlus.us, guide: "mjh:Roku/all#ec00d5b4b8e651b499d3063f48d9e516" }
     - { name: "Bounce XL", id: BounceXL.us }
-    - { name: "Baywatch", id: Baywatch.us, guide: "mjh:Roku/all#ab47c5037be851e6a929a4d09daafeac", guide_fallback: "mjh:SamsungTVPlus/us#USBA2000001BR" }
-    - { name: "Degrassi", id: Degrassi.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-636d5aa3dc2c550b145ed422" }
+    - { name: "Baywatch", id: Baywatch.us, url: pluto-roku://us/62bdae69a47b6c00076af298, fallback: false, guide: "mjh:Roku/all#ab47c5037be851e6a929a4d09daafeac", guide_fallback: "mjh:SamsungTVPlus/us#USBA2000001BR" }
+    - { name: "Degrassi", id: Degrassi.us, url: pluto-roku://us/62bdaf3470f09a000714a2f6, fallback: false, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-636d5aa3dc2c550b145ed422" }
     - { name: "Doctor Who Classic", id: DoctorWhoClassic.us }
     - { name: "Heartland", id: Heartland.us }
     - { name: "Midsomer Murders", id: MidsomerMurders.us }
@@ -200,7 +195,6 @@ groups:
     - { name: "ESTV", id: "ESTV.us", url: "https://a-cdn.klowdtv.com/live2/estv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/ihY01ao.png" }
     - { name: "INSP", id: "INSP.us", url: "https://a-cdn.klowdtv.com/live2/insp_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/YgOC51j.png", guide: "tvpassport.com:insp/1082" }
     - { name: "PetsTV", id: "PetsTV.us", url: "https://a-cdn.klowdtv.com/live2/petstv_720p/playlist.m3u8", quality: 720p, geo: false, logo: "https://i.imgur.com/qPqQmYo.png", guide: "tvpassport.com:petstv/14990" }
-    - { name: "LATV", id: "LATV.us", url: "https://amg00779-latv-amg00779c1-cineverse-us-1746.playouts.now.amagi.tv/playlist/amg00779-latvnetworkllc-latv-cineverse", quality: 720p, geo: true, logo: "https://i.imgur.com/Vr9LLc5.png", guide: "tvpassport.com:latv--network/36007" }
     - { name: "Universal Action", id: UniversalAction.us, url: "https://d4whmvwm0rdvi.cloudfront.net/10007/99951254/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951254&ads.xumo_streamId=99951254&ads.channelId=99951254&ads.asnw=169843&ads.afid=380748649&ads.sfid=19301225&ads.csid=xumo_web_NBCUUniversalAction_ssai_cro&ads._fw_coppa=0&ads.xumo_contentId=3948&ads.xumo_contentName=NBCUUniversalAction&ads.xumo_providerId=3948&ads.xumo_providerName=NBCUUniversalAction&ads.caid=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_did=7597a1dc-3be5-4be7-b9f4-84fb24d73995&ads._fw_vcid2=512116:7597a1dc-3be5-4be7-b9f4-84fb24d73995&ads._fw_app_bundle=&ads._fw_app_store_url=&ads._fw_deviceMake=&ads._fw_device_model=&ads._fw_deviceType=3-Connected_TV&ads.appVersion=1.0.0&ads._fw_ifa_type=&ads.appName=XumoPlay&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=", guide: "xumo.tv:150#99951254", logo: "https://image.xumo.com/v1/channels/channel/99951254/168x168.png?type=color_onBlack" }
     - { name: "Nash Bridges", id: NashBridges.us, url: "https://dbrb49pjoymg4.cloudfront.net/10001/99951330/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951330&ads.xumo_streamId=99951330&ads.channelId=99951330&ads.channelName=LionsgateNashBridges&ads.caid=LionsgateNashBridges&ads.csid=xumo_web_LionsgateNashBridges_ssai&ads.genre=Action,Drama,GD,GV,Entertainment&ads._fw_content_genre=Action,Drama,GD,GV,Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4079&ads.xumo_contentName=LionsgateNashBridges&ads.xumo_providerId=4079&ads.xumo_providerName=LionsgateNashBridges&ads.asnw=&ads.xumo_channelName=LionsgateNashBridges&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=7cc22c84-94c8-4e16-96cd-217f8c7b1b2b&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo", guide: "xumo.tv:150#99951330", logo: "https://image.xumo.com/v1/channels/channel/99951330/168x168.png?type=color_onBlack" }
     - { name: "Acorn TV Mysteries", id: AcornTVMysteries.us, url: "https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951478/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951478&ads.xumo_streamId=99951478&ads.channelId=99951478&ads.channelName=AMCAcornTV_us&ads.csid=xumo_web_AMCAcornTV_ssai&ads._fw_coppa=0&ads._fw_content_genre=Action,GD,Drama&ads.xumo_contentId=4360&ads.xumo_contentName=AMCAcornTV&ads.xumo_providerId=4360&ads.xumo_providerName=AMCAcornTV&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_did=:669a2b5d-2f90-4ed5-b0b0-6535a100a3e5&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceType=3-Connected_TV&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads._fw_ifa_type=", guide: "xumo.tv:150#99951478", logo: "https://image.xumo.com/v1/channels/channel/99951478/168x168.png?type=color_onBlack" }
@@ -215,9 +209,9 @@ groups:
   Comedy:
     - { name: "TV Land Sitcoms", id: TVLandSitcoms.us, url: "pluto-roku://us/5c2d64ffbdf11b71587184b8", fallback: false, logo: "https://images.pluto.tv/channels/5c2d64ffbdf11b71587184b8/colorLogoPNG.png", guide: "mjh:PlutoTV/us#5c2d64ffbdf11b71587184b8" }
     - { name: "Pluto TV Comedy (Canada)", id: PlutoTVComedy.us, stream: "CA", url: "pluto-roku://ca/62e92178946c8000079a3160", fallback: false, quality: 720p, logo: "https://images.pluto.tv/channels/62e92178946c8000079a3160/colorLogoPNG.png", guide: "mjh:PlutoTV/ca#62e92178946c8000079a3160" }
-    - { name: "The Conners", id: TheConners.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6668b7a5e4f56766e556a415" }
+    - { name: "The Conners", id: TheConners.us, url: pluto-roku://us/66e2a94d167a8b000813485d, fallback: false, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6668b7a5e4f56766e556a415" }
     - { name: "Are We There Yet?", id: AreWeThereYet.us }
-    - { name: "Weeds & Nurse Jackie", id: WeedsNurseJackie.us, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-66915d35086cb6d46eae12c8" }
+    - { name: "Weeds & Nurse Jackie", id: WeedsNurseJackie.us, url: pluto-roku://us/688a44cf5d73ec0a3f49718b, fallback: false, guide: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-66915d35086cb6d46eae12c8" }
     - { name: "Anger Management Channel", id: AngerManagementChannel.us }
     - { name: "Comedy Dynamics", id: ComedyDynamics.us, guide: "mjh:Roku/all#bc68164868385873a0f2b1c649fa2495" }
     - { name: "FailArmy", id: FailArmy.us }
@@ -235,24 +229,11 @@ groups:
     - { name: Cinemax, id: Cinemax.us, url: "http://23.237.104.106:8080/USA_CINEMAX_WEST/index.m3u8", quality: 720p, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cinemax_2016.svg/960px-Cinemax_2016.svg.png", guide: "tvpassport:cinemax--pacific-feed/1215" }
     - { name: Cinemax Classics, id: CinemaxClassics.us, url: "http://23.237.104.106:8080/USA_5STARMAX/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cinemax-classics-us.png", guide: "tvguide.com:9233011931", guide_fallback: ["tvpassport:5-star-max--eastern/636", "static:Cinemax Classics"] }
     - { name: Cinemax Hits, id: CinemaxHits.us, url: "http://23.237.104.106:8080/USA_MOREMAX/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cinemax-hits-us.png", guide: "tvguide.com:9233015766", guide_fallback: ["tvpassport:moremax-eastern/634", "static:Cinemax Hits"] }
-    - { name: Freeform, id: Freeform.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/freeform/index.m3u8", quality: 432p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/freeform-us.png", guide: "tvpassport:freeform--east-feed/1011" }
-    - { name: HBO, id: HBO.us, url: "http://4.30.180.36:8420/usa_hbo/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hbo-us.png", guide: "tvguide.com:9200004886", guide_fallback: ["tvpassport:hbo-hd--eastern-feed/627", "static:HBO"] }
-    - { name: HBO Hits, id: HBOHits.us, url: "http://4.30.180.36:8420/hbo2/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hbo-hits-us.png", guide: "tvguide.com:9233003524", guide_fallback: ["tvpassport:hbo-2--eastern-feed-hd/6313", "static:HBO Hits"] }
-    - { name: HBO Comedy, id: HBOComedy.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/hbo_comedy/index.m3u8", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hbo-comedy-us.png" }
     - { name: IFC, id: IFC.us }
-    - { name: MGM+, id: MGMPlus.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/epix/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/mgm-plus-us.png", guide: "tvpassport:mgm--east/7609", guide_fallback: ["static:MGM+"] }
     - { name: Starz, id: Starz.us, url: "http://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8", quality: 720p, logo: "https://i.imgur.com/N7oSm4d.png", guide: "tvpassport:starz--pacific/1217" }
     - { name: Starz Comedy, id: StarzComedy.us, url: "http://23.237.104.106:8080/USA_STARZ_COMEDY/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-comedy-us.png", guide: "tvpassport:starz-comedy--eastern/4223" }
-    - { name: Starz Cinema, id: StarzCinema.us, url: "http://4.30.180.36:8420/starzcinema/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-cinema-us.png", guide: "tvguide.com:9233008357", guide_fallback: ["ontvtonight.com:us#69047892/starz-cinema-east", "static:Starz Cinema"] }
-    - { name: Starz Edge, id: StarzEdge.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/starz_edge/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-edge-us.png", guide: "tvpassport:starz-edge--eastern/2120" }
-    - { name: Starz Encore, id: StarzEncore.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/starz_encore/index.m3u8", quality: 1080p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-us.png", guide: "tvpassport:starz-encore--eastern/667" }
     - { name: Starz Encore Family, id: StarzEncoreFamily.us, url: "http://23.237.104.106:8080/USA_STARZ_FAMILY/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-family-us.png", guide: "tvpassport:starz-encore-family--eastern/2128" }
-    - { name: Starz Encore Action, id: StarzEncoreAction.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/the_movie_channel/index.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-action-us.png", guide: "tvguide.com:9233005667", guide_fallback: ["tvpassport:starz-encore-action--eastern/2078", "static:Starz Encore Action"] }
-    - { name: Showtime, id: Showtime.us, url: "http://4.30.180.36:8420/showtime/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-us.png", guide: "tvguide.com:9200016599", guide_fallback: ["static:Showtime"] }
-    - { name: Showtime 2, id: Showtime2.us, url: "http://4.30.180.36:8420/showtime2/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-2-us.png", guide: "tvguide.com:9200018178", guide_fallback: ["ontvtonight.com:us#69032265/showtime-2-east", "tvpassport:showtime-2--eastern/1387", "static:Showtime 2"] }
-    - { name: Showtime Extreme, id: ShowtimeExtreme.us, url: "http://4.30.180.36:8420/showtimeextreme/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-extreme-us.png", guide: "tvguide.com:9200004879", guide_fallback: ["ontvtonight.com:us#69032259/showtime-extreme-hdtv-east", "tvpassport:showtime-extreme-hd--eastern/7107", "static:Showtime Extreme"] }
-    - { name: Showtime Showcase, id: ShowtimeShowcase.us, url: "http://edge02.cdn.omxx.net/live/en/us/unit/showtime_showcase/index.m3u8", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-showcase-us.png" }
-    - { name: Showtime Family Zone, id: ShowtimeFamilyZone.us, url: "http://4.30.180.36:8420/showtimefamily/index.m3u8?token=test", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-family-zone-us.png", guide: "tvguide.com:9200000968", guide_fallback: ["tvpassport:showtime-family-zone-hd--eastern/7108", "static:Showtime Family Zone"] }
+    - { name: Showtime Family Zone, id: ShowtimeFamilyZone.us, url: "http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/index.m3u8", quality: 1080p, fallback: false, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-family-zone-us.png", guide: "tvguide.com:9200000968", guide_fallback: ["tvpassport:showtime-family-zone-hd--eastern/7108", "static:Showtime Family Zone"] }
     - { name: Sony Movies, id: SonyMovies.us, guide: "tvpassport:sony-movies-hd/33741" }
     - { name: 'Movies!', id: Movies.us, url: "https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8", quality: 480p, fallback: false, guide: "ontvtonight.com:us#1992041053/kpvm-movies", guide_fallback: ["ontvtonight.com:us#12563286342/movies-hdtv", "ontvtonight.com:us#1714281086/movies", "tvpassport:movies/11047", "static:Movies!"] }
     - { name: "Flicks of Fury", id: FlicksofFury.us, url: "pluto-roku://us/58e55b14ad8e9c364d55f717", fallback: false, logo: "https://images.pluto.tv/channels/58e55b14ad8e9c364d55f717/colorLogoPNG.png", guide: "mjh:PlutoTV/us#58e55b14ad8e9c364d55f717" }
@@ -269,16 +250,16 @@ groups:
     - { name: "FilmRise Action", id: FilmRiseAction.us, url: "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814502/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88814502", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-66ea0504c24d95b51b7cd189", guide_fallback: "static:FilmRise Action", logo: "https://images.sr.roku.com/idType/roku-trc/context/trc/id/0abef49cfd6759b18f2ce64290cbdda3/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1673450513655_HUDidentifier_filmRiseAction.png" }
     - { name: "FilmRise Free Movies", id: FilmRiseFreeMovies.us, url: "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814500/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=88814500", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-66ea085d9502c5778b828d41", logo: "https://images.sr.roku.com/idType/roku-trc/context/trc/id/d6f71998860459eca1bed73db5988330/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1673451464197_FilmRise_FreeMovies_260x147.png" }
     - { name: Cinevault 80s, id: Cinevault80s.us }
-    - { name: Paramount Movie Channel, id: ParamountMovieChannel.us }
+    - { name: Paramount Movie Channel, id: ParamountMovieChannel.us, url: pluto-roku://us/5cb0cae7a461406ffe3f5213, fallback: false }
     - { name: Hallmark Movies & More, id: HallmarkMoviesMore.us }
     - { name: Lifetime Movies, id: LifetimeMovies.us, url: "http://23.237.104.27:8080/USA_LMN/index.m3u8" }
     - { name: ElectricNOW, id: ElectricNow.us, logo: "https://provider-static.plex.tv/epg/cms/production/7685b801-1ef6-4098-947a-4ccada912e33/Electric_Now_Logo_For_Dark_Background_EN.png" }
     - { name: SBS World Movies (Australia), id: SBSWorldMovies.au, guide: "mjh:au/Sydney/epg#mjh-sbs-4syd" }
-    - { name: "50 Cent Action", id: 50CentAction.us }
+    - { name: "50 Cent Action", id: 50CentAction.us, url: pluto-roku://us/68487fb3f212bedacf5a53e3, fallback: false }
     - { name: "Maverick Black Cinema", id: MaverickBlackCinema.us }
     - { name: "Nolly Africa (UK)", id: NollyAfrica.uk }
     - { name: "OuterSphere", id: OuterSphere.us }
-    - { name: "Scares by Shudder", id: ScaresbyShudder.us }
+    - { name: "Scares by Shudder", id: ScaresbyShudder.us, url: "https://amc-scaresbyshudder-1-us.xumo.wurl.tv/playlist.m3u8", fallback: false }
     - { name: "Dark Matter TV", id: DarkMatterTV.us }
     - { name: "Hunter", id: Hunter.us, url: "https://linear-914.frequency.stream/dist/rakuten-uk/914/hls/master/playlist.m3u8", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-66f6b6baac1a1890ef197a4b", logo: "https://image-resizer-cloud-cdn.api.cms.amdvids.com/image/A48FFE37-5FF8-486F-B048-D8793F969F26/3-1x1.png" }
     - { name: "Hi-Yah!", id: HiYAH.us, url: "https://dbrb49pjoymg4.cloudfront.net/10001/99991302/hls/playlist.m3u8?ads.xumo_channelId=99991302&ads.xumo_streamId=99991302&ads.channelId=99991302&ads.channelName=hiyah_us&ads.caid=hiyah&ads.csid=xumo_web_hiyah_ssai&ads._fw_coppa=0&ads.xumo_contentId=236&ads.xumo_contentName=HiYah&ads.xumo_providerId=236&ads.xumo_providerName=HiYah&ads._fw_ifa_type=&ads._fw_did=9037c0ed-8287-48a3-a8f3-2ac686635f8d&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads.genre=Movie,Movies,FF,Entertainment,Sport,Action,GV,Drama,GD&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=Movie,Movies,FF,Entertainment,Sport,Action,GV,Drama,GD&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=XumoPlay", guide: "xumo.tv:0#99991302", logo: "https://image.xumo.com/v1/channels/channel/99991302/168x168.png?type=color_onBlack" }
@@ -289,8 +270,8 @@ groups:
     - { name: "Great! Romance (UK)", id: GREATromance.uk, url: "https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8", guide: "freeview.co.uk:64257#27296", guide_fallback: "tvireland.ie:1163/great-movies-christmas", logo: "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb3643.png" }
 
   Kids:
-    - { name: Cartoon Network, id: CartoonNetwork.us, stream: "East", url: "http://4.30.180.36:8420/cartoon/index.m3u8?token=test", quality: 720p, geo: false, guide: "tvpassport:cartoon-network-usa--eastern-feed/661", guide_fallback: "tvguide.com:9200004848", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png" }
-    - { name: Nickelodeon Pluto TV, id: NickelodeonPlutoTV.us }
+    - { name: Cartoon Network, id: CartoonNetwork.us, stream: "East", url: "https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_1_5128000.m3u8", quality: 720p, geo: false, guide: "tvpassport:cartoon-network-usa--eastern-feed/661", guide_fallback: "tvguide.com:9200004848", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png" }
+    - { name: Nickelodeon Pluto TV, id: NickelodeonPlutoTV.us, url: pluto-roku://us/5ca673e0d0bd6c2689c94ce3, fallback: false }
     - { name: Nicktoons, id: Nicktoons.us }
     - { name: Nick Jr., id: NickJr.us }
     - { name: Disney Junior, id: DisneyJunior.us, url: "https://tvsen5.aynaott.com/disney/index.m3u8", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/disney-jr-us.png" }
@@ -301,7 +282,7 @@ groups:
     - { name: Ryan and Friends, id: RyanandFriends.us, guide: "mjh:PlutoTV/us#5fb584b7613a31000789de5a" }
     - { name: Yu-Gi-Oh!, id: YuGiOh.us }
     - { name: Sonic TV, id: SonicTV.us, guide: "epgshare01.online:PLEX1#plex.tv.Sonic.TV.plex" }
-    - { name: CBBC (UK), id: CBBC.uk }
+    - { name: CBBC (UK), id: CBBC.uk, url: "https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:cbbc_hd/t=3840/v=pv14/b=5070016/main.m3u8", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/CBBC_%282023%29.svg/500px-CBBC_%282023%29.svg.png", geo: true, fallback: false }
     - { name: CBeebies (UK), id: CBeebies.uk }
     - { name: Pop (UK), id: Pop.uk }
     - { name: Tiny Pop (UK), id: TinyPop.uk }
@@ -320,10 +301,10 @@ groups:
     - { name: Animal Planet, id: AnimalPlanet.us }
     - { name: Investigation Discovery, id: InvestigationDiscovery.us }
     - { name: American Heroes Channel, id: AmericanHeroesChannel.us }
-    - { name: Smithsonian Channel Selects, id: SmithsonianChannelSelects.us }
+    - { name: Smithsonian Channel Selects, id: SmithsonianChannelSelects.us, url: pluto-roku://us/5f21ea08007a49000762d349, fallback: false }
     - { name: Documentary+, id: DocumentaryPlus.us }
-    - { name: Pluto TV Science, id: PlutoTVScience.us }
-    - { name: Pluto TV Military, id: PlutoTVMilitary.us }
+    - { name: Pluto TV Science, id: PlutoTVScience.us, url: pluto-roku://us/563a970aa1a1f7fe7c9daad7, fallback: false }
+    - { name: Pluto TV Military, id: PlutoTVMilitary.us, url: pluto-roku://us/5bb3fea0f711fd76340eebff, fallback: false }
     - { name: Crime 360, id: Crime360.us }
     - { name: PBS Nature, id: PBSNature.us, guide: "mjh:Roku/all#32fa723f285fc238ae786634f051f972" }
     - { name: PBS Travel, id: PBSTravel.us, guide: "mjh:Roku/all#94598743eeb76f0dae3caf86ed026deb" }
@@ -345,7 +326,7 @@ groups:
     - { name: "PBS Genealogy", id: PBSGenealogy.us, url: "https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951589&ads.xumo_streamId=99951589&ads.channelId=99951589&ads.asnw=&ads.caid=PBSGenealogy&ads.csid=xumo_web_PBSGenealogy_ssai&ads._fw_coppa=0&ads.xumo_contentId=4524&ads.xumo_contentName=PBSGenealogy&ads.xumo_providerId=4524&ads.xumo_providerName=PBSGenealogy&ads.channelName=PBSGenealogy&ads._fw_ifa_type=&ads._fw_did=9c226942-2bbe-4392-a521-3a660adab2c4&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo", guide: "xumo.tv:350#99951589", logo: "https://image.xumo.com/v1/channels/channel/99951589/168x168.png?type=color_onBlack" }
 
   Lifestyle:
-    - { name: "America's Test Kitchen", id: AmericasTestKitchen.us }
+    - { name: "America's Test Kitchen", id: AmericasTestKitchen.us, url: pluto-roku://us/5e84f54a82f05300080e6746, fallback: false }
     - { name: "BBC Food", id: BBCFood.us, guide: "mjh:Plex/us#6a1610bebdf296985fd95603-630905af0417b7074a4ad95e", guide_fallback: "static:BBC Food" }
     - { name: "PBS Food", id: PBSFood.us, url: "https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951588&ads.xumo_streamId=99951588&ads.channelId=99951588&ads.asnw=&ads.caid=PBSFood&ads.csid=xumo_web_PBSFood_ssai&ads._fw_coppa=0&ads.xumo_contentId=4525&ads.xumo_contentName=PBSFood&ads.xumo_providerId=4525&ads.xumo_providerName=PBSFood&ads.channelName=PBSFood&ads._fw_ifa_type=&ads._fw_did=766db919-cabb-4813-bacf-cab1922cee86&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo", guide: "xumo.tv:250#99951588", logo: "https://image.xumo.com/v1/channels/channel/99951588/168x168.png?type=color_onBlack" }
     - { name: "The Great British Baking Channel", id: TheGreatBritishBakingChannel.us, url: "https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951607&ads.xumo_streamId=99951607&ads.channelId=99951607&ads.asnw=&ads.caid=BBCTheGreatBritishBakingChannel&ads.csid=xumo_web_BBCTheGreatBritishBakingChannel_ssai&ads._fw_coppa=0&ads.xumo_contentId=4561&ads.xumo_contentName=BBCTheGreatBritishBakingChannel&ads.xumo_providerId=4561&ads.xumo_providerName=BBCTheGreatBritishBakingChannel&ads.channelName=BBCTheGreatBritishBakingChannel&ads._fw_ifa_type=&ads._fw_did=ef76f6a2-e3c5-4998-8196-b8b52b467ee1&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo", guide: "xumo.tv:250#99951607", logo: "https://image.xumo.com/v1/channels/channel/99951607/168x168.png?type=color_onBlack" }
@@ -354,7 +335,7 @@ groups:
     - { name: "The Jamie Oliver Channel", id: TheJamieOliverChannel.us }
     - { name: Gusto TV (Canada), id: GustoTV.ca, url: "https://d31d5kw64c7b6i.cloudfront.net/v1/gustotv_samsung/samsungheadend_us/latest/main/hls/playlist.m3u8", quality: 720p, logo: "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USAK3508724A_20250325T014839SQUARE.png", guide: "xumo.tv:250#99991328" }
     - { name: Cooking Channel, id: CookingChannel.us }
-    - { name: HGTV, id: HGTV.us, url: "http://4.30.180.36:8420/hgtv/index.m3u8?token=test", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hgtv-us.png" }
+    - { name: HGTV, id: HGTV.us, url: "http://88.212.15.50/live/test_hgtv_hevc_25p/playlist.m3u8", quality: 720p, logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hgtv-us.png" }
     - { name: Food Network, id: FoodNetwork.us }
     - { name: "Antiques Roadshow UK", id: AntiquesRoadshowUK.us, guide_fallback: "static:Antiques Roadshow UK" }
     - { name: "Antiques Road Trip", id: AntiquesRoadTrip.us }
@@ -370,30 +351,27 @@ groups:
 
   Music:
     - { name: MTV Live, id: MTVLive.us }
-    - { name: MTV Classic, id: MTVClassic.us, guide: "tvpassport:mtv-classic--east/2093" }
+    - { name: MTV Classic, id: MTVClassic.us, url: pluto-roku://us/654100b4bdf3cf0008aa49c7, fallback: false, guide: "tvpassport:mtv-classic--east/2093" }
     - { name: Revolt, id: Revolt.us }
-    - { name: MTV Biggest Pop, id: MTVBiggestPop.us }
-    - { name: CMT Equal Play, id: CMTEqualPlay.us }
+    - { name: MTV Biggest Pop, id: MTVBiggestPop.us, url: pluto-roku://us/5d14fd1a252d35decbc4080c, fallback: false }
+    - { name: CMT Equal Play, id: CMTEqualPlay.us, url: pluto-roku://us/5f68f53eb1e5800007390bf8, fallback: false }
     - { name: Vevo '80s, id: Vevo80s.us, url: "https://amg00056-vevotv-vevo80s-vizious-qj27c.amagi.tv/playlist/amg00056-vevotv-vevo80s-vizious/playlist.m3u8", quality: 1080p, guide: "mjh:Roku/all#fd8d765f98605129914b581147e7e8b2", guide_fallback: "static:80's Music Videos" }
     - { name: Vevo '90s, id: Vevo90s.us, url: "https://amg00056-vevotv-vevo90s-vizious-j79s1.amagi.tv/playlist/amg00056-vevotv-vevo90s-vizious/playlist.m3u8", quality: 1080p, guide: "mjh:Roku/all#4c0772ef75e1565183843b37e91591f8", guide_fallback: "static:90's Music Videos" }
     - { name: Vevo Hip Hop, id: VevoHipHop.us, url: "https://amg00056-vevotv-vevohiphop-vizious-ajd39.amagi.tv/playlist/amg00056-vevotv-vevohiphop-vizious/playlist.m3u8", quality: 1080p, guide: "mjh:Roku/all#8dc44c8fdea45f039c68f75bda233850", guide_fallback: "static:Hip Hop Music Videos" }
     - { name: Vevo R&B, id: VevoRB.us, url: "https://amg00056-vevotv-vevornb-vizious-emf6z.amagi.tv/playlist/amg00056-vevotv-vevornb-vizious/playlist.m3u8", quality: 1080p, guide: "mjh:Roku/all#6be3083b8ec2508495684e5087f8f86a", guide_fallback: "static:R&B Music Videos" }
     - { name: Now 70s (UK), id: Now70s.uk }
     - { name: "NOW Rock (UK)", id: NOWRock.uk, guide: "mjh:PlutoTV/gb#6568a78d635c3c0008765f41" }
-    - { name: "Vevo Country", id: VevoCountry.us }
-    - { name: "Vevo 2K", id: Vevo2K.us, url: "https://jmp2.uk/plu-5fd7bca3e0a4ee0007a38e8c.m3u8", guide: "mjh:PlutoTV/us#5fd7bca3e0a4ee0007a38e8c", guide_fallback: "mjh:Roku/all#94759dbd58a65682bcc573932f725f46", logo: "https://images.pluto.tv/channels/5fd7bca3e0a4ee0007a38e8c/colorLogoPNG.png" }
-    - { name: "Vevo '70s", id: Vevo70s.us, url: "https://jmp2.uk/plu-5f32f26bcd8aea00071240e5.m3u8", guide: "mjh:PlutoTV/us#5f32f26bcd8aea00071240e5", guide_fallback: "mjh:Roku/all#e5dcad2b1c055d4d86a9f7bba9438da7", logo: "https://images.pluto.tv/channels/5f32f26bcd8aea00071240e5/colorLogoPNG.png" }
-    - { name: "Vevo Pop", id: VevoPop.us, url: "https://jmp2.uk/plu-5d93b635b43dd1a399b39eee.m3u8", guide: "mjh:PlutoTV/us#5d93b635b43dd1a399b39eee", guide_fallback: "mjh:Roku/all#e50a8f06d3245c95a4e250dc5c33c2be", logo: "https://images.pluto.tv/channels/5d93b635b43dd1a399b39eee/colorLogoPNG.png" }
-    - { name: "Vevo Retro Rock", id: VevoRetroRock.us, url: "https://jmp2.uk/plu-61d4b38226b8a50007fe03a6.m3u8", guide: "mjh:PlutoTV/us#61d4b38226b8a50007fe03a6", guide_fallback: "mjh:SamsungTVPlus/us#USBD3000145P", logo: "https://images.pluto.tv/channels/61d4b38226b8a50007fe03a6/colorLogoPNG.png" }
-    - { name: "Vevo True School Hip-Hop", id: VevoTrueSchoolHipHop.us, url: "https://jmp2.uk/plu-61d4c2817a823d00070ba53e.m3u8", guide: "mjh:PlutoTV/us#61d4c2817a823d00070ba53e", logo: "https://images.pluto.tv/channels/61d4c2817a823d00070ba53e/colorLogoPNG.png" }
-    - { name: "Vevo Latino", id: VevoLatino.us, url: "https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8", guide: "mjh:Roku/all#0d5283959d3a59bf87411e7077fd9e58", guide_fallback: "mjh:SamsungTVPlus/us#USBC3600015GF", logo: "https://i.imgur.com/D7SwmuB.png" }
-    - { name: "Vevo Regional Mexicano", id: VevoRegionalMexicano.us, url: "https://jmp2.uk/plu-64dab5fe35425100080e2991.m3u8", guide: "mjh:PlutoTV/us#64dab5fe35425100080e2991", logo: "https://images.pluto.tv/channels/64dab5fe35425100080e2991/colorLogoPNG.png" }
-    - { name: "Vevo Íconos Latinos", id: VevoIconosLatinos.us, url: "https://jmp2.uk/plu-64d161c93c785e0008df575e.m3u8", guide: "mjh:PlutoTV/us#64d161c93c785e0008df575e", logo: "https://images.pluto.tv/channels/64d161c93c785e0008df575e/colorLogoPNG.png" }
+    - { name: "Vevo Country", id: VevoCountry.us, url: pluto-roku://us/5da0d75e84830900098a1ea0, fallback: false }
+    - { name: "Vevo 2K", id: Vevo2K.us, url: pluto-roku://us/5fd7bca3e0a4ee0007a38e8c, fallback: false, guide: "mjh:PlutoTV/us#5fd7bca3e0a4ee0007a38e8c", guide_fallback: "mjh:Roku/all#94759dbd58a65682bcc573932f725f46", logo: "https://images.pluto.tv/channels/5fd7bca3e0a4ee0007a38e8c/colorLogoPNG.png" }
+    - { name: "Vevo '70s", id: Vevo70s.us, url: pluto-roku://us/5f32f26bcd8aea00071240e5, fallback: false, guide: "mjh:PlutoTV/us#5f32f26bcd8aea00071240e5", guide_fallback: "mjh:Roku/all#e5dcad2b1c055d4d86a9f7bba9438da7", logo: "https://images.pluto.tv/channels/5f32f26bcd8aea00071240e5/colorLogoPNG.png" }
+    - { name: "Vevo Pop", id: VevoPop.us, url: pluto-roku://us/5d93b635b43dd1a399b39eee, fallback: false, guide: "mjh:PlutoTV/us#5d93b635b43dd1a399b39eee", guide_fallback: "mjh:Roku/all#e50a8f06d3245c95a4e250dc5c33c2be", logo: "https://images.pluto.tv/channels/5d93b635b43dd1a399b39eee/colorLogoPNG.png" }
+    - { name: "Vevo Retro Rock", id: VevoRetroRock.us, url: pluto-roku://us/61d4b38226b8a50007fe03a6, fallback: false, guide: "mjh:PlutoTV/us#61d4b38226b8a50007fe03a6", guide_fallback: "mjh:SamsungTVPlus/us#USBD3000145P", logo: "https://images.pluto.tv/channels/61d4b38226b8a50007fe03a6/colorLogoPNG.png" }
+    - { name: "Vevo True School Hip-Hop", id: VevoTrueSchoolHipHop.us, url: pluto-roku://us/61d4c2817a823d00070ba53e, fallback: false, guide: "mjh:PlutoTV/us#61d4c2817a823d00070ba53e", logo: "https://images.pluto.tv/channels/61d4c2817a823d00070ba53e/colorLogoPNG.png" }
     - { name: "Trace Urban", id: TraceUrban.fr, url: "https://lightning-traceurban-samsungau.amagi.tv/playlist.m3u8", guide: "mjh:Plex/us#6a1610bebdf296985fd95603-6322658be67cf9cd9011fcda", guide_fallback: "mjh:Plex/ca#647f8d22a2fc3fadb4721685-6322658be67cf9cd9011fcda", logo: "https://i.imgur.com/DLIbUMx.png" }
     - { name: "Now 90s & 00s (UK)", id: Now90s00s.uk, url: "https://amg01076-amg01076c19-rakuten-gb-8653.playouts.now.amagi.tv/playlist/amg01076-lightning-now90s00s-rakutengb/playlist.m3u8", guide: "mjh:PlutoTV/gb#660c209e19ca71000846cf38", guide_fallback: "sky.com:GB#1103", logo: "https://images.pluto.tv/channels/660c209e19ca71000846cf38/colorLogoPNG.png" }
-    - { name: "XITE Classic Country", id: XITEClassicCountry.us, url: "https://jmp2.uk/plu-623b92a2ccefed0007b1db48.m3u8", guide: "mjh:PlutoTV/us#623b92a2ccefed0007b1db48", logo: "https://images.pluto.tv/channels/623b92a2ccefed0007b1db48/colorLogoPNG.png" }
-    - { name: "XITE Rock x Metal", id: XITERockxMetal.us, url: "https://jmp2.uk/plu-623a1b5188ecdc0007c9ef5a.m3u8", guide: "mjh:PlutoTV/us#623a1b5188ecdc0007c9ef5a", logo: "https://images.pluto.tv/channels/623a1b5188ecdc0007c9ef5a/colorLogoPNG.png" }
-    - { name: "XITE Gospel", id: XITEGospel.us, url: "https://jmp2.uk/plu-623b93628e6ded0007337d4d.m3u8", guide: "mjh:PlutoTV/us#623b93628e6ded0007337d4d", logo: "https://images.pluto.tv/channels/623b93628e6ded0007337d4d/colorLogoPNG.png" }
+    - { name: "XITE Classic Country", id: XITEClassicCountry.us, url: pluto-roku://us/623b92a2ccefed0007b1db48, fallback: false, guide: "mjh:PlutoTV/us#623b92a2ccefed0007b1db48", logo: "https://images.pluto.tv/channels/623b92a2ccefed0007b1db48/colorLogoPNG.png" }
+    - { name: "XITE Rock x Metal", id: XITERockxMetal.us, url: pluto-roku://us/623a1b5188ecdc0007c9ef5a, fallback: false, guide: "mjh:PlutoTV/us#623a1b5188ecdc0007c9ef5a", logo: "https://images.pluto.tv/channels/623a1b5188ecdc0007c9ef5a/colorLogoPNG.png" }
+    - { name: "XITE Gospel", id: XITEGospel.us, url: pluto-roku://us/623b93628e6ded0007337d4d, fallback: false, guide: "mjh:PlutoTV/us#623b93628e6ded0007337d4d", logo: "https://images.pluto.tv/channels/623b93628e6ded0007337d4d/colorLogoPNG.png" }
 
   PBS:
     - { name: PBS East, id: PBS.East.us, guide: "tvpassport:pbs--network-hd--eastern/4259", logo: "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" }
