@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -31,6 +32,7 @@ MJH_PATH = {"pluto": "PlutoTV/us", "samsung": "SamsungTVPlus/us", "roku": "Roku/
 PLUTO_COUNTRY_IPS = {
     "US": "73.15.11.1",
     "CA": "192.206.151.131",
+    "GB": "81.2.69.142",
 }
 
 
@@ -61,12 +63,23 @@ def pluto_roku_url(channel_id: str, country: str = "US") -> str:
         "country": country,
         "language": "en",
     }
-    req = urllib.request.Request(
-        "https://boot.pluto.tv/v4/start?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": UA, "X-Forwarded-For": PLUTO_COUNTRY_IPS[country]},
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.load(resp)
+    last_exc: Exception | None = None
+    data = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(
+                "https://boot.pluto.tv/v4/start?" + urllib.parse.urlencode(params),
+                headers={"User-Agent": UA, "X-Forwarded-For": PLUTO_COUNTRY_IPS[country]},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.load(resp)
+            break
+        except Exception as exc:  # noqa: BLE001 - retry transient token errors
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(0.8 * (attempt + 1))
+    if data is None:
+        raise RuntimeError(f"Pluto token request failed: {last_exc}") from last_exc
     params = {
         "jwt": data["sessionToken"],
         "includeExtendedEvents": "true",
@@ -93,6 +106,11 @@ def resolve_custom_url(url: str, fallback: str) -> str:
         try:
             return pluto_roku_url(channel_id, country)
         except Exception as exc:  # noqa: BLE001 - keep the indexed fallback
+            if fallback.startswith(("pluto-roku://", "pluto-ca-roku://")) or not fallback:
+                raise RuntimeError(
+                    f"Pluto Roku token refresh failed for {channel_id} and no "
+                    f"resolved fallback is available: {exc}"
+                ) from exc
             print(f"warning: Pluto Roku token refresh failed ({exc}); using indexed feed", file=sys.stderr)
             return fallback
     if url.startswith("pluto-ca-roku://"):
@@ -100,6 +118,11 @@ def resolve_custom_url(url: str, fallback: str) -> str:
         try:
             return pluto_roku_url(channel_id, "CA")
         except Exception as exc:  # noqa: BLE001 - keep the indexed fallback
+            if fallback.startswith(("pluto-roku://", "pluto-ca-roku://")) or not fallback:
+                raise RuntimeError(
+                    f"Pluto Roku token refresh failed for {channel_id} and no "
+                    f"resolved fallback is available: {exc}"
+                ) from exc
             print(f"warning: Pluto Roku token refresh failed ({exc}); using indexed feed", file=sys.stderr)
             return fallback
     return url
@@ -229,8 +252,26 @@ def main() -> int:
             chosen = ranked[0]
             if item.get("url"):
                 custom = dict(chosen)
+                pluto_fallback = next(
+                    (
+                        c["url"]
+                        for c in ranked
+                        if not c["url"].startswith(("pluto-roku://", "pluto-ca-roku://"))
+                    ),
+                    "",
+                )
+                try:
+                    custom_url = resolve_custom_url(item["url"], pluto_fallback)
+                except RuntimeError as exc:
+                    print(f"warning: skipping {name}: {exc}", file=sys.stderr)
+                    missing.append(f"{group}: {name} ({base})")
+                    continue
+                if custom_url.startswith(("pluto-roku://", "pluto-ca-roku://")):
+                    print(f"warning: skipping {name}: unresolved Pluto scheme", file=sys.stderr)
+                    missing.append(f"{group}: {name} ({base})")
+                    continue
                 custom.update(
-                    url=resolve_custom_url(item["url"], chosen["url"]),
+                    url=custom_url,
                     source="custom",
                     quality=item.get("quality", chosen.get("quality", "")),
                 )
