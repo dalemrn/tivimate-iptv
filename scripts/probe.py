@@ -50,11 +50,8 @@ DEAD_STATES = {
     "dns",
     "empty",
     "html",
-    "http401",
     "http404",
     "http410",
-    "http429",
-    "token403",
     "noseg",
     "noroute",
     "notmedia",
@@ -98,15 +95,6 @@ def _request(url: str, limit: int, timeout: float) -> tuple[int, object, bytes, 
         code = exc.code
         if code == 204:
             raise FetchFail("204") from exc
-        if code == 401:
-            # Auth failure: never mislabel as geo-blocked.
-            raise FetchFail("http401") from exc
-        if code == 403 and "token=test" in url:
-            # Public restreamer test tokens get rate-limited/revoked; this
-            # is a dead endpoint, not a geo-block.
-            raise FetchFail("token403") from exc
-        if code == 429:
-            raise FetchFail("http429") from exc
         raise FetchFail(f"http{code}") from exc
     except urllib.error.URLError as exc:
         reason = str(getattr(exc, "reason", exc)).lower()
@@ -129,7 +117,7 @@ def _request(url: str, limit: int, timeout: float) -> tuple[int, object, bytes, 
 
 def _retryable(state: str) -> bool:
     return (
-        state in ("timeout", "err", "http429", "token403")
+        state in ("timeout", "err", "http429")
         or state.startswith("http5")
         and len(state) == 7
     )
