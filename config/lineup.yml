@@ -107,7 +107,7 @@ groups:
     - { name: CBS, id: CBS.us, url: "https://content.uplynk.com/channel/328d1434fb51476cb6567c74d5b2cc70.m3u8", quality: 720p, fallback: false }
     - { name: NBC, id: NBC.us, url: "http://170.254.17.2/NBC/index.m3u8", quality: 720p }
     - { name: Fox, id: Fox.us, url: "http://23.237.104.27:8080/USA_FOX/index.m3u8", quality: 720p, fallback: false, guide: "tvpassport:fox-wnyw-new-york-ny-hd/4557", guide_fallback: "static:Fox" }
-    - { name: The CW, id: TheCW.us, url: "https://amg00312-amg00312c35-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c35-amgplt0022/playlist.m3u8", quality: 720p }
+    - { name: The CW, id: TheCW.us, url: "https://amg00312-amg00312c35-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c35-amgplt0022/playlist.m3u8", quality: 720p, logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/The_CW_2024.svg/960px-The_CW_2024.svg.png" }
     - { name: ION Television, id: IONTV.us, url: "http://23.237.104.106:8080/USA_ION/index.m3u8", quality: 720p, fallback: false }
     - { name: CBC Television (Canada), id: CBCTelevision.ca, stream: "CBAT|CBC Television", guide: "tvpassport:cbc--network-hd/14173" }
     - { name: TVA (Canada), id: TVA.ca, guide: "tvpassport:tva-cftm-montreal-hd/5934" }
